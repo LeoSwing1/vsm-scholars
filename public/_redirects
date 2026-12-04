@@ -1,0 +1,11 @@
+# http/www handled by the host; keep urls canonical
+/index.html              /                       301
+/home                    /                       301
+/course/*                /courses/:splat         301
+/digital-marketing       /courses/digital-marketing/   301
+/graphic-design          /courses/graphic-design/      301
+/video-editing           /courses/video-editing/       301
+/admission               /admissions/            301
+/placement               /placements/            301
+/contact-us              /contact/               301
+/about-us                /about/                 301

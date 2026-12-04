@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site.js';
+
+const title = "Contact VSM Scholars | Book a Free Demo Class in Meerut";
+const description = "Contact VSM Scholars, Aakansha Tower, Mangal Pandey Nagar, Meerut. Call or WhatsApp +91 82795 74755 to book a free demo class.";
+const schema: unknown[] = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vsmscholars.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://vsmscholars.com/contact/"}], "@id": "https://vsmscholars.com/contact/#breadcrumb"}];
+---
+<Base title={title} description={description} ogType="website" schema={schema}>
+<section class="phero"><div class="wrap"><div class="pring" aria-hidden="true"><canvas data-ring></canvas></div><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact</span></nav><h1 class="mega"><span class="line"><span>Let&rsquo;s talk</span></span></h1>
+<div class="row fadein"><p class="sub">Book a free demo class, ask about fees, or just drop by the campus. We reply on WhatsApp within 30 minutes in working hours.</p></div>
+<div class="facts fadein"><div><small>Call / WhatsApp</small><b><a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a></b></div><div><small>Email</small><b><a href={`mailto:${SITE.email}`}>{SITE.email}</a></b></div><div><small>Campus</small><b><a href={SITE.maps} target="_blank" rel="noopener">Aakansha Tower, 3rd Floor, Mangal Pandey Nagar, Meerut</a></b></div><div><small>Timings</small><b>Mon&ndash;Sat, 10am&ndash;7pm</b></div></div>
+</div></section>
+<section class="sec" id="demo"><div class="wrap"><div class="formcard" data-r>
+<div><h2 class="mega sm">Book your<br>free demo</h2><p class="mt2 muted" style="max-width:420px">Attend one full live class, meet the trainers and see the live projects. Then decide.</p></div>
+<form class="form" data-wa novalidate>
+<div><label for="f-name-9">Name *</label><input id="f-name-9" name="name" autocomplete="name" required></div>
+<div><label for="f-ph-9">WhatsApp number *</label><input id="f-ph-9" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+<div><label for="f-c-9">Course</label><select id="f-c-9" name="course"><option value="">Select course</option><option>Digital Marketing</option><option>Graphic Design</option><option>Video Editing</option><option>Not sure, need guidance</option></select></div>
+<div><label for="f-b-9">Batch</label><select id="f-b-9" name="batch"><option value="">Select batch</option><option>Weekday</option><option>Weekend</option><option>Flexible</option></select></div>
+<div class="full"><label for="f-bg-9">I am a</label><select id="f-bg-9" name="bg"><option value="">Select</option><option>Student (12th / college)</option><option>Graduate looking for a job</option><option>Working professional</option><option>Business owner</option></select></div>
+<div class="full"><button class="btn" type="submit">Book free demo on WhatsApp <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<small>We reply on WhatsApp within 30 minutes in working hours. The demo class is free.</small>
+</form></div></div></section>
+<section class="sec tight"><div class="wrap grid2"><a href={SITE.maps} target="_blank" rel="noopener" data-cur="Directions"><div class="ph wide" data-r><img src="/assets/img/institute-campus.webp" alt="VSM Scholars campus corridor, Aakansha Tower" width="506" height="900" loading="lazy" decoding="async"></div><p class="cap">Find us <span>Open in Google Maps</span></p></a>
+<a href={SITE.instagram} target="_blank" rel="noopener" data-cur="Follow"><div class="ph wide" data-r><img src="/assets/img/classroom-training.webp" alt="Students in a practical class at VSM Scholars, Meerut" width="675" height="900" loading="lazy" decoding="async"></div><p class="cap">Instagram <span>@vsmscholars</span></p></a></div></section>
+</Base>

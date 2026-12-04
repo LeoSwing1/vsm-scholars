@@ -1,0 +1,19 @@
+# vsmscholars.com
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+
+# AI answer engines are welcome: they drive course enquiries
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vsmscholars.com/sitemap-index.xml

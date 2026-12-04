@@ -1,0 +1,35 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site.js';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: string;
+  noindex?: boolean;
+  schema?: unknown[];
+}
+const { title, description, ogType, noindex, schema } = Astro.props;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <Head title={title} description={description} ogType={ogType} noindex={noindex} schema={schema} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/app.js';
+    </script>
+  </body>
+</html>

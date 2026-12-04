@@ -1,0 +1,24 @@
+{
+  "name": "vsm-scholars",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VSM Scholars — digital skills institute, Meerut. Astro + Vite static site.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview",
+    "verify": "node tools/verify.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.7.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2"
+  }
+}

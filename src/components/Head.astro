@@ -1,0 +1,97 @@
+---
+import { SITE, orgSchema, siteSchema } from '../config/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: string;
+  noindex?: boolean;
+  schema?: unknown[];
+}
+const { title, description, ogType = 'website', noindex = false, schema = [] } = Astro.props;
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = SITE.url + (noindex ? '/' : path);
+const ogImage = SITE.url + SITE.ogImage;
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': canonical + '#webpage',
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: SITE.lang,
+      isPartOf: { '@id': SITE.url + '/#website' },
+      about: { '@id': SITE.url + '/#org' },
+      primaryImageOfPage: { '@id': SITE.url + '/#logo' },
+      ...(schema.some((n: any) => n['@type'] === 'BreadcrumbList')
+        ? { breadcrumb: { '@id': canonical + '#breadcrumb' } }
+        : {}),
+    },
+    ...schema,
+  ],
+};
+const globalSchema = { '@context': 'https://schema.org', '@graph': [orgSchema(), siteSchema()] };
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+
+{noindex ? (
+  <meta name="robots" content="noindex,follow" />
+) : (
+  <>
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-IN" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+  </>
+)}
+
+<meta name="theme-color" content="#0A9A4A" />
+<meta name="color-scheme" content="light" />
+<meta name="author" content={SITE.name} />
+<meta name="geo.region" content={SITE.regionCode} />
+<meta name="geo.placename" content={SITE.city} />
+<meta name="geo.position" content={`${SITE.lat};${SITE.lng}`} />
+<meta name="ICBM" content={`${SITE.lat}, ${SITE.lng}`} />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:secure_url" content={ogImage} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={SITE.ogImageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={SITE.ogImageAlt} />
+
+{SITE.searchConsole && <meta name="google-site-verification" content={SITE.searchConsole} />}
+
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+{(SITE.ga4 || SITE.metaPixel) && <link rel="dns-prefetch" href="https://www.googletagmanager.com" />}
+
+<script is:inline set:html={`window.VSM=${JSON.stringify({
+  wa: SITE.whatsapp, ga4: SITE.ga4, pixel: SITE.metaPixel, lead: SITE.leadEndpoint,
+})};document.documentElement.className+=" js";setTimeout(function(){var r=document.documentElement;r.classList.add("ready");var l=document.querySelector(".loader");if(l&&l.className.indexOf("gone")<0)l.className="loader gone";},3000);`} />
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(globalSchema)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(pageSchema)} />

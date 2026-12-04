@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build:fast",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/_astro/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" }
+    ]}
+  ],
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/course/:path*", "destination": "/courses/:path*", "permanent": true },
+    { "source": "/digital-marketing", "destination": "/courses/digital-marketing/", "permanent": true },
+    { "source": "/graphic-design", "destination": "/courses/graphic-design/", "permanent": true },
+    { "source": "/video-editing", "destination": "/courses/video-editing/", "permanent": true },
+    { "source": "/admission", "destination": "/admissions/", "permanent": true },
+    { "source": "/placement", "destination": "/placements/", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact/", "permanent": true },
+    { "source": "/about-us", "destination": "/about/", "permanent": true }
+  ]
+}
