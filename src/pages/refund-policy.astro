@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import { SITE, breadcrumb } from '../config/site.js';
+const title = 'Fee & Refund Policy | VSM Scholars';
+const description =
+  'How fees, cancellations, batch transfers and refunds work at VSM Scholars, Meerut, written plainly so there is nothing to discover later.';
+const path = '/refund-policy/';
+const updated = '22 December 2026';
+---
+<Base title={title} description={description} ogType="website" schema={[breadcrumb(path, [['Fee & refund policy', path]])]}>
+  <section class="phero g">
+    <div class="wrap">
+      <Crumb items={[{ name: 'Home', href: '/' }, { name: 'Fee & refund policy' }]} />
+      <span class="eyebrow">Legal</span>
+      <h1 class="mega mt1">Fee &amp; refund policy</h1>
+      <p class="upd">Last updated: {updated}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The demo class is free</h2>
+        <p>
+          You can attend one full class before paying anything. There is no registration charge for the demo and no
+          deposit. If you decide not to join, nothing is owed.
+        </p>
+
+        <h2>Fees</h2>
+        <p>
+          The fee for your course and batch is confirmed to you in writing before you enrol, along with what it
+          includes and the payment options available. We do not publish fees on the website because the right
+          figure depends on the course and batch you choose.
+        </p>
+        <p>
+          A receipt is issued for every payment. Please keep it; refund and transfer requests are processed against
+          it.
+        </p>
+
+        <h2>If you cancel before classes begin</h2>
+        <p>
+          Tell us in writing — WhatsApp or email is fine — before your batch starts, and the fee paid is refunded
+          after deducting the registration and administration charge stated on your receipt.
+        </p>
+
+        <h2>Once classes have begun</h2>
+        <p>
+          The course fee is not refundable after your batch has started, because your seat, trainer time and live
+          project allocation are committed from that point.
+        </p>
+        <p>
+          If something genuinely prevents you from continuing — illness, a job transfer, a family situation — talk
+          to us. We would rather move you to a later batch than have you lose both the money and the skill. A batch
+          transfer is normally allowed once, within a reasonable period, and we will tell you plainly whether your
+          situation qualifies.
+        </p>
+
+        <h2>If we cancel or reschedule</h2>
+        <p>
+          If we cancel a batch, you may take the next batch or receive a full refund of the fee paid for it,
+          whichever you prefer. If a single class is rescheduled, it is covered by a replacement session rather than
+          a refund.
+        </p>
+
+        <h2>How a refund is paid</h2>
+        <p>
+          Approved refunds are paid to the same account or method the fee came from. Please allow a reasonable
+          working period for the transfer; we will tell you when it has been sent.
+        </p>
+
+        <h2>What a refund does not cover</h2>
+        <ul>
+          <li>Registration and administration charges, where stated on your receipt</li>
+          <li>Third-party costs already spent on your behalf, such as an examination or certification fee paid to an external body</li>
+          <li>Tools or subscriptions you bought yourself</li>
+        </ul>
+
+        <h2>Questions before you pay</h2>
+        <p>
+          Ask them at the demo class, when it costs you nothing. If any part of this policy is unclear, message
+          <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"> {SITE.phoneLabel}</a> or write to
+          <a href={`mailto:${SITE.email}`}> {SITE.email}</a> and we will put the answer in writing.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

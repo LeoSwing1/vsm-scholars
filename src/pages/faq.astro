@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { SITE, breadcrumb } from '../config/site.js';
+
+const title = 'FAQ | VSM Scholars, Meerut';
+const description =
+  'Straight answers about courses, fees, batches, eligibility, certificates and placement support at VSM Scholars, the digital skills institute in Meerut.';
+const path = '/faq/';
+
+const groups = [
+  {
+    h2: 'Courses and eligibility',
+    items: [
+      { q: 'Do I need any prior experience?', a: 'No. All three courses start from absolute basics. 12th pass students, graduates, working professionals and business owners all join the same batches.' },
+      { q: 'Which course should I pick?', a: 'Digital Marketing if you want campaigns, strategy and analytics. Graphic Design if you want to make things look right. Video Editing if you want to cut reels and brand videos. If you are unsure, come to the demo and we will suggest one based on what you are actually good at.' },
+      { q: 'Can I do more than one course?', a: 'Yes, and some students do, usually one after another rather than together. Design and video pair especially well.' },
+      { q: 'Is there an age limit?', a: 'No. Our batches regularly have college students and people in their thirties and forties sitting together.' },
+      { q: 'Do I need my own laptop?', a: 'Systems are available at the campus for class work. Your own laptop helps you practise at home. Ask us what specification is enough before buying one.' },
+    ],
+  },
+  {
+    h2: 'Fees and payment',
+    items: [
+      { q: 'What are the fees?', a: 'Fees depend on the course and the batch, and there are flexible payment options. We share the full structure on WhatsApp or at your free demo class. We do not publish a number here because it would be misleading without that context.' },
+      { q: 'Are there instalments?', a: 'Yes, there are flexible payment options. We explain them at the demo so you can plan.' },
+      { q: 'Is the demo class really free?', a: 'Yes. One full class, no fee and no deposit.' },
+    ],
+  },
+  {
+    h2: 'Classes and batches',
+    items: [
+      { q: 'What are the batch timings?', a: 'There are weekday and weekend batches. Exact timings depend on the running batch, so ask on WhatsApp for the current schedule.' },
+      { q: 'Is the course online or at the campus?', a: 'Classroom training at our Meerut campus. The live project work is the reason: it is hard to do properly over a video call.' },
+      { q: 'What if I miss a class?', a: 'Tell us in advance. Missed sessions can usually be covered with a repeat class or a doubt session. Ask how this works at the demo.' },
+      { q: 'How long is a course?', a: 'It depends on the course and batch you choose. We tell you the duration along with the fee structure, before you enrol.' },
+    ],
+  },
+  {
+    h2: 'Projects, certificate and placements',
+    items: [
+      { q: 'Will I work on real campaigns?', a: 'Yes. VSM Scholars is run by VSM Marketing, a working agency, so students practise on live client work with real deadlines.' },
+      { q: 'Do I get a certificate?', a: 'Yes, a course completion certificate. The portfolio of real work matters more in interviews, which is why the course is built around it.' },
+      { q: 'Do you guarantee a job?', a: 'No. We do not promise jobs and we would be careful with any institute that does. What we provide is placement support: portfolio building, interview preparation, references and introductions through the agency network.' },
+      { q: 'Can I freelance after the course?', a: 'Many students do, often starting with small local work while still studying. We cover pricing and client handling as part of the live project module.' },
+    ],
+  },
+];
+
+const schema: unknown[] = [
+  breadcrumb(path, [['FAQ', path]]),
+  {
+    '@type': 'FAQPage',
+    '@id': SITE.url + path + '#faq',
+    mainEntity: groups.flatMap((g) =>
+      g.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+    ),
+  },
+];
+---
+
+<Base title={title} description={description} ogType="website" schema={schema}>
+  <section class="phero g">
+    <div class="wrap">
+      <Crumb items={[{ name: 'Home', href: '/' }, { name: 'FAQ' }]} />
+      <span class="eyebrow">Questions</span>
+      <h1 class="mega mt1">Straight answers</h1>
+      <div class="row fadein">
+        <p class="sub">
+          Fees, batches, placements and the things institutes usually avoid putting in writing. If your
+          question is not here, WhatsApp us and ask it.
+        </p>
+        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn ghost" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section class={i % 2 === 0 ? 'sec' : 'sec paper'}>
+      <div class="wrap faq">
+        <h2 class="mega md" data-split>{g.h2}</h2>
+        <div>
+          {g.items.map((f) => (
+            <details class="qa">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <DemoForm uid="faq" heading={'Still<br>unsure?'} sub="Book a free demo class and ask everything in person." />
+</Base>

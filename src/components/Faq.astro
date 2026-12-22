@@ -1,0 +1,22 @@
+---
+interface Props {
+  items: { q: string; a: string }[];
+  heading?: string;
+}
+const { items, heading = 'FAQ' } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="sec">
+    <div class="wrap faq">
+      <h2 class="mega md" data-split>{heading}</h2>
+      <div>
+        {items.map((item) => (
+          <details class="qa">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

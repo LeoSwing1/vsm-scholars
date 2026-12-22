@@ -1,0 +1,187 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumb from '../../../components/Crumb.astro';
+import Faq from '../../../components/Faq.astro';
+import ModuleCards from '../../../components/ModuleCards.astro';
+import DemoForm from '../../../components/DemoForm.astro';
+import { SITE, breadcrumb } from '../../../config/site.js';
+import { COURSES } from '../../../data/courses.js';
+import { LOCALS } from '../../../data/locations.js';
+
+export function getStaticPaths() {
+  return COURSES.flatMap((course) =>
+    course.modules.map((mod) => ({
+      params: { course: course.slug, module: mod.slug },
+      props: { course, mod },
+    }))
+  );
+}
+
+const { course, mod } = Astro.props;
+const path = `/courses/${course.slug}/${mod.slug}/`;
+const url = SITE.url + path;
+const localPage = LOCALS.find((l) => l.course === course.slug && l.module === mod.slug);
+const longestWord = Math.max(...mod.name.split(/\s+/).map((w: string) => w.length));
+const wa = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+
+const schema: unknown[] = [
+  breadcrumb(path, [
+    ['Courses', '/courses/'],
+    [course.name, `/courses/${course.slug}/`],
+    [mod.name, path],
+  ]),
+  {
+    '@type': 'Course',
+    '@id': url + '#course',
+    name: `${mod.name} — ${course.name} course`,
+    description: mod.description,
+    url,
+    inLanguage: SITE.lang,
+    provider: { '@id': SITE.url + '/#org' },
+    isPartOf: { '@type': 'Course', '@id': `${SITE.url}/courses/${course.slug}/#course`, name: `${course.name} Course` },
+    teaches: mod.learn,
+    courseMode: ['onsite'],
+    educationalLevel: 'Beginner to intermediate',
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'onsite',
+      location: {
+        '@type': 'Place',
+        name: SITE.name,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: SITE.street,
+          addressLocality: SITE.city,
+          addressRegion: SITE.region,
+          postalCode: SITE.postalCode,
+          addressCountry: SITE.country,
+        },
+      },
+    },
+  },
+];
+if (mod.faq?.length) {
+  schema.push({
+    '@type': 'FAQPage',
+    '@id': url + '#faq',
+    mainEntity: mod.faq.map((f: { q: string; a: string }) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<Base title={mod.title} description={mod.description} ogType="website" schema={schema}>
+  <section class="phero g">
+    <div class="wrap">
+      <Crumb
+        items={[
+          { name: 'Home', href: '/' },
+          { name: 'Courses', href: '/courses/' },
+          { name: course.name, href: `/courses/${course.slug}/` },
+          { name: mod.name },
+        ]}
+      />
+      <span class="eyebrow">{course.name} course · module</span>
+      <h1 class={`mega mt1${longestWord > 11 ? ' longword' : ''}`}>{mod.name}</h1>
+      <div class="row fadein">
+        <p class="sub">{mod.lead}</p>
+        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="#demo">
+            Book a free demo
+            <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a
+            class="btn ghost"
+            href={wa(`Hi VSM Scholars! I want details of the ${mod.name} part of the ${course.name} course.`)}
+            target="_blank"
+            rel="noopener">Ask about this module</a>
+        </div>
+      </div>
+      <div class="facts fadein">
+        <div><small>Part of</small><b>{course.name}</b></div>
+        <div><small>Taught on</small><b>Live client work</b></div>
+        <div><small>Batches</small><b>Weekday or weekend</b></div>
+        <div><small>Fee</small><b>Ask at your free demo</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead">
+        <h2 class="mega md" data-split>What you learn</h2>
+        <p data-r>
+          This is one module of the {course.name} course. You can join the full course, not this
+          module on its own — it is listed separately so you know exactly what is inside before you enrol.
+        </p>
+      </div>
+      <ul class="checks">
+        {mod.learn.map((item: string) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec paper">
+    <div class="wrap">
+      <div class="shead">
+        <h2 class="mega md" data-split>How you practise it</h2>
+      </div>
+      <div class="prose">
+        <p>{mod.practice}</p>
+        <p>
+          VSM Scholars is run by <a href={SITE.agency} target="_blank" rel="noopener">VSM Marketing</a>, a working
+          agency in Meerut and Noida. The briefs are real, the deadlines are real, and the trainer sitting
+          with you does this work for paying clients the same week.
+        </p>
+      </div>
+      <div class="tags" style="margin-top:22px">
+        {mod.tools.map((t: string) => <i>{t}</i>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="shead">
+        <h2 class="mega md" data-split>Who this suits</h2>
+      </div>
+      <ul class="checks">
+        {mod.forWho.map((item: string) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={mod.faq ?? []} heading={`${mod.name} — questions`} />
+
+  {localPage && (
+    <section class="sec tight">
+      <div class="wrap">
+        <div class="prose">
+          <p>
+            Searching for this as a course on its own? Read{' '}
+            <a href={`/${localPage.slug}/`}>{localPage.h1}</a> — it covers how this module fits into the
+            full course, who it suits and what it costs to find out.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ModuleCards
+    course={course}
+    modules={course.modules}
+    current={mod.slug}
+    heading={`Rest of the ${course.name} course`}
+    sub={`Every module below is part of the same course, taught in the same batch.`}
+  />
+
+  <DemoForm
+    course={course.name}
+    uid={`${course.slug}-${mod.slug}`}
+    heading={'Book a<br>free demo'}
+    sub={`Sit in one full ${course.name} class for free, meet the trainers and ask anything about ${mod.name}.`}
+  />
+</Base>

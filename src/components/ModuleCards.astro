@@ -1,0 +1,30 @@
+---
+interface Props {
+  course: { slug: string; name: string };
+  modules: { slug: string; name: string; lead: string }[];
+  current?: string;
+  heading?: string;
+  sub?: string;
+}
+const { course, modules, current, heading, sub } = Astro.props;
+const list = modules.filter((m) => m.slug !== current);
+---
+{list.length > 0 && (
+  <section class="sec paper">
+    <div class="wrap">
+      <div class="shead">
+        <h2 class="mega md" data-split>{heading ?? `More of the ${course.name} course`}</h2>
+        {sub && <p data-r>{sub}</p>}
+      </div>
+      <div class="mgrid">
+        {list.map((m, i) => (
+          <a class="mcard" href={`/courses/${course.slug}/${m.slug}/`} data-r>
+            <span class="mn">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{m.name}</h3>
+            <p>{m.lead}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

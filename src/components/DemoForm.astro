@@ -1,0 +1,68 @@
+---
+interface Props {
+  course?: string;
+  heading?: string;
+  sub?: string;
+  uid?: string;
+}
+const {
+  course = '',
+  heading = 'Book a<br>free demo',
+  sub = 'Sit in one full class for free, meet the trainers and get a personal course roadmap.',
+  uid = 'd',
+} = Astro.props;
+const courses = ['Digital Marketing', 'Graphic Design', 'Video Editing', 'Not sure, need guidance'];
+---
+<section class="sec" id="demo">
+  <div class="wrap">
+    <div class="formcard" data-r>
+      <div>
+        <h2 class="mega sm" set:html={heading} />
+        <p class="mt2 muted" style="max-width:420px">{sub}</p>
+      </div>
+      <form class="form" data-wa novalidate>
+        <div>
+          <label for={`f-name-${uid}`}>Name *</label>
+          <input id={`f-name-${uid}`} name="name" autocomplete="name" required />
+        </div>
+        <div>
+          <label for={`f-ph-${uid}`}>WhatsApp number *</label>
+          <input id={`f-ph-${uid}`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+        </div>
+        <div>
+          <label for={`f-c-${uid}`}>Course</label>
+          <select id={`f-c-${uid}`} name="course">
+            <option value="">Select course</option>
+            {courses.map((c) => (c === course ? <option selected>{c}</option> : <option>{c}</option>))}
+          </select>
+        </div>
+        <div>
+          <label for={`f-b-${uid}`}>Batch</label>
+          <select id={`f-b-${uid}`} name="batch">
+            <option value="">Select batch</option>
+            <option>Weekday</option>
+            <option>Weekend</option>
+            <option>Flexible</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for={`f-bg-${uid}`}>I am a</label>
+          <select id={`f-bg-${uid}`} name="bg">
+            <option value="">Select</option>
+            <option>Student (12th / college)</option>
+            <option>Graduate looking for a job</option>
+            <option>Working professional</option>
+            <option>Business owner</option>
+          </select>
+        </div>
+        <div class="full">
+          <button class="btn" type="submit">
+            Book free demo on WhatsApp
+            <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <small>We reply on WhatsApp within 30 minutes in working hours. The demo class is free.</small>
+      </form>
+    </div>
+  </div>
+</section>

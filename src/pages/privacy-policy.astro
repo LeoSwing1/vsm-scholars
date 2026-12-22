@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import { SITE, breadcrumb } from '../config/site.js';
+const title = 'Privacy Policy | VSM Scholars';
+const description =
+  'What VSM Scholars collects when you enquire or book a demo class, why we collect it, who it is shared with, how long we keep it, and how to ask us to delete it.';
+const path = '/privacy-policy/';
+const updated = '22 December 2026';
+---
+<Base title={title} description={description} ogType="website" schema={[breadcrumb(path, [['Privacy policy', path]])]}>
+  <section class="phero g">
+    <div class="wrap">
+      <Crumb items={[{ name: 'Home', href: '/' }, { name: 'Privacy policy' }]} />
+      <span class="eyebrow">Legal</span>
+      <h1 class="mega mt1">Privacy policy</h1>
+      <p class="upd">Last updated: {updated}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="prose">
+        <p>
+          This policy covers <strong>{SITE.url.replace('https://', '')}</strong>, run by {SITE.name}, a unit of
+          VSM Marketing, {SITE.street}, {SITE.city}, {SITE.region} {SITE.postalCode}, India. It is written in
+          plain language on purpose.
+        </p>
+
+        <h2>What we collect</h2>
+        <p>When you submit the enquiry or demo form on this site, we receive:</p>
+        <ul>
+          <li>Your name and WhatsApp number</li>
+          <li>The course and batch you selected, and what you described yourself as (student, working, business owner)</li>
+          <li>The page you submitted from, the site that sent you here, and any campaign tags in the link you arrived on</li>
+          <li>The date and time of the submission</li>
+        </ul>
+        <p>
+          We do not ask for your address, your date of birth, identity documents or payment details through this
+          website. There is no login or account on this site.
+        </p>
+
+        <h3>Analytics</h3>
+        <p>
+          If Google Analytics or the Meta pixel are switched on for this site, they load only after your first
+          interaction with the page and they record anonymous usage: pages viewed, device type, approximate region,
+          and which link brought you. We use that to see which pages are useful. You can block them with any
+          standard browser setting or extension and the site will work normally.
+        </p>
+
+        <h3>Google Maps</h3>
+        <p>
+          The map on our contact section does not load until you click it. Until you do, Google receives nothing
+          from your visit through us.
+        </p>
+
+        <h2>Why we collect it</h2>
+        <ul>
+          <li>To reply to your enquiry, usually on WhatsApp</li>
+          <li>To arrange your free demo class and tell you about batch timings and fees</li>
+          <li>To keep a record of enquiries so nobody is contacted twice or missed</li>
+          <li>To understand which of our pages and campaigns bring genuine enquiries</li>
+        </ul>
+
+        <h2>Who sees it</h2>
+        <p>
+          Our own team, and the systems we use to store enquiries, which may include a customer relationship tool
+          and our email and hosting providers. We do not sell your details, and we do not pass them to other
+          institutes, coaching centres or lead-buying companies.
+        </p>
+
+        <h2>WhatsApp</h2>
+        <p>
+          Most enquiries continue on WhatsApp. When you tap a WhatsApp button here, your message opens in your own
+          WhatsApp app and is sent by you. Those conversations are governed by WhatsApp's own privacy terms as well
+          as this policy.
+        </p>
+
+        <h2>How long we keep it</h2>
+        <p>
+          Enquiry records are kept while they are useful for admissions and for a reasonable period afterwards.
+          If you ask us to delete your details, we delete them, except anything we are required to keep for tax or
+          legal reasons once you have enrolled and paid.
+        </p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li>Ask what we hold about you</li>
+          <li>Ask us to correct it</li>
+          <li>Ask us to delete it</li>
+          <li>Ask us to stop contacting you, which we will honour straight away</li>
+        </ul>
+        <p>
+          Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or message
+          <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"> {SITE.phoneLabel}</a> and say what you want done.
+        </p>
+
+        <h2>Children</h2>
+        <p>
+          This site is meant for people deciding about a course. If you are under 18, please involve a parent or
+          guardian before sending us your details or enrolling.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          If this policy changes, the date at the top changes with it. Material changes will be obvious rather than
+          buried.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          {SITE.name}, {SITE.street}, {SITE.city}, {SITE.region} {SITE.postalCode}<br />
+          <a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+          Monday to Saturday, {SITE.hours.opens} to {SITE.hours.closes}
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

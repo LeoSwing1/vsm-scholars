@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import Faq from '../components/Faq.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { SITE, breadcrumb } from '../config/site.js';
+
+const title = 'Free Demo Class in Meerut | VSM Scholars';
+const description =
+  'Sit in one full class free of cost at VSM Scholars, Meerut. Meet the trainers, see the batch, get the fee structure, and decide after, not before.';
+const path = '/free-demo-class/';
+const faq = [
+  { q: 'Is the demo class actually free?', a: 'Yes. No fee, no deposit, no card details. You attend one full class and leave.' },
+  { q: 'How long does it take?', a: 'One full class session. Come a few minutes early if you want a look around the campus first.' },
+  { q: 'Do I have to decide the same day?', a: 'No. Take the fee structure home and think about it. Nobody will keep calling you.' },
+  { q: 'Can my parents come with me?', a: 'Yes, and we would rather they did. Most of their questions are the ones that actually matter.' },
+  { q: 'What should I bring?', a: 'Nothing. A notebook if you like taking notes. Systems are available for class work.' },
+  { q: 'Which course should I attend the demo for?', a: 'If you are unsure, say so when you book. We will seat you in the one that fits what you described and tell you honestly if a different one suits you better.' },
+];
+const schema: unknown[] = [
+  breadcrumb(path, [['Free demo class', path]]),
+  {
+    '@type': 'FAQPage',
+    '@id': SITE.url + path + '#faq',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Base title={title} description={description} ogType="website" schema={schema}>
+  <section class="phero g">
+    <div class="wrap">
+      <Crumb items={[{ name: 'Home', href: '/' }, { name: 'Free demo class' }]} />
+      <span class="eyebrow">Free demo class · Meerut</span>
+      <h1 class="mega mt1">Sit in one class<br />before you pay anything</h1>
+      <div class="row fadein">
+        <p class="sub">
+          Brochures all look the same. A class does not. Come to one, watch how it is taught, meet the
+          trainer who would teach you, and then decide.
+        </p>
+        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="#demo">
+            Book my seat
+            <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost" href={`tel:${SITE.phone}`}>Call {SITE.phoneLabel}</a>
+        </div>
+      </div>
+      <div class="facts fadein">
+        <div><small>Cost</small><b>Free, no deposit</b></div>
+        <div><small>Length</small><b>One full class</b></div>
+        <div><small>Where</small><b>Mangal Pandey Nagar, Meerut</b></div>
+        <div><small>Open</small><b>Mon–Sat, 10 to 7</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead">
+        <h2 class="mega md" data-split>What happens in the demo</h2>
+        <p data-r>No sales room, no pressure to sign anything on the day.</p>
+      </div>
+      <ul class="checks">
+        <li>You sit in a real running class, not a session arranged for visitors</li>
+        <li>You meet the trainer who would actually teach your batch</li>
+        <li>You see what the current batch is working on, including live client work</li>
+        <li>You get the full fee structure, duration, batch days and payment options in writing</li>
+        <li>You ask whatever you want, including the uncomfortable questions about placements</li>
+        <li>You go home and decide. If you do not join, that is a normal outcome</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec paper">
+    <div class="wrap">
+      <div class="shead"><h2 class="mega md" data-split>Questions worth asking us</h2></div>
+      <div class="prose">
+        <p>
+          Use the demo properly. These are the questions that separate institutes, and we would rather you
+          asked them here than found out later:
+        </p>
+        <ul>
+          <li>Who teaches this batch, and what campaigns are they running right now?</li>
+          <li>Which live client accounts will I actually touch?</li>
+          <li>How many students will be in my batch?</li>
+          <li>Can I see a past student's portfolio?</li>
+          <li>What does placement support mean here, specifically?</li>
+          <li>What happens if I miss classes?</li>
+          <li>What is not included in the fee?</li>
+        </ul>
+        <p>
+          Ask the same list at every other institute you visit. If the answers there are better, go there —
+          you will have made a good decision either way.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} heading="Demo class FAQ" />
+
+  <DemoForm
+    uid="demo-page"
+    heading={'Book your<br>free class'}
+    sub="Tell us what you are interested in and we will reply on WhatsApp with the next available batch."
+  />
+</Base>

@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
+import { SITE, breadcrumb } from '../config/site.js';
+const title = 'Terms of Use | VSM Scholars';
+const description =
+  'The terms for using the VSM Scholars website and enrolling in a course, including what we do and do not promise about placements.';
+const path = '/terms/';
+const updated = '22 December 2026';
+---
+<Base title={title} description={description} ogType="website" schema={[breadcrumb(path, [['Terms of use', path]])]}>
+  <section class="phero g">
+    <div class="wrap">
+      <Crumb items={[{ name: 'Home', href: '/' }, { name: 'Terms of use' }]} />
+      <span class="eyebrow">Legal</span>
+      <h1 class="mega mt1">Terms of use</h1>
+      <p class="upd">Last updated: {updated}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="prose">
+        <p>
+          These terms apply to this website, run by {SITE.name}, a unit of VSM Marketing, {SITE.street},
+          {SITE.city} {SITE.postalCode}. Using the site means you accept them.
+        </p>
+
+        <h2>Information on this site</h2>
+        <p>
+          We keep course details, batch options and campus information accurate and current. Curriculum, trainers,
+          timings and batch structure can change — the version confirmed to you in writing at enrolment is the one
+          that applies, not an older copy of a web page.
+        </p>
+
+        <h2>Enquiries and the demo class</h2>
+        <p>
+          Submitting the form is an enquiry, not an admission. The demo class is free and carries no obligation.
+          Enrolment happens separately, in person, after you have the fee structure and the batch details.
+        </p>
+
+        <h2>What we do not promise</h2>
+        <p>
+          <strong>There is no job guarantee.</strong> We provide placement support — portfolio building, interview
+          preparation, references and introductions through our agency network — and we are deliberate about the
+          difference. Any claim of a guaranteed job, guaranteed salary or guaranteed internship is not ours,
+          whoever makes it.
+        </p>
+        <p>
+          We also do not promise specific income from freelancing, specific rankings on Google, or specific results
+          from any campaign a student runs during the course.
+        </p>
+
+        <h2>Live client work</h2>
+        <p>
+          Students work on real client projects. Client information seen during the course is confidential and must
+          not be shared, copied or published. We will tell you what you may show in your portfolio and what stays
+          with the client. This obligation continues after the course ends.
+        </p>
+
+        <h2>Course material</h2>
+        <p>
+          Notes, files, templates and recordings shared with students are for your own learning. Reselling them,
+          republishing them or distributing them to non-students is not permitted.
+        </p>
+
+        <h2>Conduct</h2>
+        <p>
+          The campus is shared with other students. We may end enrolment without refund for behaviour that makes
+          the place unsafe or unusable for others, including harassment, damage to equipment and misuse of client
+          accounts.
+        </p>
+
+        <h2>This website</h2>
+        <p>
+          The design, text, graphics and code of this site belong to VSM Marketing. Trademarks and product names
+          mentioned, such as Google Ads, Meta, Adobe and Canva, belong to their respective owners and are named
+          only to describe what the courses cover. We are not affiliated with or endorsed by them.
+        </p>
+        <p>
+          Links to other websites are provided for convenience. What happens on those sites is not under our control.
+        </p>
+
+        <h2>Liability</h2>
+        <p>
+          We take care that this site is accurate and available, but we do not accept liability for loss arising
+          from using it, from a decision based on it, or from it being temporarily unavailable.
+        </p>
+
+        <h2>Governing law</h2>
+        <p>
+          These terms are governed by the laws of India. Disputes fall under the jurisdiction of the courts of
+          Meerut, Uttar Pradesh.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          <a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+          {SITE.street}, {SITE.city}, {SITE.region} {SITE.postalCode}
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

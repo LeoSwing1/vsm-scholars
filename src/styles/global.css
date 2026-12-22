@@ -502,3 +502,41 @@ html:not(.js) .loader{display:none}
 .js .loader{animation:ld-bail .9s var(--ease) 3.4s forwards}
 @keyframes ld-bail{to{transform:translateY(-101%);visibility:hidden}}
 .loader.gone{animation:none}
+/* ===== module / link cards (v5) ===== */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px)}
+.mcard{display:block;position:relative;padding:clamp(20px,2vw,28px);border:1px solid var(--line);border-radius:18px;background:#fff;transition:border-color .3s,transform .3s}
+.mcard:hover{border-color:var(--green);transform:translateY(-3px)}
+.mcard .mn{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--green);background:var(--mint);padding:5px 10px;border-radius:99px}
+.mcard h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(20px,1.7vw,26px);line-height:1.05;margin-top:14px;color:var(--ink);transition:color .3s}
+.mcard:hover h3{color:var(--green)}
+.mcard p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.55}
+@media(max-width:1000px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.mgrid{grid-template-columns:1fr}}
+
+/* a plain prose block for legal and long-form pages */
+.prose{max-width:72ch}
+.prose h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,2vw,30px);line-height:1.1;margin:36px 0 12px;color:var(--ink)}
+.prose h3{font-size:19px;font-weight:700;margin:24px 0 8px;color:var(--ink)}
+.prose p,.prose li{color:var(--muted);font-size:16.5px;line-height:1.7}
+.prose p{margin-top:12px}
+.prose ul{margin:12px 0 0 20px;list-style:disc}
+.prose li{margin-top:6px}
+.prose a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.prose strong{color:var(--ink)}
+.prose .upd{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* checklist used on local and overview pages */
+.checks{display:grid;gap:12px;margin-top:22px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:16.5px;line-height:1.6}
+.checks li::before{content:"";flex:0 0 22px;height:22px;margin-top:2px;border-radius:99px;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A9A4A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat}
+.rowi h3 a{color:inherit;text-decoration:none;border-bottom:2px solid var(--mint);transition:color .25s,border-color .25s}
+.rowi h3 a:hover{color:var(--green);border-color:var(--green)}
+.flegal{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.flegal a{font-size:14px;color:rgba(255,255,255,.72);text-decoration:none;transition:color .25s}
+.flegal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.flegal{gap:6px 14px}}
+/* long place names (Muzaffarnagar) must not push the page sideways on small phones */
+@media(max-width:560px){.mega,.phero h1,.prose h2{overflow-wrap:break-word}}
+/* headings containing a very long word step down instead of breaking mid-word */
+.mega.longword{font-size:clamp(38px,9.5vw,150px)}
+@media(min-width:900px){.mega.longword{font-size:clamp(56px,7.5vw,150px)}}
