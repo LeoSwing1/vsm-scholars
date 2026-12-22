@@ -70,8 +70,8 @@ const STATIC = {
     "changefreq": "monthly"
   },
   "/digital-marketing-institute-in-meerut/": {
-    "title": "Best Digital Marketing Institute in Meerut | VSM Scholars",
-    "description": "Choosing a digital marketing institute in Meerut? Use this checklist to compare training institutes, and see why VSM Scholars teaches inside a working agency.",
+    "title": "Digital Marketing Institute in Meerut | VSM Scholars",
+    "description": "VSM Scholars is a digital marketing institute in Meerut run inside a working agency. Mangal Pandey Nagar campus, weekday and weekend batches, free demo class.",
     "priority": 0.8,
     "changefreq": "monthly"
   },
@@ -94,8 +94,8 @@ const STATIC = {
     "changefreq": "monthly"
   },
   "/video-editing-course-in-meerut/": {
-    "title": "Video Editing Course in Meerut: Reels | VSM Scholars",
-    "description": "Video editing course in Meerut: Premiere Pro, reels and shorts, storytelling and motion basics on real brand projects. Free demo class.",
+    "title": "Video Editing Classes in Meerut: Start Earning | VSM Scholars",
+    "description": "Thinking about video editing as a career in Meerut? What editors are actually hired for, what to charge, and how to build a reel that gets you the work.",
     "priority": 0.8,
     "changefreq": "monthly"
   },

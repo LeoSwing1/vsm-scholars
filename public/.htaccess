@@ -62,6 +62,16 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 
+# ids.js is edited by hand on the server, so it must never be cached hard
+<Files "ids.js">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </IfModule>
+</Files>
+
 AddType font/woff2 .woff2
 AddType image/webp .webp
 AddType application/manifest+json .webmanifest

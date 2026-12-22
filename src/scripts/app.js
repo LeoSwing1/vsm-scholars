@@ -181,7 +181,8 @@ init();
    ==================================================================== */
 (function(){
 var d=document,w=window,C=w.VSM||(w.VSM={});
-var WA=C.wa||'918279574755',LEAD=C.lead||'',GA=C.ga4||'',PX=C.pixel||'';
+var IDS=w.VSM_IDS||{};
+var WA=C.wa||'918279574755',LEAD=C.lead||'',GA=C.ga4||IDS.ga4||'',PX=C.pixel||IDS.pixel||'';
 function qs(s,r){return (r||d).querySelector(s);}
 function qsa(s,r){return [].slice.call((r||d).querySelectorAll(s));}
 function on(t,e,f,o){t.addEventListener(e,f,o||false);}

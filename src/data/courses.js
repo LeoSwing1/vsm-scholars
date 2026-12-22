@@ -22,7 +22,7 @@ export const COURSES = [
         name: 'Digital marketing foundations',
         title: 'Digital Marketing Basics Class in Meerut | VSM Scholars',
         description:
-          'The first module of the Digital Marketing course in Meerut: how brands find customers online, how funnels turn clicks into leads, and which channel suits which business.',
+          'The first module of the Digital Marketing course in Meerut: how brands find customers online, and how a funnel turns a click into a paying lead.',
         lead:
           'Before any tool, you need to see how money actually moves online. This module gives you that map, so every later module has somewhere to sit.',
         learn: [

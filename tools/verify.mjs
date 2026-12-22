@@ -128,9 +128,15 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
 }
 
 // integrations that are still switched off
-if (!SITE.ga4) warn('integrations', 'GA4 id not set in src/config/site.js — analytics will not load');
-if (!SITE.metaPixel) warn('integrations', 'Meta pixel not set — pixel will not load');
-if (!SITE.searchConsole) warn('integrations', 'Search Console code not set');
+const idsRaw = existsSync(join(DIST, 'ids.js')) ? readFileSync(join(DIST, 'ids.js'), 'utf8') : '';
+// read only the assignment, never the worked example inside the comment block
+const idsFile = idsRaw.slice(Math.max(0, idsRaw.lastIndexOf('window.VSM_IDS')));
+const idGa = /ga4:\s*"([^"]+)"/.exec(idsFile)?.[1] || '';
+const idPx = /pixel:\s*"([^"]+)"/.exec(idsFile)?.[1] || '';
+if (!SITE.ga4 && !idGa) warn('integrations', 'GA4 id not set — paste it into /ids.js on the server, no rebuild needed');
+if (!SITE.metaPixel && !idPx) warn('integrations', 'Meta pixel not set — paste it into /ids.js on the server, no rebuild needed');
+const gscFile = readdirSync(DIST).some((f) => /^google[0-9a-f]+\.html$/.test(f));
+if (!SITE.searchConsole && !gscFile) warn('integrations', 'Search Console not verified — no meta tag and no google…html file');
 
 if (notes.length) {
   console.log(`\nWARNINGS (${notes.length})`);

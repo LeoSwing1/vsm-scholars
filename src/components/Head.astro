@@ -12,7 +12,8 @@ const { title, description, ogType = 'website', noindex = false, schema = [] } =
 
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
 const canonical = SITE.url + (noindex ? '/' : path);
-const ogImage = SITE.url + SITE.ogImage;
+const ogSlug = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
+const ogImage = noindex ? SITE.url + SITE.ogImage : `${SITE.url}/og/${ogSlug}.jpg`;
 
 const pageSchema = {
   '@context': 'https://schema.org',
@@ -71,13 +72,13 @@ const globalSchema = { '@context': 'https://schema.org', '@graph': [orgSchema(),
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={SITE.ogImageAlt} />
+<meta property="og:image:alt" content={title} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-<meta name="twitter:image:alt" content={SITE.ogImageAlt} />
+<meta name="twitter:image:alt" content={title} />
 
 {SITE.searchConsole && <meta name="google-site-verification" content={SITE.searchConsole} />}
 
@@ -87,7 +88,9 @@ const globalSchema = { '@context': 'https://schema.org', '@graph': [orgSchema(),
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-{(SITE.ga4 || SITE.metaPixel) && <link rel="dns-prefetch" href="https://www.googletagmanager.com" />}
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="dns-prefetch" href="https://connect.facebook.net" />
+<script is:inline src="/ids.js" defer></script>
 
 <script is:inline set:html={`window.VSM=${JSON.stringify({
   wa: SITE.whatsapp, ga4: SITE.ga4, pixel: SITE.metaPixel, lead: SITE.leadEndpoint,

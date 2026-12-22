@@ -11,9 +11,9 @@ export const LOCALS = [
     slug: 'graphic-design-course-in-meerut',
     kind: 'course',
     course: 'graphic-design',
-    title: 'Graphic Design Course in Meerut | VSM Scholars',
+    title: 'Graphic Design Classes in Meerut | VSM Scholars',
     description:
-      'Graphic design course in Meerut with Photoshop, Illustrator, Canva and branding, practised on live agency client work. Free demo class, weekday or weekend batches.',
+      'Graphic design classes in Meerut for students, freelancers and business owners. Weekday and weekend batches, live client briefs, and a free demo before you decide.',
     eyebrow: 'Graphic design · Meerut',
     h1: 'Graphic design course in Meerut',
     lead:
@@ -72,7 +72,7 @@ export const LOCALS = [
     module: 'social-media-marketing',
     title: 'Social Media Marketing Course in Meerut | VSM Scholars',
     description:
-      'Social media marketing training in Meerut: content planning, reels strategy, page growth, Meta ads and community management, practised on live client pages.',
+      'Learn to run brand pages in Meerut, not just post on them: calendars that hold, reels that get watched, and paid promotion that pays back. Free demo class.',
     eyebrow: 'Social media marketing · Meerut',
     h1: 'Social media marketing course in Meerut',
     lead:
@@ -126,7 +126,7 @@ export const LOCALS = [
     module: 'photoshop',
     title: 'Photoshop Course in Meerut | VSM Scholars',
     description:
-      'Adobe Photoshop training in Meerut: layers and masking, retouching, compositing, mockups and ad creatives, taught on real client work with a free demo class.',
+      'Photoshop classes in Meerut for anyone who wants paid design work: the tools agencies actually use daily, learned on live client briefs. Free demo class.',
     eyebrow: 'Adobe Photoshop · Meerut',
     h1: 'Photoshop course in Meerut',
     lead:
