@@ -1,8 +1,28 @@
 ---
 import { SITE } from '../config/site.js';
+import { LOCALS } from '../data/locations.js';
+
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
-const isActive = (href: string) =>
-  path === href || path.startsWith(href) || (href === '/blog/' && /-in-meerut\/$/.test(path));
+
+type Local = { kind: string; slug: string };
+// landing pages for a course or a module light up Courses
+const COURSE_PAGES = new Set(
+  (LOCALS as Local[]).filter((p) => p.kind === 'course' || p.kind === 'module').map((p) => `/${p.slug}/`)
+);
+// guides and area pages are listed on the blog, so they light up Blog
+const GUIDE_PAGES = new Set([
+  ...(LOCALS as Local[]).filter((p) => p.kind !== 'course' && p.kind !== 'module').map((p) => `/${p.slug}/`),
+  '/digital-marketing-course-in-meerut/',
+  '/seo-course-in-meerut/',
+  '/google-ads-course-in-meerut/',
+  '/video-editing-course-in-meerut/',
+]);
+// the institute page belongs to neither, so nothing is highlighted there
+const isActive = (href: string) => {
+  if (href === '/courses/') return path.startsWith('/courses/') || COURSE_PAGES.has(path);
+  if (href === '/blog/') return path === '/blog/' || GUIDE_PAGES.has(path);
+  return path === href || path.startsWith(href);
+};
 ---
 <header class="hd"><div class="wrap"><a href="/" class="logo"><i class="lg" aria-hidden="true"></i><span class="lt"><b>{SITE.name}</b><small>{SITE.tagline}</small></span></a><nav class="nav" aria-label="Main"><a class={`l${isActive("/courses/") ? " on" : ""}`} href="/courses/">Courses</a><a class={`l${isActive("/about/") ? " on" : ""}`} href="/about/">About</a><a class={`l${isActive("/placements/") ? " on" : ""}`} href="/placements/">Placements</a><a class={`l${isActive("/admissions/") ? " on" : ""}`} href="/admissions/">Admissions</a><a class={`l${isActive("/blog/") ? " on" : ""}`} href="/blog/">Blog</a><a class={`l${isActive("/contact/") ? " on" : ""}`} href="/contact/">Contact</a><a class="btn sm" href="/contact/">Free demo class <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="burger" aria-label="Open menu"><i></i><i></i></button></nav></div></header>
 <div class="menu" role="dialog" aria-label="Menu"><div class="top"><a href="/" class="logo"><i class="lg" aria-hidden="true"></i><span class="lt"><b>{SITE.name}</b><small>{SITE.tagline}</small></span></a><button class="x" aria-label="Close menu">&times;</button></div><nav><a href="/">Home</a><a href="/courses/">Courses</a><a href="/about/">About</a><a href="/placements/">Placements</a><a href="/admissions/">Admissions</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
