@@ -98,19 +98,19 @@ for (const route of [...routes, '/404.html']) {
 // sitemap + robots
 const smIndex = join(DIST, 'sitemap-index.xml');
 if (!existsSync(smIndex)) bad('sitemap-index.xml', 'missing');
-const sm0 = join(DIST, 'sitemap-0.xml');
-if (!existsSync(sm0)) bad('sitemap-0.xml', 'missing');
+const sm0 = join(DIST, 'sitemap.xml');
+if (!existsSync(sm0)) bad('sitemap.xml', 'missing');
 else {
   const locs = [...readFileSync(sm0, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  for (const r of routes) if (!locs.includes(SITE.url + r)) bad('sitemap-0.xml', `does not list ${r}`);
-  for (const u of locs) if (!routes.includes(u.replace(SITE.url, ''))) bad('sitemap-0.xml', `unknown url ${u}`);
-  console.log(`\nsitemap-0.xml: ${locs.length} urls`);
+  for (const r of routes) if (!locs.includes(SITE.url + r)) bad('sitemap.xml', `does not list ${r}`);
+  for (const u of locs) if (!routes.includes(u.replace(SITE.url, ''))) bad('sitemap.xml', `unknown url ${u}`);
+  console.log(`\nsitemap.xml: ${locs.length} urls`);
 }
 const robots = join(DIST, 'robots.txt');
 if (!existsSync(robots)) bad('robots.txt', 'missing');
 else {
   const t = readFileSync(robots, 'utf8');
-  if (!t.includes(SITE.url + '/sitemap-index.xml')) bad('robots.txt', 'no Sitemap: line for this domain');
+  if (!t.includes(SITE.url + '/sitemap.xml')) bad('robots.txt', 'no Sitemap: line for this domain');
   if (/^Disallow: \/$/m.test(t)) bad('robots.txt', 'blocks the whole site');
 }
 

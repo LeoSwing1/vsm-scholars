@@ -16,4 +16,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+Sitemap: https://vsmscholars.com/sitemap.xml
 Sitemap: https://vsmscholars.com/sitemap-index.xml
