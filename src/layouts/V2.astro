@@ -1,0 +1,109 @@
+---
+import '../styles/ns.css';
+import { SITE } from '../config/site.js';
+import { COURSES } from '../data/courses.js';
+import { PROOF, LOCATIONS } from '../config/proof.js';
+const { title, description, wide = false } = Astro.props;
+const WA = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi, I want details about the courses at VSM Scholars.')}`;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="noindex" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jakarta.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist.woff2" crossorigin />
+<script is:inline>document.documentElement.className='js'</script>
+</head>
+<body>
+
+<div id="sp" aria-hidden="true"><div class="spin">
+ <img class="splogo" src="/assets/img/logo-badge.png" alt="" width="74" height="74" />
+ <div class="spname">VSM SCHOLARS<em>THE DIGITAL SCHOOL</em></div>
+ <div class="spbar"><i id="spb"></i></div>
+ <div class="sppct" id="spp">0%</div>
+</div></div>
+
+<div class="ann">New batch every month in <b>Meerut</b> &amp; <b>Noida</b> · Walk in for a free demo class</div>
+
+<header class="hd"><div class="wrap hdin">
+ <a class="brand" href="/v2/"><img src="/assets/img/logo-badge.png" alt="VSM Scholars" width="40" height="40" />
+  <b>VSM SCHOLARS<span>The Digital School</span></b></a>
+ <nav class="nav">
+  <div><button aria-haspopup="true">Programs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+   <div class="drop">{COURSES.map((c)=>(<a href={`/v2/courses/${c.slug}/`}><b>{c.name}</b><em>{c.modules.length} modules · live client work</em></a>))}
+    <a href="/v2/courses/"><b>All programs</b><em>Compare all three</em></a></div></div>
+  <div><a href="/v2/institute/" class={path.includes('/institute')?'on':''}>Institute</a></div>
+  <div><a href="/v2/outcomes/" class={path.includes('/outcomes')?'on':''}>Outcomes</a></div>
+  <div><a href="/v2/contact/" class={path.includes('/contact')?'on':''}>Contact</a></div>
+ </nav>
+ <div class="hdr">
+  <a class="btn o" href="/v2/courses/">Explore courses</a>
+  <a class="btn p" href="/v2/demo/">Book a Free Demo</a>
+ </div>
+</div></header>
+
+<main class={wide?'':''}><slot /></main>
+
+<footer class="ftr"><div class="wrap">
+ <div class="fg">
+  <div>
+   <a class="brand" href="/v2/" style="margin-bottom:14px"><img src="/assets/img/logo-badge.png" alt="" width="40" height="40" /><b style="color:#fff">VSM SCHOLARS<span style="color:#7D8F84">The Digital School</span></b></a>
+   {LOCATIONS.map((l)=>(<p style="font-size:13px;margin-top:10px"><b style="color:#fff">{l.city}</b><br />{l.line}<br />{l.hours}</p>))}
+  </div>
+  <div><h6>Programs</h6>{COURSES.map((c)=><a href={`/v2/courses/${c.slug}/`}>{c.name}</a>)}<a href="/v2/courses/">All courses</a></div>
+  <div><h6>Institute</h6><a href="/v2/institute/">The institute</a><a href="/v2/outcomes/">Outcomes</a><a href="/v2/admissions/">Admissions</a><a href="/v2/demo/">Free demo class</a></div>
+  <div><h6>Help</h6><a href="/v2/contact/">Contact</a><a href="/faq/">FAQ</a><a href="/refund-policy/">Fees &amp; refunds</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+ <div class="fbot"><span>© 2026 VSM Scholars — a VSM Marketing company</span><span>{SITE.phoneLabel} · {SITE.email}</span></div>
+</div></footer>
+
+<div class="callbar">
+ <span>Batch timings ya fees poochni hai? Call <b>{SITE.phoneLabel}</b></span>
+ <a class="cb" href={WA}>Request a call &rarr;</a>
+</div>
+
+<script is:inline>
+(function(){
+ /* splash */
+ var sp=document.getElementById('sp'),b=document.getElementById('spb'),t=document.getElementById('spp'),p=0,done=false;
+ function set(v){p=Math.min(100,v);if(b)b.style.width=p+'%';if(t)t.textContent=Math.round(p)+'%'}
+ var iv=setInterval(function(){if(p<88)set(p+Math.random()*11)},130);
+ function finish(){if(done)return;done=true;clearInterval(iv);set(100);
+  setTimeout(function(){sp&&sp.classList.add('done')},330);}
+ if(document.readyState==='complete')finish(); else addEventListener('load',finish);
+ setTimeout(finish,3000);
+
+ /* scroll reveal */
+ var rv=document.querySelectorAll('.rv');
+ if(rv.length&&'IntersectionObserver'in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8%'});
+  rv.forEach(function(e){io.observe(e)});
+ } else { rv.forEach(function(e){e.classList.add('in')}) }
+ setTimeout(function(){rv.forEach(function(e){e.classList.add('in')})},2600);
+
+ /* curriculum tabs, where present */
+ var tabs=document.querySelectorAll('.tab');
+ tabs.forEach(function(x){x.addEventListener('click',function(){
+  tabs.forEach(function(y){y.setAttribute('aria-selected','false')});
+  x.setAttribute('aria-selected','true');
+  document.querySelectorAll('[data-pane]').forEach(function(pn){
+   pn.style.display = pn.getAttribute('data-pane')===x.getAttribute('data-t') ? '' : 'none'})})});
+
+ /* lead forms */
+ document.querySelectorAll('[data-lead]').forEach(function(f){
+  f.addEventListener('submit',function(e){e.preventDefault();
+   var d=new FormData(f),m='New demo booking%0A';
+   d.forEach(function(v,k){m+=k+': '+v+'%0A'});
+   window.open('https://wa.me/918279574755?text='+m,'_blank')})});
+ document.querySelectorAll('[data-google]').forEach(function(g){
+  g.addEventListener('click',function(){
+   alert('Google sign-in abhi wire nahi hua — OAuth client ID chahiye. Tab tak form bhar dijiye.')})});
+})();
+</script>
+</body></html>

@@ -1,0 +1,436 @@
+---
+import { SITE } from '../config/site.js';
+import { COURSES } from '../data/courses.js';
+import { PROOF, LOCATIONS } from '../config/proof.js';
+
+const WA = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi, I want details about the courses at VSM Scholars.')}`;
+const WHY = [
+  ['Live client accounts, not practice files', 'VSM Scholars runs inside VSM Marketing, a working agency. From week one you work on campaigns, creatives and edits that go out to real clients.'],
+  ['Trainers who still do the work', 'Every trainer runs client work during the week and teaches the same work in class. Nothing taught here is a year out of date.'],
+  ['An internship pathway in-house', 'Strong students are considered for internships at VSM Marketing — same office, payroll side, not a certificate on paper.'],
+];
+const FAQS = [
+  ['Classes offline hoti hain ya online?', 'Both. Meerut and Noida mein offline batches chalte hain, aur online batch bhi available hai. Demo class mein dono dikha diya jaata hai.'],
+  ['Koi background chahiye?', 'Nahi. Har course zero se shuru hota hai. Graphic Design aur Video Editing ke liye laptop zaroori hai; Digital Marketing phone se bhi start ho sakta hai.'],
+  ['Fees kitni hai?', 'Fees course aur batch pe depend karti hai, isliye hum website pe publish nahi karte. Demo class ke baad office aapko exact plan aur installment option bata dega.'],
+  ['Job milegi?', 'Hum job guarantee nahi dete — koi bhi institute imaandari se nahi de sakta. Jo hum dete hain: live client work, ek asli portfolio, aur in-house internship ka raasta.'],
+];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VSM Scholars — Digital Skills Institute, Meerut &amp; Noida</title>
+<meta name="robots" content="noindex" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jakarta.woff2" crossorigin />
+<script is:inline>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:Jak;src:url(/assets/fonts/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Geist;src:url(/assets/fonts/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+ --ink:#0A0F0C; --ink2:#111A14; --line:#E4E8E5; --dline:rgba(255,255,255,.12);
+ --g:#0FA958; --g2:#16C964; --gd:#0A7B3F;
+ --mut:#5B6660; --dim:#9FB0A6; --bg:#fff; --soft:#F5F8F6;
+ --f:Jak,system-ui,sans-serif; --d:Geist,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.03em;line-height:1.06;font-weight:600}
+h1{font-size:clamp(34px,4.6vw,58px)}
+h2{font-size:clamp(26px,3.3vw,42px)}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--g2)}
+.sec{padding:clamp(56px,7vw,96px) 0}
+.sec.soft{background:var(--soft)}
+
+/* announcement + header */
+.ann{background:var(--ink);color:#CFE8DA;font-size:12.5px;padding:9px 0;text-align:center}
+.ann b{color:var(--g2);font-weight:600}
+.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdin{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand b{font-family:var(--d);font-size:16.5px;letter-spacing:-.02em;font-weight:600;line-height:1.1}
+.brand span{display:block;font-size:9.5px;letter-spacing:.17em;color:var(--mut);font-weight:600;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav>div{position:relative}
+.nav a,.nav button{font:inherit;font-size:14.5px;color:#2A332D;padding:9px 13px;border-radius:9px;border:0;background:0;cursor:pointer;display:flex;align-items:center;gap:5px}
+.nav a:hover,.nav button:hover{background:var(--soft)}
+.nav svg{width:13px;height:13px;opacity:.5}
+.drop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1px solid var(--line);border-radius:14px;
+ box-shadow:0 18px 50px rgba(10,15,12,.13);padding:8px;width:310px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s}
+.nav>div:hover .drop,.nav>div:focus-within .drop{opacity:1;visibility:visible;transform:none}
+.drop a{display:block;padding:11px 12px;border-radius:9px}
+.drop a b{display:block;font-size:14.5px;font-weight:600}
+.drop a em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:2px}
+.hdr{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;
+ font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn.p{background:var(--g);color:#fff}
+.btn.p:hover{background:var(--gd)}
+.btn.o{border-color:var(--line);background:#fff}
+.btn.o:hover{border-color:#B9C4BD}
+.btn.w{background:#fff;color:var(--ink)}
+.btn.gh{border-color:var(--dline);color:#fff}
+.burger{display:none}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:clamp(44px,5vw,72px) 0 clamp(52px,6vw,84px)}
+.hero::before{content:'';position:absolute;inset:-40% -20% auto -20%;height:130%;pointer-events:none;
+ background:radial-gradient(38% 52% at 18% 18%,rgba(22,201,100,.20),transparent 68%),
+ radial-gradient(34% 46% at 72% 4%,rgba(15,169,88,.14),transparent 70%)}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr}}
+.hero h1{margin-top:16px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--g2)}
+.hero .lede{margin-top:18px;font-size:clamp(15px,1.4vw,17.5px);color:#C3D2C9;max-width:50ch}
+.rot{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+ font-weight:700;color:var(--g2);min-height:20px}
+.rot span{transition:opacity .3s ease}
+.rot span.out{opacity:0}
+.ra{background:0;border:0;color:var(--g2);font-size:19px;line-height:1;cursor:pointer;padding:0 2px;opacity:.65;font-family:inherit}
+.ra:hover{opacity:1}
+.plabel{margin-top:26px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7D8F84;font-weight:600}
+.prow{display:flex;gap:22px;margin-top:9px;flex-wrap:wrap}
+.prow a{font-size:14.5px;color:#D4E2D9;border-bottom:1px solid transparent;padding-bottom:2px}
+.prow a:hover{color:#fff;border-color:var(--g2)}
+.hcta{display:flex;gap:11px;margin-top:28px;flex-wrap:wrap}
+.hproof{display:flex;gap:26px;margin-top:34px;padding-top:24px;border-top:1px solid var(--dline);flex-wrap:wrap}
+.hproof div b{font-family:var(--d);font-size:21px;font-weight:600;display:block}
+.hproof div span{font-size:12px;color:var(--dim)}
+.star{color:#FFC53D}
+
+/* form card */
+.form{background:#fff;color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 26px 70px rgba(0,0,0,.4)}
+.form h3{font-size:19px}
+.form p.sub{font-size:13px;color:var(--mut);margin-top:5px}
+.fld{margin-top:13px}
+.fld label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.fld input,.fld select{width:100%;height:44px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font:inherit;font-size:14.5px;background:#fff}
+.fld input:focus,.fld select:focus{outline:2px solid var(--g);outline-offset:-1px;border-color:var(--g)}
+.gbtn{width:100%;height:46px;margin-top:16px;border:1px solid var(--line);border-radius:10px;background:#fff;
+ display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:.16s}
+.gbtn:hover{border-color:#B9C4BD;box-shadow:0 2px 8px rgba(10,15,12,.07)}
+.gbtn svg{width:18px;height:18px}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 2px}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.or span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.chk{display:flex;gap:9px;align-items:flex-start;margin-top:13px;font-size:12.5px;color:var(--mut)}
+.chk input{width:16px;height:16px;margin-top:2px;accent-color:var(--g)}
+.form .btn{width:100%;margin-top:16px;height:48px}
+.fnote{font-size:11.5px;color:var(--mut);text-align:center;margin-top:11px}
+
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media(max-width:860px){.trust{grid-template-columns:1fr 1fr}}
+.trust div{background:#fff;padding:22px 20px}
+.trust b{display:block;font-family:var(--d);font-size:23px;font-weight:600}
+.trust span{font-size:12.5px;color:var(--mut)}
+
+/* programs */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+@media(max-width:940px){.pg{grid-template-columns:1fr}}
+.pc{border:1px solid var(--line);border-radius:16px;background:#fff;padding:26px;display:flex;flex-direction:column;transition:.18s}
+.pc:hover{border-color:var(--g);box-shadow:0 14px 36px rgba(15,169,88,.1);transform:translateY(-2px)}
+.pc h3{font-size:22px}
+.pc .bl{font-size:13.5px;color:var(--mut);margin-top:10px;min-height:66px}
+.meta{display:flex;gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.meta b{display:block;font-family:var(--d);font-size:17px;font-weight:600}
+.meta span{font-size:11.5px;color:var(--mut)}
+.pc .btn{margin-top:18px}
+
+/* curriculum */
+.tabs{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+.tab{font:inherit;font-size:14px;font-weight:600;padding:10px 17px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mods{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.mod{display:flex;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mod:last-child{border-bottom:0}
+.mod em{font-style:normal;font-family:var(--d);font-size:12.5px;color:var(--g);font-weight:600;width:28px;flex-shrink:0}
+.mod b{font-weight:500;font-size:15px}
+.mod a{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.mod a:hover{color:var(--g)}
+
+/* why */
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+@media(max-width:940px){.wg{grid-template-columns:1fr}}
+.wc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.wc em{font-style:normal;font-family:var(--d);font-size:12px;color:var(--g);font-weight:700;letter-spacing:.1em}
+.wc h3{font-size:19px;margin-top:12px}
+.wc p{font-size:13.5px;color:var(--mut);margin-top:10px}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,54px);align-items:center}
+@media(max-width:900px){.rv{grid-template-columns:1fr}}
+.rvbig{font-family:var(--d);font-size:clamp(60px,9vw,108px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.rvbig span{font-size:.4em;color:#FFC53D}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.qg{grid-template-columns:1fr}}
+.q{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.q p{font-size:13.5px;color:#3A453E}
+.q .ph{color:#A9B5AE}
+.q .who{margin-top:14px;font-size:12px;color:var(--mut)}
+
+/* trainers */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:860px){.tg{grid-template-columns:1fr}}
+.tc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.tc .ph2{aspect-ratio:4/3;background:linear-gradient(160deg,#EDF3EF,#E2EBE5);display:grid;place-items:center;color:#9FB0A6;font-size:12.5px}
+.tc .nm{padding:18px 20px}
+.tc .nm b{display:block;font-size:15.5px}
+.tc .nm span{font-size:12.5px;color:var(--mut)}
+
+/* tools */
+.logos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.logos span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13.5px;color:#3A453E;background:#fff}
+
+/* faq */
+.faq{margin-top:30px;border-top:1px solid var(--line)}
+.fq{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;padding:19px 0;display:flex;gap:16px;align-items:center;font-weight:600;font-size:16px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:'+';margin-left:auto;font-size:22px;color:var(--g);font-weight:400}
+.fq[open] summary::after{content:'–'}
+.fq p{padding:0 0 20px;font-size:14.5px;color:var(--mut);max-width:72ch}
+
+/* cta band */
+.band{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(32px,5vw,58px);position:relative;overflow:hidden}
+.band::before{content:'';position:absolute;inset:-50% -20% auto auto;width:70%;height:170%;filter:blur(46px);opacity:.5;
+ background:radial-gradient(45% 50% at 60% 30%,rgba(22,201,100,.6),transparent 70%)}
+.band>*{position:relative;z-index:2}
+.band h2{color:#fff}
+.band p{color:#C3D2C9;margin-top:14px;max-width:52ch;font-size:15px}
+
+/* sticky call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--g);color:#fff;
+ display:flex;align-items:center;justify-content:center;gap:16px;padding:13px 16px;font-size:14px;flex-wrap:wrap}
+.callbar b{font-weight:700}
+.callbar a.cb{background:#fff;color:var(--gd);border-radius:8px;padding:7px 15px;font-weight:600;font-size:13.5px}
+body{padding-bottom:62px}
+
+/* footer */
+.ftr{background:var(--ink2);color:#C3D2C9;padding:56px 0 24px}
+.fg{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:30px}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}}
+.ftr h6{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#7D8F84;margin-bottom:13px;font-weight:600}
+.ftr a{display:block;font-size:13.5px;padding:4px 0}
+.ftr a:hover{color:#fff}
+.fbot{margin-top:40px;padding-top:18px;border-top:1px solid var(--dline);display:flex;justify-content:space-between;
+ gap:14px;flex-wrap:wrap;font-size:12.5px;color:#7D8F84}
+@media(max-width:820px){
+ .nav{display:none}.burger{display:inline-flex}.hdr .btn.o{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ann">New batch every month in <b>Meerut</b> &amp; <b>Noida</b> · Walk in for a free demo class</div>
+
+<header class="hd"><div class="wrap hdin">
+ <a class="brand" href="/"><img src="/assets/img/logo-badge.png" alt="VSM Scholars" width="40" height="40" />
+  <b>VSM SCHOLARS<span>The Digital School</span></b></a>
+ <nav class="nav">
+  <div><button aria-haspopup="true">Programs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+   <div class="drop">{COURSES.map((c)=>(<a href={`/courses/${c.slug}/`}><b>{c.name}</b><em>{c.modules.length} modules · live client work</em></a>))}</div></div>
+  <div><a href="/digital-marketing-institute-in-meerut/">Institute</a></div>
+  <div><a href="/placements/">Outcomes</a></div>
+  <div><a href="/blog/">Guides</a></div>
+ </nav>
+ <div class="hdr">
+  <a class="btn o" href="/courses/">Explore courses</a>
+  <a class="btn p" href="#apply">Book a Free Demo</a>
+ </div>
+</div></header>
+
+<section class="hero"><div class="wrap hgrid">
+ <div>
+  <div class="rot">
+   <button class="ra" type="button" data-rot="-1" aria-label="Previous">&lsaquo;</button>
+   <span data-rotline>The market stopped asking for certificates</span>
+   <button class="ra" type="button" data-rot="1" aria-label="Next">&rsaquo;</button>
+  </div>
+  <h1>Become the professional who can <em>actually do the work.</em></h1>
+  <p class="lede">Skills that compound. Live client accounts from week one, trainers who still ship, and a portfolio that exists before you finish.</p>
+  <p class="plabel">Programs</p>
+  <div class="prow">
+   {COURSES.map((c)=><a href={`/courses/${c.slug}/`}>{c.name}</a>)}
+  </div>
+  <div class="hcta">
+   <a class="btn p" href="#apply">Book a Free Demo</a>
+   <a class="btn gh" href="#curriculum">Explore curriculum &nbsp;&rarr;</a>
+  </div>
+  <div class="hproof">
+   <div><b><span class="star">★</span> {PROOF.googleRating}</b><span>{PROOF.googleReviews} Google reviews</span></div>
+   <div><b>{PROOF.instagramFollowers}</b><span>on Instagram</span></div>
+   <div><b>2</b><span>campuses — Meerut &amp; Noida</span></div>
+   <div><b>21</b><span>modules across 3 courses</span></div>
+  </div>
+ </div>
+ <form class="form" id="apply" data-lead>
+  <h3>Book a free demo class</h3>
+  <p class="sub">Sit in a real class before you pay anything.</p>
+  <button class="gbtn" type="button" data-google>
+   <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+   </svg>
+   Continue with Google
+  </button>
+  <div class="or"><span>or fill the form</span></div>
+  <div class="fld"><label for="n">Name *</label><input id="n" name="name" required placeholder="Your full name" /></div>
+  <div class="fld"><label for="p">Phone number *</label><input id="p" name="phone" type="tel" required placeholder="+91" /></div>
+  <div class="fld"><label for="e">Email</label><input id="e" name="email" type="email" placeholder="you@example.com" /></div>
+  <div class="fld"><label for="c">Course of interest *</label>
+   <select id="c" name="course" required>
+    <option value="">Select a course</option>
+    {COURSES.map((c)=><option value={c.slug}>{c.name}</option>)}
+    <option value="unsure">Not sure yet</option>
+   </select></div>
+  <div class="fld"><label for="l">Campus</label>
+   <select id="l" name="campus">{LOCATIONS.map((l)=><option>{l.city}</option>)}<option>Online</option></select></div>
+  <label class="chk"><input type="checkbox" name="wa" checked /> Send me batch dates and updates on WhatsApp</label>
+  <button class="btn p" type="submit">Book my demo class</button>
+  <p class="fnote">No fees to book. Office aapko call karke batch timing bata dega.</p>
+ </form>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="trust">
+  <div><b><span class="star">★</span> {PROOF.googleRating}</b><span>Rated by {PROOF.googleReviews} students and parents on Google</span></div>
+  <div><b>Since 2021</b><span>Run inside VSM Marketing, a working digital agency</span></div>
+  <div><b>Mon–Sat</b><span>Offline batches in Meerut &amp; Noida, plus online</span></div>
+  <div><b>Zero to job-ready</b><span>No prior background needed in any course</span></div>
+ </div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+ <p class="eyebrow" style="color:var(--g)">Programs</p>
+ <h2 style="margin-top:12px">Three courses. Each one ends with a portfolio.</h2>
+ <div class="pg">
+  {COURSES.map((c)=>(
+   <div class="pc">
+    <h3>{c.name}</h3>
+    <p class="bl">{c.blurb}</p>
+    <div class="meta">
+     <div><b>{c.modules.length}</b><span>modules</span></div>
+     <div><b>Live</b><span>client work</span></div>
+     <div><b>Offline<br />+ online</b><span>batches</span></div>
+    </div>
+    <a class="btn o" href={`/courses/${c.slug}/`}>View curriculum &nbsp;&rarr;</a>
+   </div>))}
+ </div>
+</div></section>
+
+<section class="sec" id="curriculum"><div class="wrap">
+ <p class="eyebrow" style="color:var(--g)">Curriculum</p>
+ <h2 style="margin-top:12px">Every module, in order.</h2>
+ <div class="tabs" role="tablist">
+  {COURSES.map((c,i)=><button class="tab" role="tab" data-t={c.slug} aria-selected={i===0?'true':'false'}>{c.name}</button>)}
+ </div>
+ {COURSES.map((c,i)=>(
+  <div class="mods" data-pane={c.slug} style={i===0?'':'display:none'}>
+   {c.modules.map((m,j)=>(
+    <div class="mod"><em>{String(j+1).padStart(2,'0')}</em><b>{m.name}</b>
+     <a href={`/courses/${c.slug}/${m.slug}/`}>Read module &rarr;</a></div>))}
+  </div>))}
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+ <p class="eyebrow" style="color:var(--g)">Why VSM Scholars</p>
+ <h2 style="margin-top:12px">An institute inside an agency.</h2>
+ <div class="wg">{WHY.map(([h,p],i)=>(<div class="wc"><em>0{i+1}</em><h3>{h}</h3><p>{p}</p></div>))}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <p class="eyebrow" style="color:var(--g)">Trainers</p>
+ <h2 style="margin-top:12px">The people who take your class.</h2>
+ <div class="tg">{[1,2,3].map((i)=>(<div class="tc"><div class="ph2">Trainer photo {i}</div>
+  <div class="nm"><b>Trainer name</b><span>Role · what they teach</span></div></div>))}</div>
+ <p style="font-size:12.5px;color:var(--mut);margin-top:14px">( trainer photos, names and roles pending )</p>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+ <div class="rv">
+  <div>
+   <p class="eyebrow" style="color:var(--g)">What students say</p>
+   <div class="rvbig">{PROOF.googleRating}<span>★</span></div>
+   <p style="font-size:14px;color:var(--mut);margin-top:8px">from <b style="color:var(--ink)">{PROOF.googleReviews} Google reviews</b></p>
+   <a class="btn o" style="margin-top:20px" href={PROOF.googleUrl} target="_blank" rel="noopener">Read them on Google &nbsp;&rarr;</a>
+  </div>
+  <div class="qg">{[1,2,3,4].map(()=>(<div class="q"><p>“<span class="ph">Pick one of the {PROOF.googleReviews} reviews and paste it here.</span>”</p>
+   <div class="who">Student name · Course · Year</div></div>))}</div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap" style="text-align:center">
+ <p class="eyebrow" style="color:var(--g)">Tools taught in class</p>
+ <div class="logos"><span>Google Ads</span><span>Meta Ads Manager</span><span>GA4</span><span>Search Console</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>Premiere Pro</span><span>After Effects basics</span></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+ <p class="eyebrow" style="color:var(--g)">Questions</p>
+ <h2 style="margin-top:12px">Jo sab poochte hain.</h2>
+ <div class="faq">{FAQS.map(([q,a])=>(<details class="fq"><summary>{q}</summary><p>{a}</p></details>))}</div>
+</div></section>
+
+<section class="sec"><div class="wrap"><div class="band">
+ <h2>Demo class free hai. Fees baad mein.</h2>
+ <p>Ek asli class mein baithiye, trainer se miliye, batch dekhiye — phir decide kijiye. Meerut aur Noida dono campus pe.</p>
+ <div class="hcta"><a class="btn w" href="#apply">Book a Free Demo</a><a class="btn gh" href={WA}>WhatsApp &nbsp;&rarr;</a></div>
+</div></div></section>
+
+<footer class="ftr"><div class="wrap">
+ <div class="fg">
+  <div>
+   <a class="brand" href="/" style="margin-bottom:14px"><img src="/assets/img/logo-badge.png" alt="" width="40" height="40" /><b style="color:#fff">VSM SCHOLARS<span style="color:#7D8F84">The Digital School</span></b></a>
+   {LOCATIONS.map((l)=>(<p style="font-size:13px;margin-top:10px"><b style="color:#fff">{l.city}</b><br />{l.line}<br />{l.hours}</p>))}
+  </div>
+  <div><h6>Programs</h6>{COURSES.map((c)=><a href={`/courses/${c.slug}/`}>{c.name}</a>)}<a href="/courses/">All courses</a></div>
+  <div><h6>Institute</h6><a href="/about/">About</a><a href="/digital-marketing-institute-in-meerut/">The institute</a><a href="/admissions/">Admissions</a><a href="/placements/">Outcomes</a><a href="/free-demo-class/">Free demo</a></div>
+  <div><h6>Help</h6><a href="/faq/">FAQ</a><a href="/refund-policy/">Fees &amp; refunds</a><a href="/contact/">Contact</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+ <div class="fbot"><span>© 2026 VSM Scholars — a VSM Marketing company</span><span>{SITE.phoneLabel} · {SITE.email}</span></div>
+</div></footer>
+
+<div class="callbar">
+ <span>Batch timings ya fees poochni hai? Call <b>{SITE.phoneLabel}</b></span>
+ <a class="cb" href={WA}>Request a call &rarr;</a>
+</div>
+
+<script is:inline>
+(function(){
+ var LINES=['The market stopped asking for certificates',
+            'Live client accounts from week one',
+            'Taught inside a working agency',
+            'A portfolio before you finish'];
+ var el=document.querySelector('[data-rotline]'), ix=0, timer;
+ function show(n){ix=(n+LINES.length)%LINES.length;el.classList.add('out');
+  setTimeout(function(){el.textContent=LINES[ix];el.classList.remove('out')},300);}
+ function auto(){clearInterval(timer);timer=setInterval(function(){show(ix+1)},4200);}
+ if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){auto();
+  document.querySelectorAll('[data-rot]').forEach(function(b){
+   b.addEventListener('click',function(){show(ix+ +b.getAttribute('data-rot'));auto();})});}
+ var tabs=document.querySelectorAll('.tab');
+ tabs.forEach(function(t){t.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+  t.setAttribute('aria-selected','true');
+  document.querySelectorAll('[data-pane]').forEach(function(p){
+   p.style.display = p.getAttribute('data-pane')===t.getAttribute('data-t') ? '' : 'none';});
+ })});
+ var f=document.querySelector('[data-lead]');
+ if(f)f.addEventListener('submit',function(e){e.preventDefault();
+  var d=new FormData(f), m='New demo booking%0A';
+  d.forEach(function(v,k){m+=k+': '+v+'%0A'});
+  window.open('https://wa.me/918279574755?text='+m,'_blank');});
+ var g=document.querySelector('[data-google]');
+ if(g)g.addEventListener('click',function(){
+  alert('Google sign-in abhi wire nahi hua — OAuth client ID chahiye. Tab tak form bhar dijiye.');});
+})();
+</script>
+</body></html>

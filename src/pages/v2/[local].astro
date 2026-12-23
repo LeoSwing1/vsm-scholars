@@ -1,0 +1,38 @@
+---
+import V2 from '../../layouts/V2.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { LOCALS } from '../../data/locations.js';
+import { COURSES } from '../../data/courses.js';
+export function getStaticPaths(){ return LOCALS.map((l)=>({ params:{ local:l.slug }, props:{ l } })); }
+const { l } = Astro.props;
+const course = COURSES.find((c)=>c.slug===l.course);
+---
+<V2 title={l.title} description={l.description}>
+<section class="phead"><div class="wrap">
+ <p class="crumb" style="color:#7D8F84"><a href="/v2/">Home</a> › {l.h1}</p>
+ <p class="eyebrow" style="margin-top:14px">{l.eyebrow}</p>
+ <h1>{l.h1}</h1>
+ <p class="lede">{l.lead}</p>
+ <div class="hcta"><a class="btn p" href="#apply">Book a Free Demo</a>
+  {course && <a class="btn gh" href={`/v2/courses/${course.slug}/`}>Full curriculum &nbsp;&rarr;</a>}</div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+ <div class="prose rvl">
+  {(l.intro||[]).map((p)=><p>{p}</p>)}
+  {course && (<div style="margin-top:34px">
+   <h2>What the course covers</h2>
+   <div class="mods" style="margin-top:18px">{course.modules.map((m,j)=>(
+    <div class="mod"><em>{String(j+1).padStart(2,'0')}</em><b>{m.name}</b>
+     <a href={`/courses/${course.slug}/${m.slug}/`}>Read &rarr;</a></div>))}</div>
+  </div>)}
+ </div>
+ <div class="sticky"><LeadForm preselect={l.course||''} heading="Book a free demo class" /></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap rvl">
+ <h2>Other courses in Meerut &amp; Noida</h2>
+ <div class="lgrid">{LOCALS.filter((x)=>x.slug!==l.slug).slice(0,6).map((x)=>(
+  <a class="lc" href={`/v2/${x.slug}/`}><b>{x.h1}</b><span>{x.eyebrow}</span></a>))}</div>
+</div></section>
+</V2>
