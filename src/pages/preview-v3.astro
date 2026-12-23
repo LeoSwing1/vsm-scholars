@@ -1,0 +1,208 @@
+---
+import { COURSES } from '../data/courses.js';
+import { SITE } from '../config/site.js';
+const SEASONS = [
+  { n: '01', tag: 'Growth', note: 'Campaigns that run on real budgets' },
+  { n: '02', tag: 'Craft',  note: 'Creative that ships to real brands' },
+  { n: '03', tag: 'Motion', note: 'Video that goes out on real channels' },
+];
+---
+<!DOCTYPE html><html lang="en-IN"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VSM Scholars — Digital skills, built on live work</title>
+<link rel="preload" href="/assets/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" />
+<style is:global>
+@font-face{font-family:'Grotesk';src:url('/assets/fonts/grotesk.woff2') format('woff2-variations');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Geist';src:url('/assets/fonts/geist.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Mono';src:url('/assets/fonts/geistmono.woff2') format('woff2-variations');font-weight:300 600;font-display:swap}
+:root{--bg:#05060A;--ink:#EEF2F7;--dim:#93A0B4;--faint:#556275;--edge:rgba(255,255,255,.09);
+ --g1:#1FE68C;--g2:#36D2FF;--g3:#9A7BFF;
+ --d:'Grotesk',sans-serif;--t:'Geist',sans-serif;--m:'Mono',monospace;--wrap:1280px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--t);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.04;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--d);font-weight:600;letter-spacing:-.04em;line-height:1;margin:0}
+.wrap{width:min(100% - 44px,var(--wrap));margin-inline:auto;position:relative;z-index:2}
+.mono{font-family:var(--m);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+/* reveal */
+html.js .r{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){html.js .r{opacity:1;transform:none;transition:none}}
+html.js .r.in{opacity:1;transform:none}
+html.js .r2{transition-delay:.09s}html.js .r3{transition-delay:.18s}html.js .r4{transition-delay:.27s}
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(16px);background:rgba(5,6,10,.55);border-bottom:1px solid var(--edge)}
+.hd .wrap{display:flex;align-items:center;height:68px;gap:26px}
+.hd b{font-family:var(--d);font-size:15.5px;font-weight:600;letter-spacing:-.02em}
+.hd nav{margin-left:auto;display:flex;gap:22px}
+.hd nav a{font-family:var(--m);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.hd nav a:hover{color:var(--ink)}
+.hd .cta{font-family:var(--m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+ padding:10px 16px;border-radius:999px;background:var(--g1);color:#04150C;font-weight:600}
+@media(max-width:900px){.hd nav{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:7vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(5,6,10,.74) 0%,rgba(5,6,10,.26) 36%,rgba(5,6,10,.92) 100%),
+  linear-gradient(100deg,rgba(5,6,10,.76) 0%,rgba(5,6,10,.34) 40%,transparent 68%)}
+.hero h1{font-size:clamp(46px,9.2vw,142px);letter-spacing:-.05em;line-height:.9}
+.hero h1 em{font-style:normal;background:linear-gradient(98deg,var(--g1),var(--g2) 52%,var(--g3));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:38px;flex-wrap:wrap}
+.hrow p{max-width:430px;color:var(--dim);font-size:17px;margin:0}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:999px;font-size:14.5px;font-weight:500;transition:.2s}
+.btn.p{background:var(--g1);color:#04150C;font-weight:600}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(31,230,140,.3)}
+.btn.g{border:1px solid var(--edge);background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.btn.g:hover{background:rgba(255,255,255,.1)}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3}
+/* seasons */
+.sec{padding:clamp(72px,10vw,150px) 0;position:relative;border-top:1px solid var(--edge)}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;flex-wrap:wrap;margin-bottom:56px}
+.shead h2{font-size:clamp(30px,4.4vw,62px)}
+.season{display:grid;grid-template-columns:150px 1fr 300px;gap:30px;padding:36px 0;border-top:1px solid var(--edge);position:relative;transition:.3s}
+.season:hover{background:linear-gradient(90deg,rgba(31,230,140,.05),transparent 70%)}
+.season:last-child{border-bottom:1px solid var(--edge)}
+.season .idx{font-family:var(--d);font-size:clamp(36px,4.4vw,62px);font-weight:600;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3);line-height:.9}
+.season:hover .idx{-webkit-text-stroke:1px var(--g1);color:rgba(31,230,140,.1)}
+.season h3{font-size:clamp(24px,3vw,40px);letter-spacing:-.04em}
+.season .eps{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.ep{font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;
+ border-radius:6px;border:1px solid var(--edge);color:var(--dim);background:rgba(255,255,255,.03)}
+.season aside{text-align:right}
+.season aside span{display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.season aside b{display:block;font-size:15px;font-weight:500;margin-top:5px;color:var(--dim)}
+.season aside .go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:var(--g1)}
+@media(max-width:900px){.season{grid-template-columns:70px 1fr}.season aside{display:none}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.nums i{display:block;background:#080A10;padding:30px 26px;font-style:normal}
+.nums b{display:block;font-family:var(--d);font-size:clamp(30px,3.6vw,50px);font-weight:600;letter-spacing:-.045em;
+ background:linear-gradient(140deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:8px}
+.nums em{display:block;font-style:normal;font-size:12.5px;color:#C98B2A;margin-top:9px;font-family:var(--m);letter-spacing:.05em}
+@media(max-width:860px){.nums{grid-template-columns:1fr 1fr}}
+.note{margin-top:20px;font-size:13.5px;color:var(--faint);font-family:var(--m);letter-spacing:.03em}
+</style></head><body>
+
+<header class="hd"><div class="wrap">
+ <b>VSM Scholars<span style="color:var(--g1)">®</span></b>
+ <nav><a href="/courses/">Seasons</a><a href="/digital-marketing-institute-in-meerut/">The Studio</a><a href="/placements/">Hire Grads</a><a href="/admissions/">Admissions</a></nav>
+ <a class="cta" href="/free-demo-class/">Free demo</a>
+</div></header>
+
+<section class="hero">
+ <canvas id="gl"></canvas>
+ <div class="wrap">
+   <span class="mono r" style="color:#8FF3C0">( Meerut · Est. 2021 · Intake open )</span>
+   <h1 class="r r2" style="margin-top:26px">Learn it.<br />Ship it.<br /><em>Show it.</em></h1>
+   <div class="hrow">
+     <p class="r r3">Three seasons of digital craft — marketing, design and video — taught inside a working agency. Every episode ends on a live client account.</p>
+     <div class="acts r r4">
+       <a class="btn p" href="/free-demo-class/">Book a free demo →</a>
+       <a class="btn g" href="/courses/">View seasons</a>
+     </div>
+   </div>
+ </div>
+ <span class="mono scrollhint">( scroll )</span>
+</section>
+
+<section class="sec"><div class="wrap">
+ <div class="shead">
+   <div><span class="mono r">( 01 — The series )</span><h2 class="r r2" style="margin-top:16px">Three seasons.<br />Twenty-one episodes.</h2></div>
+   <p class="r r3" style="max-width:360px;color:var(--dim);margin:0">Each season is a complete path. Each episode has its own page — what you learn, what you practise, the tools you use.</p>
+ </div>
+ {COURSES.map((c, i) => (
+   <a class="season r" href={`/courses/${c.slug}/`}>
+     <span class="idx">{SEASONS[i].n}</span>
+     <div>
+       <h3>{c.name}</h3>
+       <div class="eps">{c.modules.map((m) => <span class="ep">{m.name}</span>)}</div>
+     </div>
+     <aside>
+       <span>Season {SEASONS[i].n} · {SEASONS[i].tag}</span>
+       <b>{SEASONS[i].note}</b>
+       <span class="go">{c.modules.length} episodes →</span>
+     </aside>
+   </a>
+ ))}
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="shead"><div><span class="mono r">( 02 — The record )</span>
+   <h2 class="r r2" style="margin-top:16px">What we can prove.</h2></div>
+   <a class="btn g r r3" href="/placements/">Read the placement report →</a></div>
+ <div class="nums r r2">
+   <i><b>—</b><span>Students trained</span><em>needs real number</em></i>
+   <i><b>—</b><span>Placed in roles</span><em>needs real number</em></i>
+   <i><b>—</b><span>In-house interns at VSM</span><em>needs real number</em></i>
+   <i><b>2021</b><span>Running since</span></i>
+ </div>
+ <p class="note r r3">Three of these are deliberately blank. Give me the real figures and the company names and they go in — nothing here gets invented.</p>
+</div></section>
+
+<script is:inline>
+(function(){
+ document.documentElement.className+=' js';
+ var c=document.getElementById('gl');
+ var gl=c.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'})||c.getContext('experimental-webgl');
+ if(!gl){c.style.background='radial-gradient(70% 90% at 70% 10%,#0b4a30,#05060A 70%)';}
+ else{
+  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs=[
+  'precision highp float;uniform vec2 r;uniform float t;',
+  'vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return -1.+2.*fract(sin(p)*43758.5453123);}',
+  'float n3(vec3 p){vec3 i=floor(p),f=fract(p);vec3 u=f*f*(3.-2.*f);',
+  ' return mix(mix(mix(dot(h3(i+vec3(0,0,0)),f-vec3(0,0,0)),dot(h3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),',
+  '  mix(dot(h3(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),',
+  '  mix(mix(dot(h3(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),',
+  '  mix(dot(h3(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h3(i+vec3(1,1,1)),f-vec3(1,1,1)),u.x),u.y),u.z);}',
+  'float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p*=2.02;a*=.5;}return s;}',
+  'void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;',
+  ' float tt=t*.055;',
+  ' vec3 q=vec3(uv*1.5,tt);',
+  ' float w1=fbm(q);float w2=fbm(q+vec3(w1*1.6,w1*1.2,tt*.6)+5.2);',
+  ' float f=fbm(q+vec3(w2*1.9,w2*1.4,tt*.4)+9.7);',
+  ' f=f*.5+.5;',
+  ' vec3 cA=vec3(.016,.023,.039);vec3 cB=vec3(.047,.56,.33);',
+  ' vec3 cC=vec3(.12,.78,1.0);vec3 cD=vec3(.56,.44,1.0);',
+  ' vec3 col=mix(cA,cB,smoothstep(.34,.62,f));',
+  ' col=mix(col,cC,smoothstep(.58,.80,f)*.62);',
+  ' col=mix(col,cD,smoothstep(.74,.95,f)*.5);',
+  ' float fil=smoothstep(.015,.0,abs(fract(f*7.+tt*2.)-.5)/7.);',
+  ' col+=vec3(.10,.95,.55)*fil*.5;',
+  ' float d=length(uv*vec2(.74,1.));col*=1.-smoothstep(.45,1.25,d)*.85;',
+  ' col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.022;',
+  ' gl_FragColor=vec4(col,1.);}'].join('\n');
+  function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));}return s;}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
+  function size(){var d=Math.min(window.devicePixelRatio||1,1.6);
+   c.width=Math.floor(c.clientWidth*d);c.height=Math.floor(c.clientHeight*d);
+   gl.viewport(0,0,c.width,c.height);gl.uniform2f(ur,c.width,c.height);}
+  window.addEventListener('resize',size);size();
+  var t0=performance.now(),raf;
+  function loop(now){gl.uniform1f(ut,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);raf=requestAnimationFrame(loop);}
+  raf=requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange',function(){
+   if(document.hidden){cancelAnimationFrame(raf);}else{t0=performance.now()-1000;raf=requestAnimationFrame(loop);}});
+ }
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.r').forEach(function(el){io.observe(el);});
+ setTimeout(function(){document.querySelectorAll('.hero .r').forEach(function(el){el.classList.add('in');});},80);
+ setTimeout(function(){document.querySelectorAll('.r:not(.in)').forEach(function(el){
+  var b=el.getBoundingClientRect(); if(b.top<window.innerHeight*1.4) el.classList.add('in');});},2600);
+})();
+</script>
+</body></html>

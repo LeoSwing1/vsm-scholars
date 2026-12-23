@@ -1,0 +1,232 @@
+---
+import { COURSES } from '../data/courses.js';
+import { PROOF, LOCATIONS } from '../config/proof.js';
+import { SITE } from '../config/site.js';
+const A='M5 12h14M13 6l6 6-6 6';
+const TAG=[['SEO','Google Ads','Meta Ads','Analytics'],['Photoshop','Illustrator','Canva','Branding'],['Premiere Pro','Reels','Motion','Audio']];
+---
+<!DOCTYPE html><html lang="en-IN"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VSM Scholars — Digital skills institute in Meerut &amp; Noida</title>
+<meta name="description" content="Digital Marketing, Graphic Design and Video Editing, taught on live client work inside a working agency. 4.9 stars from 369 Google reviews." />
+<link rel="preload" href="/assets/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" />
+<style is:global>
+@font-face{font-family:'Grotesk';src:url('/assets/fonts/grotesk.woff2') format('woff2-variations');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Geist';src:url('/assets/fonts/geist.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Mono';src:url('/assets/fonts/geistmono.woff2') format('woff2-variations');font-weight:300 600;font-display:swap}
+:root{--paper:#F4F4F0;--card:#fff;--ink:#0E1411;--mid:#5A6761;--line:#E2E3DD;
+ --gr:#0FA85C;--tl:#19C8C0;--am:#F7A823;--vi:#7C5CFF;--pk:#FF5FA2;
+ --d:'Grotesk',system-ui,sans-serif;--t:'Geist',system-ui,sans-serif;--m:'Mono',ui-monospace,monospace;--w:1320px}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--t);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{font-family:var(--d);font-weight:600;letter-spacing:-.04em;line-height:1.02;margin:0}
+h1{font-size:clamp(44px,7.4vw,112px);letter-spacing:-.055em;line-height:.92}
+h2{font-size:clamp(28px,3.8vw,52px)}
+h3{font-size:clamp(19px,1.7vw,25px);letter-spacing:-.03em;line-height:1.18}
+p{margin:0}
+.wrap{width:min(100% - 40px,var(--w));margin-inline:auto}
+.mono{font-family:var(--m);font-size:11px;font-weight:500;letter-spacing:.17em;text-transform:uppercase}
+
+/* ============ LOADING SPLASH ============ */
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;overflow:hidden;background:#07100C}
+html:not(.js) #splash{display:none}
+#splash .m{position:absolute;inset:-25%;filter:blur(58px);opacity:.96}
+#splash .m i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;
+ animation:drift 7s ease-in-out infinite alternate}
+#splash .m i:nth-child(1){width:58vw;height:58vw;left:-6vw;top:-8vw;background:var(--gr)}
+#splash .m i:nth-child(2){width:50vw;height:50vw;right:-6vw;top:2vw;background:var(--tl);animation-delay:-1.6s}
+#splash .m i:nth-child(3){width:44vw;height:44vw;left:22vw;bottom:-14vw;background:var(--am);animation-delay:-3.1s}
+#splash .m i:nth-child(4){width:40vw;height:40vw;right:14vw;bottom:-8vw;background:var(--vi);animation-delay:-4.4s}
+#splash .m i:nth-child(5){width:30vw;height:30vw;left:36vw;top:16vw;background:var(--pk);opacity:.7;animation-delay:-2.2s}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(5vw,-4vw,0) scale(1.22)}}
+#splash .inner{position:relative;z-index:2;display:grid;place-items:center;gap:26px;text-align:center}
+#splash img{width:clamp(96px,11vw,150px);filter:drop-shadow(0 14px 40px rgba(0,0,0,.5))}
+#splash .bar{width:min(62vw,340px);height:2px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+#splash .bar u{display:block;height:100%;width:0%;background:#fff;transition:width .18s linear}
+#splash .pct{font-family:var(--m);font-size:12px;letter-spacing:.3em;color:rgba(255,255,255,.92)}
+#splash.done{transform:translateY(-100%);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+html.loaded{overflow:auto}
+html.js:not(.loaded){overflow:hidden}
+
+/* ============ header ============ */
+.hd{position:sticky;top:0;z-index:40;background:rgba(244,244,240,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;height:74px;gap:26px}
+.bm{display:flex;align-items:center;gap:11px}
+.bm img{width:40px;height:40px}
+.bm b{font-family:var(--d);font-size:16px;font-weight:600;letter-spacing:-.02em;display:block;line-height:1.1}
+.bm small{font-family:var(--m);font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#8C958F;display:block}
+.hd nav{margin-left:auto;display:flex;gap:4px}
+.hd nav a{padding:8px 14px;border-radius:99px;font-size:14.5px;color:var(--mid)}
+.hd nav a:hover{background:#fff;color:var(--ink)}
+@media(max-width:940px){.hd nav{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:99px;
+ font-size:15px;font-weight:500;border:1px solid transparent;transition:.2s;cursor:pointer}
+.btn.p{background:var(--ink);color:#fff}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(14,20,17,.26)}
+.btn.w{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.w:hover{transform:translateY(-2px)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn svg{width:16px;height:16px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ============ hero mesh panel ============ */
+.hero{padding:18px 0 0}
+.panel{position:relative;border-radius:30px;overflow:hidden;min-height:min(78vh,720px);
+ display:flex;align-items:flex-end;padding:clamp(28px,4vw,56px)}
+.panel .m{position:absolute;inset:-18%;filter:blur(66px);z-index:0}
+.panel .m i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;animation:drift 9s ease-in-out infinite alternate}
+.panel .m i:nth-child(1){width:46vw;height:46vw;left:-4vw;top:-10vw;background:var(--gr)}
+.panel .m i:nth-child(2){width:38vw;height:38vw;right:2vw;top:-6vw;background:var(--tl);animation-delay:-2s}
+.panel .m i:nth-child(3){width:34vw;height:34vw;left:26vw;bottom:-14vw;background:var(--am);animation-delay:-4s}
+.panel .m i:nth-child(4){width:32vw;height:32vw;right:18vw;bottom:-10vw;background:var(--vi);animation-delay:-6s}
+.panel::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(190deg,rgba(7,16,12,.30) 0%,rgba(7,16,12,.52) 58%,rgba(7,16,12,.72) 100%)}
+.panel::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.08;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.panel .in{position:relative;z-index:2;color:#fff;width:100%}
+.panel .crest{display:flex;align-items:center;gap:18px;margin-bottom:auto}
+.panel .crest img{width:clamp(76px,8vw,116px);filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.panel h1{color:#fff;margin-top:clamp(26px,4vw,54px)}
+.prow{display:flex;align-items:flex-end;justify-content:space-between;gap:34px;flex-wrap:wrap;margin-top:26px}
+.prow p{max-width:430px;color:rgba(255,255,255,.86);font-size:17px}
+.rate{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:99px;
+ border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);
+ color:#fff;font-size:13.5px;margin-bottom:16px}
+.rate b{font-weight:600}.stars{color:#FFC93D;font-size:13px;letter-spacing:1px}
+
+/* ============ bento ============ */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden;
+ transition:transform .22s,box-shadow .22s}
+.t:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(14,20,17,.09)}
+.t .mono{color:#98A19B}
+.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}.c6{grid-column:span 6}
+@media(max-width:1000px){.c4,.c3,.c2{grid-column:span 6}}
+.t.dark{background:var(--ink);color:#fff;border-color:transparent}
+.t.dark .mono{color:rgba(255,255,255,.52)}
+.t.mesh{border:none;color:#fff}
+.t.mesh::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,16,12,.34),rgba(7,16,12,.60))}
+.t.mesh .m{position:absolute;inset:-30%;filter:blur(50px);z-index:0}
+.t.mesh .m i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;animation:drift 8s ease-in-out infinite alternate}
+.t.mesh .m i:nth-child(1){width:70%;height:120%;left:-10%;top:-20%;background:var(--gr)}
+.t.mesh .m i:nth-child(2){width:60%;height:110%;right:-8%;top:-10%;background:var(--vi);animation-delay:-2.5s}
+.t.mesh .m i:nth-child(3){width:55%;height:100%;left:30%;bottom:-30%;background:var(--am);animation-delay:-5s}
+.t.mesh .inr{position:relative;z-index:2}
+.big{font-family:var(--d);font-size:clamp(38px,4.6vw,64px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.t h3{margin-top:14px}
+.t p{margin-top:9px;font-size:14.8px;color:var(--mid);line-height:1.58}
+.t.dark p,.t.mesh p{color:rgba(255,255,255,.88)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font-family:var(--m);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:7px;
+ border:1px solid var(--line);color:var(--mid);background:#FAFAF8}
+.t.dark .chip{border-color:rgba(255,255,255,.17);color:rgba(255,255,255,.76);background:rgba(255,255,255,.06)}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14.5px;font-weight:500;color:var(--gr)}
+.t.dark .go,.t.mesh .go{color:#6BF2AE}
+.sec{padding:clamp(56px,7vw,104px) 0}
+.sh{max-width:680px;margin-bottom:34px}
+.sh h2{margin-top:14px}
+.sh p{margin-top:14px;color:var(--mid)}
+.ftr{border-top:1px solid var(--line);padding:46px 0 26px;margin-top:40px;font-size:14.5px;color:var(--mid)}
+</style></head><body>
+
+<div id="splash">
+ <div class="m"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="inner">
+  <img src="/assets/img/logo-badge.png" alt="" width="600" height="600" />
+  <div class="bar"><u></u></div>
+  <div class="pct">0%</div>
+ </div>
+</div>
+
+<header class="hd"><div class="wrap">
+ <a class="bm" href="/"><img src="/assets/img/logo-badge.png" alt="" width="40" height="40" />
+  <span><b>VSM Scholars</b><small>The Digital School</small></span></a>
+ <nav><a href="/courses/">Programs</a><a href="/digital-marketing-institute-in-meerut/">Institute</a><a href="/placements/">Outcomes</a><a href="/admissions/">Admissions</a></nav>
+ <a class="btn p sm" href="/free-demo-class/">Free demo class</a>
+</div></header>
+
+<section class="hero"><div class="wrap"><div class="panel">
+ <div class="m"><i></i><i></i><i></i><i></i></div>
+ <div class="in">
+  <div class="crest"><img src="/assets/img/logo-badge.png" alt="VSM Scholars" width="600" height="600" />
+   <span class="mono" style="color:rgba(255,255,255,.82)">Meerut &amp; Noida<br />Est. 2021</span></div>
+  <h1>Skills that<br />get you hired.</h1>
+  <div class="prow">
+   <p>Digital marketing, graphic design and video editing — taught inside a working agency, on live client accounts.</p>
+   <div>
+    <a class="rate" href={PROOF.googleUrl} target="_blank" rel="noopener"><span class="stars">★★★★★</span>
+     <span><b>{PROOF.googleRating}</b> · {PROOF.googleReviews} Google reviews</span></a>
+    <div class="btns">
+     <a class="btn w" href="/free-demo-class/">Book a free demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={A}/></svg></a>
+     <a class="btn w" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" href="/courses/">Programs</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="bento">
+  {COURSES.map((c,i)=>(
+   <a class={`t c2${i===0?' dark':''}`} href={`/courses/${c.slug}/`}>
+    <span class="mono">Program 0{i+1} · {c.modules.length} modules</span>
+    <h3>{c.name}</h3><p>{c.blurb}</p>
+    <div class="chips">{TAG[i].map((t)=><span class="chip">{t}</span>)}</div>
+    <span class="go">See the syllabus →</span></a>))}
+
+  <div class="t c2 mesh"><div class="m"><i></i><i></i><i></i></div><div class="inr">
+   <span class="mono" style="color:rgba(255,255,255,.7)">Rated on Google</span>
+   <div class="big" style="margin-top:12px">{PROOF.googleRating}★</div>
+   <p>From {PROOF.googleReviews} reviews by students and parents in Meerut.</p>
+   <a class="go" href={PROOF.googleUrl} target="_blank" rel="noopener">Read them →</a></div></div>
+
+  <div class="t c2"><span class="mono">Since</span><div class="big" style="margin-top:12px">2021</div>
+   <p>Running inside VSM Marketing, a working digital agency serving Meerut and Delhi NCR.</p></div>
+
+  <div class="t c2"><span class="mono">Campuses</span><div class="big" style="margin-top:12px">02</div>
+   <p>{LOCATIONS.map((l)=>l.city).join(' and ')} — classes offline, on real machines.</p></div>
+
+  <div class="t c3 dark"><span class="mono">Outcomes</span>
+   <h3>A portfolio, a certificate, and real placement support</h3>
+   <p>Interview preparation, portfolio review and referrals. Strong students are considered for in-house internships at VSM Marketing itself. No job guarantee — nobody can honestly give one.</p>
+   <a class="go" href="/placements/">How placements work →</a></div>
+
+  <div class="t c3"><span class="mono">On Instagram</span>
+   <div class="big" style="margin-top:12px">{PROOF.instagramFollowers}</div>
+   <p>Student reviews, completed-course photos and classroom work, posted as it happens.</p>
+   <a class="go" href={PROOF.instagramUrl} target="_blank" rel="noopener">@vsmscholars →</a></div>
+
+  <div class="t c6 mesh" style="padding:clamp(30px,4vw,52px)"><div class="m"><i></i><i></i><i></i></div>
+   <div class="inr" style="display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap">
+    <div><span class="mono" style="color:rgba(255,255,255,.72)">Free demo class</span>
+     <h2 style="color:#fff;margin-top:12px">Sit in one class<br />before you decide.</h2></div>
+    <div class="btns"><a class="btn w" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">Book on WhatsApp</a>
+     <a class="btn w" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.45)" href={`tel:${SITE.phone}`}>Call us</a></div>
+   </div></div>
+ </div>
+</div></section>
+
+<footer class="ftr"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+ <span>&copy; 2026 VSM Scholars · a VSM Marketing company</span>
+ <span>Meerut &amp; Noida · {SITE.phoneLabel}</span>
+</div></footer>
+
+<script is:inline>
+(function(){
+ var d=document.documentElement; d.className+=' js';
+ var sp=document.getElementById('splash'); if(!sp){d.classList.add('loaded');return;}
+ var bar=sp.querySelector('.bar u'), pct=sp.querySelector('.pct'), v=0, done=false;
+ function finish(){ if(done)return; done=true; v=100; bar.style.width='100%'; pct.textContent='100%';
+  setTimeout(function(){ sp.classList.add('done'); d.classList.add('loaded');
+   setTimeout(function(){ sp.remove(); },1100); },260); }
+ var tick=setInterval(function(){ v+=Math.random()*13+5; if(v>=96){v=96;clearInterval(tick);}
+  bar.style.width=v+'%'; pct.textContent=Math.round(v)+'%'; },110);
+ window.addEventListener('load',function(){ setTimeout(function(){clearInterval(tick);finish();},420); });
+ setTimeout(function(){clearInterval(tick);finish();},4200);   /* never trap the page */
+})();
+</script>
+</body></html>

@@ -1,0 +1,168 @@
+---
+import BaseV3 from '../layouts/BaseV3.astro';
+import Shader from '../components/Shader.astro';
+import { COURSES } from '../data/courses.js';
+import { SITE } from '../config/site.js';
+import { PROOF, proofStats, LOCATIONS } from '../config/proof.js';
+
+const A = 'M5 12h14M13 6l6 6-6 6';
+const SEASON = [
+  { n: '01', tag: 'Growth', note: 'Campaigns that run on real budgets' },
+  { n: '02', tag: 'Craft',  note: 'Creative that ships to real brands' },
+  { n: '03', tag: 'Motion', note: 'Video that goes out on real channels' },
+];
+const STEPS = [
+  ['Book a free demo', 'Sit through one full class. Meet the trainers, see what the current batch is building. Nothing charged, nothing committed.'],
+  ['Pick your batch', 'Weekday or weekend, whichever fits college or work. We tell you honestly which one suits your schedule.'],
+  ['Learn, then ship', 'A module is taught, then you apply it the same week on a real client account. The trainer reviews what you did.'],
+  ['Leave with proof', 'A portfolio of work that ran, a completion certificate, interview preparation and referrals.'],
+];
+const WHO = [
+  ['Students and graduates', 'You want a skill that hires and a portfolio before your first interview, not just a degree.'],
+  ['Working professionals', 'You are switching into marketing, design or video and need the practical version, fast.'],
+  ['Business owners', 'You want to run your own marketing instead of paying for work you cannot judge.'],
+  ['Freelancers', 'You know the tools. You want to learn how client work is priced, planned and delivered.'],
+];
+const FAQ = [
+  ['What does the free demo class involve?', 'You attend one complete class with the running batch, meet the trainer, and see the live projects on screen. Nothing is charged and nothing is committed.'],
+  ['What are the fees?', 'Fees depend on the program and the batch and they change between intakes, so we do not publish a number that goes stale. Ask on WhatsApp or at the demo and you get the current one straight away.'],
+  ['Do you guarantee a job?', 'No. No institute can honestly promise one. What we do give is interview preparation, portfolio review and referrals, and strong students are considered for internships at VSM Marketing.'],
+  ['Are classes online or offline?', 'Offline, at Mangal Pandey Nagar in Meerut. You work on a machine in the room, with the trainer looking over the work.'],
+  ['Who teaches?', 'Practitioners from VSM Marketing, the agency the institute runs inside. They run client campaigns, designs and edits during the week and teach the same work in class.'],
+];
+const stats = proofStats();
+const schema = [
+  { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ...COURSES.map((c) => ({
+    '@type': 'Course', name: c.name + ' Course in Meerut', description: c.blurb,
+    provider: { '@id': SITE.url + '/#org' }, url: `${SITE.url}/courses/${c.slug}/`,
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'onsite', courseWorkload: 'P7W',
+      location: { '@id': SITE.url + '/#org' } },
+  })),
+];
+---
+<BaseV3
+  title="VSM Scholars — Digital skills institute in Meerut"
+  description="Digital Marketing, Graphic Design and Video Editing in Meerut, taught on live client work inside a working agency. Free demo class before you decide."
+  schema={schema}>
+
+<section class="hero hero-c">
+  <Shader />
+  <div class="wrap">
+    <div class="crest r">
+      <span class="ring"></span>
+      <img src="/assets/img/logo-badge.png" alt="VSM Scholars — The Digital School" width="600" height="600" fetchpriority="high" />
+    </div>
+    <span class="mono r r2" style="color:#8FF3C0;display:block;margin-top:30px">( Meerut &amp; Noida · Est. 2021 · Intake open )</span>
+    <h1 class="r r2">Learn it. Ship it.<br /><em class="grad" style="font-style:normal">Show it.</em></h1>
+    <p class="lead r r3">Three programs in digital marketing, design and video — taught inside a working agency. Every module ends on a live client account, so you finish with work that ran.</p>
+    <div class="r r4">
+      <div class="btns" style="justify-content:center">
+        <a class="btn p lg" href="/free-demo-class/">Book a free demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={A}/></svg></a>
+        <a class="btn g lg" href="/courses/">View programs</a>
+      </div>
+      <a class="rate" href={PROOF.googleUrl} target="_blank" rel="noopener">
+        <span class="stars">★★★★★</span>
+        <span><b>{PROOF.googleRating}</b> from {PROOF.googleReviews} Google reviews</span>
+      </a>
+    </div>
+  </div>
+  <span class="mono hint">( scroll )</span>
+</section>
+
+<section class="sec tight line"><div class="wrap">
+  <div class="nums r">{stats.map((s) => s.href
+    ? <a class="num" href={s.href} target="_blank" rel="noopener"><b>{s.b}</b><span>{s.s} <em>↗</em></span></a>
+    : <i><b>{s.b}</b><span>{s.s}</span></i>)}</div>
+</div></section>
+
+<section class="sec line"><div class="wrap">
+  <div class="sh">
+    <div><span class="mono r">( 01 — The programs )</span>
+      <h2 class="r r2">Three seasons.<br />Twenty-one modules.</h2></div>
+    <p class="lead r r3">Each program is a complete path, not a short add-on. Every module has its own page — what you learn, what you practise, the tools you use.</p>
+  </div>
+  {COURSES.map((c, i) => (
+    <a class="season r" href={`/courses/${c.slug}/`}>
+      <span class="idx">{SEASON[i].n}</span>
+      <div><h3>{c.name}</h3>
+        <div class="eps">{c.modules.map((m) => <span class="ep">{m.name}</span>)}</div></div>
+      <aside><span>Season {SEASON[i].n} · {SEASON[i].tag}</span><b>{SEASON[i].note}</b>
+        <span class="go">{c.modules.length} modules →</span></aside>
+    </a>
+  ))}
+</div></section>
+
+<section class="sec line"><div class="wrap">
+  <div class="sh"><div><span class="mono r">( 02 — How it works )</span><h2 class="r r2">Four steps, no surprises.</h2></div></div>
+  <div class="steps r r2">{STEPS.map(([h, p]) => <div class="step"><b></b><h4>{h}</h4><p>{p}</p></div>)}</div>
+</div></section>
+
+<section class="sec line"><div class="wrap split">
+  <div class="collage r">
+    <img src="/assets/img/classroom-training.webp" alt="A class in session at VSM Scholars, Meerut" width="800" height="450" loading="lazy" />
+    <img src="/assets/img/mentorship-session.webp" alt="A trainer reviewing a student's work" width="400" height="300" loading="lazy" />
+    <img src="/assets/img/video-editing-live-project.webp" alt="A student editing a live client video" width="400" height="300" loading="lazy" />
+  </div>
+  <div>
+    <span class="mono r">( 03 — Why here )</span>
+    <h2 class="r r2 mt1">The classroom and the client work sit in the same office.</h2>
+    <p class="lead r r3 mt2">VSM Scholars is the training side of VSM Marketing, a digital agency serving businesses across Meerut and Delhi NCR since 2021. Students do not learn marketing from slides about marketing.</p>
+    <div class="ticks r r3">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Trainers who still do the work</b><p>They run client campaigns, designs and edits during the week and teach the same work in class.</p></div></div>
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Real accounts, not practice files</b><p>You run a live campaign, design for a real brand, cut a video that ships. Mistakes get caught in review.</p></div></div>
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>An internship pathway in-house</b><p>Strong students are considered for internships at VSM Marketing itself — the same office, now on the payroll side.</p></div></div>
+    </div>
+    <div class="btns mt3 r r4"><a class="btn g" href="/digital-marketing-institute-in-meerut/">About the institute</a></div>
+  </div>
+</div></section>
+
+<section class="sec line"><div class="wrap">
+  <div class="sh"><div><span class="mono r">( 04 — Outcomes )</span><h2 class="r r2">What you leave with.</h2></div>
+    {PROOF.reportUrl && <a class="btn g r r3" href={PROOF.reportUrl}>Read the placement report →</a>}</div>
+  <div class="grid g3">
+    <div class="gl pc r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 1z"/></svg></span>
+      <h4>A portfolio of live work</h4><p>Campaigns you ran, designs you made, edits you cut — with results you can talk through in an interview.</p></div>
+    <div class="gl pc r r2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg></span>
+      <h4>A completion certificate</h4><p>Issued by VSM Scholars at the end of the program, once the live project work is done.</p></div>
+    <div class="gl pc r r3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="8" r="3.4"/></svg></span>
+      <h4>Placement support</h4><p>Interview preparation, portfolio review and referrals — plus in-house internship consideration at VSM Marketing. No job guarantee: nobody can honestly give one.</p></div>
+  </div>
+  <div class="grid g2 mt4">{LOCATIONS.map((l, i) => (
+    <div class={`gl pc r r${i + 1}`}><span class="mono">( Campus {String(i + 1).padStart(2, '0')} )</span>
+      <h4 class="mt1">{l.city}</h4><p>{l.line}<br />{l.hours}</p></div>))}</div>
+  {PROOF.companies.length > 0 && (
+    <div class="r mt4"><span class="mono">( Where students have gone )</span>
+      <div class="eps mt2">{PROOF.companies.map((c) => <span class="ep">{c}</span>)}</div></div>
+  )}
+</div></section>
+
+<section class="sec line"><div class="wrap">
+  <div class="sh"><div><span class="mono r">( 05 — Who joins )</span><h2 class="r r2">Built for four kinds of people.</h2></div></div>
+  <div class="grid g4">{WHO.map(([h, p], i) => (
+    <div class={`gl pc r r${(i % 3) + 1}`}><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+      <h4>{h}</h4><p>{p}</p></div>))}</div>
+</div></section>
+
+<section class="sec tight" id="demo"><div class="wrap">
+  <div class="band r"><div class="split" style="align-items:center">
+    <div><span class="mono" style="color:#8FF3C0">( Free demo class )</span>
+      <h2 class="mt1">Sit in one class before you decide anything.</h2>
+      <p class="lead mt2">Meet the trainers, see the batch at work, ask what the fees are. If it is not for you, you walk out having paid nothing.</p></div>
+    <form class="form" data-wa novalidate>
+      <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required /></div>
+      <div><label for="p">WhatsApp number</label><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+      <div><label for="c">Program</label><select id="c" name="course"><option value="">Select</option>{COURSES.map((c) => <option>{c.name}</option>)}<option>Not sure yet</option></select></div>
+      <div><label for="b">Batch</label><select id="b" name="batch"><option value="">Select</option><option>Weekday</option><option>Weekend</option><option>Flexible</option></select></div>
+      <div class="full"><button class="btn p" type="submit" style="width:100%">Book free demo on WhatsApp</button></div>
+      <small class="fmsg">We reply on WhatsApp within 30 minutes in working hours. The demo class is free.</small>
+    </form>
+  </div></div>
+</div></section>
+
+<section class="sec tight"><div class="wrap" style="max-width:860px">
+  <div class="sh"><div><span class="mono r">( 06 — Questions )</span><h2 class="r r2">The ones people actually ask.</h2></div></div>
+  <div class="r r2">{FAQ.map(([q, a]) => <details class="qa"><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+
+</BaseV3>

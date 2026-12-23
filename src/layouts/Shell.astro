@@ -1,0 +1,70 @@
+---
+import '../styles/system.css';
+import { SITE } from '../config/site.js';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const NAV = [['/courses/','Courses'],['/about/','About'],['/placements/','Placements'],['/admissions/','Admissions'],['/blog/','Guides'],['/contact/','Contact']];
+---
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="/">
+      <img src="/assets/img/logo.webp" alt="" width="36" height="36" />
+      <span><b>VSM Scholars</b><small>The Digital School</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {NAV.map(([href,label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <a class="btn sm" href="/free-demo-class/">Book free demo</a>
+    <button class="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main><slot /></main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:16px">
+          <img src="/assets/img/logo.webp" alt="" width="36" height="36" />
+          <span><b>VSM Scholars</b><small>The Digital School</small></span>
+        </a>
+        <p class="muted" style="font-size:14.5px;max-width:280px">Digital Marketing, Graphic Design and Video Editing, taught inside a working agency in Meerut since 2021.</p>
+        <p style="margin-top:16px;font-size:14.5px"><a href={`tel:${SITE.phone}`} style="font-weight:600">{SITE.phoneLabel}</a></p>
+      </div>
+      <div><h5>Courses</h5>
+        <a href="/courses/digital-marketing/">Digital Marketing</a>
+        <a href="/courses/graphic-design/">Graphic Design</a>
+        <a href="/courses/video-editing/">Video Editing</a>
+        <a href="/courses/">All courses</a>
+      </div>
+      <div><h5>Institute</h5>
+        <a href="/about/">About us</a>
+        <a href="/digital-marketing-institute-in-meerut/">The institute</a>
+        <a href="/admissions/">Admissions</a>
+        <a href="/placements/">Placements</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div><h5>Visit</h5>
+        <p class="muted" style="font-size:14.5px;line-height:1.6">Aakansha Tower, 3rd Floor<br />Mangal Pandey Nagar<br />Meerut, UP 250001</p>
+        <p class="muted" style="font-size:14.5px;margin-top:12px">Mon&ndash;Sat, 10am&ndash;7pm</p>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; 2026 VSM Scholars &middot; a VSM Marketing company</span>
+      <span><a href="/privacy-policy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/terms/">Terms</a> &nbsp;&middot;&nbsp; <a href="/refund-policy/">Fee &amp; refunds</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

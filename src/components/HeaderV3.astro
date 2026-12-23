@@ -1,0 +1,14 @@
+---
+import { SITE } from '../config/site.js';
+const NAV = [['/courses/','Programs'],['/digital-marketing-institute-in-meerut/','The Studio'],['/placements/','Outcomes'],['/admissions/','Admissions'],['/blog/','Guides']];
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+---
+<header class="hd"><div class="wrap">
+ <a class="lg" href="/"><img src="/assets/img/logo-badge.png" alt="" width="32" height="32" />
+  <span><b>VSM Scholars</b><small>The Digital School</small></span></a>
+ <nav class="nv" aria-label="Main">
+  {NAV.map(([h,l]) => <a href={h} class={path===h?'on':''}>{l}</a>)}
+ </nav>
+ <a class="btn p sm" href="/free-demo-class/" style="margin-left:18px">Free demo</a>
+ <button class="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
