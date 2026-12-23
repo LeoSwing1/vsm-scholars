@@ -272,3 +272,38 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .chatf{padding:12px 16px 14px;border-top:1px solid var(--line)}
 .chatf p{margin-top:9px;font-size:11px;color:var(--mut);text-align:center;line-height:1.45}
 @media(max-width:560px){.chatw{bottom:132px}.fab{bottom:72px;right:14px}}
+
+/* ---------- reviews ---------- */
+.revs{overflow:hidden}
+.revs.dark{background:var(--ink);color:#fff}
+.revs.dark .revsub,.revs.dark .revside p{color:#9FB0A6}
+.revs.dark .revsub b{color:#fff}
+.revs.dark .btn.o{background:transparent;border-color:var(--dline);color:#fff}
+.revtop{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+@media(max-width:820px){.revtop{grid-template-columns:1fr;gap:26px}}
+.bignum{display:flex;align-items:flex-start;gap:6px;line-height:.86;margin-top:10px}
+.bignum span{font-family:var(--d);font-size:clamp(84px,14vw,190px);font-weight:600;letter-spacing:-.05em;
+ font-variant-numeric:tabular-nums}
+.bignum i{font-style:normal;font-size:clamp(26px,4vw,52px);color:#FFC53D;margin-top:.12em}
+.revsub{margin-top:10px;font-size:15px;color:var(--mut)}
+.revsub b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.revside{max-width:46ch}
+.revside .stars{color:#FFC53D;font-size:21px;letter-spacing:.14em}
+.revside p{margin:14px 0 20px;font-size:14.5px;color:var(--mut);line-height:1.65}
+.revrail{margin-top:clamp(32px,4vw,52px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.revtrack{display:flex;gap:16px;width:max-content;animation:revscroll 58s linear infinite}
+.revrail:hover .revtrack,.revrail:focus-within .revtrack{animation-play-state:paused}
+@keyframes revscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.revtrack{animation:none;overflow-x:auto;width:auto}
+ .revrail{mask-image:none;-webkit-mask-image:none}}
+.revcard{width:min(360px,78vw);flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0}
+.revs.dark .revcard{background:var(--card,#101710);border-color:var(--dline)}
+.rstars{color:#FFC53D;font-size:14px;letter-spacing:.1em}
+.rstars em{color:var(--line);font-style:normal}
+.revcard blockquote{margin:12px 0 0;font-size:14.5px;line-height:1.62;color:#3A453E}
+.revs.dark .revcard blockquote{color:#C6C6D4}
+.revcard figcaption{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px}
+.revs.dark .revcard figcaption{border-color:var(--dline)}
+.revcard figcaption b{display:block;font-size:14px}
+.revcard figcaption span{color:var(--mut)}

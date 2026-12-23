@@ -1,0 +1,32 @@
+---
+import { PROOF, REVIEWS } from '../config/proof.js';
+const { tone = 'light' } = Astro.props;
+const loop = REVIEWS.length ? [...REVIEWS, ...REVIEWS] : [];
+---
+<section class={`sec revs ${tone === 'dark' ? 'dark' : 'soft'}`}><div class="wrap rvl">
+ <div class="revtop">
+  <div>
+   <p class="eyebrow" style="color:var(--g)">What students say</p>
+   <div class="bignum"><span data-count={PROOF.googleRating}>0.0</span><i>★</i></div>
+   <p class="revsub">from <b data-count={PROOF.googleReviews.replace(/,/g, '')} data-fmt="int">0</b> reviews on Google</p>
+  </div>
+  <div class="revside">
+   <div class="stars" aria-hidden="true">★★★★★</div>
+   <p>Written by students and parents in Meerut and Noida. We don't edit them and we don't write them.</p>
+   <a class="btn o" href={PROOF.googleUrl} target="_blank" rel="noopener">Read every review on Google &nbsp;&rarr;</a>
+  </div>
+ </div>
+</div>
+
+{loop.length > 0 && (
+<div class="revrail" data-rail>
+ <div class="revtrack">
+  {loop.map((r) => (
+   <figure class="revcard">
+    <div class="rstars" aria-label={`${r.stars} out of 5`}>{'★'.repeat(r.stars)}<em>{'★'.repeat(5 - r.stars)}</em></div>
+    <blockquote>{r.text}</blockquote>
+    <figcaption><b>{r.name}</b>{r.course && <span>{r.course}</span>}</figcaption>
+   </figure>))}
+ </div>
+</div>)}
+</section>

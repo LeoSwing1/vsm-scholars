@@ -45,3 +45,12 @@ export function proofStats() {
   for (const f of FACTS) { if (out.length >= 4) break; out.push(f); }
   return out.slice(0, 4);
 }
+
+/**
+ * Real Google reviews, pasted from the VSM Scholars listing.
+ * Nothing here is written by us — each entry must be a real review.
+ * Shape:  { name: 'Student name', course: 'Digital Marketing', stars: 5, text: 'what they wrote' }
+ * Leave the array empty and the section falls back to the rating and the
+ * link to Google, rather than showing invented quotes.
+ */
+export const REVIEWS = [];

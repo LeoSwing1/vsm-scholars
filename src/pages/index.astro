@@ -1,6 +1,7 @@
 ---
 import V2 from '../layouts/V2.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Reviews from '../components/Reviews.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
 
@@ -99,18 +100,7 @@ const schema: unknown[] = [
  <p style="font-size:12.5px;color:var(--mut);margin-top:14px">( trainer photos, names and roles pending )</p>
 </div></section>
 
-<section class="sec soft"><div class="wrap rvl">
- <div class="rv">
-  <div>
-   <p class="eyebrow" style="color:var(--g)">What students say</p>
-   <div class="rvbig">{PROOF.googleRating}<span>★</span></div>
-   <p style="font-size:14px;color:var(--mut);margin-top:8px">from <b style="color:var(--ink)">{PROOF.googleReviews} Google reviews</b></p>
-   <a class="btn o" style="margin-top:20px" href={PROOF.googleUrl} target="_blank" rel="noopener">Read them on Google &nbsp;&rarr;</a>
-  </div>
-  <div class="qg">{[1,2,3,4].map(()=>(<div class="q"><p>“<span class="ph">Pick one of the {PROOF.googleReviews} reviews and paste it here.</span>”</p>
-   <div class="who">Student name · Course · Year</div></div>))}</div>
- </div>
-</div></section>
+<Reviews />
 
 <section class="sec"><div class="wrap rvl" style="text-align:center">
  <p class="eyebrow" style="color:var(--g)">Tools taught in class</p>

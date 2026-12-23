@@ -1,6 +1,7 @@
 ---
 import V2 from '../../layouts/V2.astro';
 import { COURSES } from '../../data/courses.js';
+import Reviews from '../../components/Reviews.astro';
 import { PROOF } from '../../config/proof.js';
 import { SITE, breadcrumb, PAGES } from '../../config/site.js';
 const path = '/courses/';
@@ -33,9 +34,5 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
  <p style="font-size:15px;color:var(--mut);margin-top:12px;max-width:62ch">Sit in a free demo class for any of them. No fees, no commitment — you see the trainer, the batch and the work before you decide.</p>
  <div class="hcta"><a class="btn p" href="/free-demo-class/">Book a Free Demo</a><a class="btn o" href="/contact/">Talk to the office</a></div>
 </div></section>
-<section class="sec"><div class="wrap rvl"><div class="band">
- <h2>Rated {PROOF.googleRating}★ by {PROOF.googleReviews} students and parents.</h2>
- <p>Meerut and Noida, Monday to Saturday.</p>
- <div class="hcta"><a class="btn w" href={PROOF.googleUrl} target="_blank" rel="noopener">Read the reviews</a></div>
-</div></div></section>
+<Reviews tone="dark" />
 </V2>
