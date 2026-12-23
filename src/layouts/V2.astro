@@ -1,22 +1,17 @@
 ---
 import '../styles/ns.css';
+import Head from '../components/Head.astro';
 import { SITE } from '../config/site.js';
 import { COURSES } from '../data/courses.js';
 import { PROOF, LOCATIONS } from '../config/proof.js';
-const { title, description, wide = false } = Astro.props;
+const { title, description, schema = [], noindex = false } = Astro.props;
 const WA = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi, I want details about the courses at VSM Scholars.')}`;
 const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en" class="no-js">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>{title}</title>
-<meta name="description" content={description} />
-<meta name="robots" content="noindex" />
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jakarta.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist.woff2" crossorigin />
+<Head title={title} description={description} schema={schema} noindex={noindex} />
 <script is:inline>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -31,33 +26,33 @@ const path = Astro.url.pathname;
 <div class="ann">New batch every month in <b>Meerut</b> &amp; <b>Noida</b> · Walk in for a free demo class</div>
 
 <header class="hd"><div class="wrap hdin">
- <a class="brand" href="/v2/"><img src="/assets/img/logo-badge.png" alt="VSM Scholars" width="40" height="40" />
+ <a class="brand" href="/"><img src="/assets/img/logo-badge.png" alt="VSM Scholars" width="40" height="40" />
   <b>VSM SCHOLARS<span>The Digital School</span></b></a>
  <nav class="nav">
   <div><button aria-haspopup="true">Programs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
-   <div class="drop">{COURSES.map((c)=>(<a href={`/v2/courses/${c.slug}/`}><b>{c.name}</b><em>{c.modules.length} modules · live client work</em></a>))}
-    <a href="/v2/courses/"><b>All programs</b><em>Compare all three</em></a></div></div>
-  <div><a href="/v2/institute/" class={path.includes('/institute')?'on':''}>Institute</a></div>
-  <div><a href="/v2/outcomes/" class={path.includes('/outcomes')?'on':''}>Outcomes</a></div>
-  <div><a href="/v2/contact/" class={path.includes('/contact')?'on':''}>Contact</a></div>
+   <div class="drop">{COURSES.map((c)=>(<a href={`/courses/${c.slug}/`}><b>{c.name}</b><em>{c.modules.length} modules · live client work</em></a>))}
+    <a href="/courses/"><b>All programs</b><em>Compare all three</em></a></div></div>
+  <div><a href="/digital-marketing-institute-in-meerut/" class={path.includes('/institute')?'on':''}>Institute</a></div>
+  <div><a href="/placements/" class={path.includes('/outcomes')?'on':''}>Outcomes</a></div>
+  <div><a href="/contact/" class={path.includes('/contact')?'on':''}>Contact</a></div>
  </nav>
  <div class="hdr">
-  <a class="btn o" href="/v2/courses/">Explore courses</a>
-  <a class="btn p" href="/v2/demo/">Book a Free Demo</a>
+  <a class="btn o" href="/courses/">Explore courses</a>
+  <a class="btn p" href="/free-demo-class/">Book a Free Demo</a>
  </div>
 </div></header>
 
-<main class={wide?'':''}><slot /></main>
+<main><slot /></main>
 
 <footer class="ftr"><div class="wrap">
  <div class="fg">
   <div>
-   <a class="brand" href="/v2/" style="margin-bottom:14px"><img src="/assets/img/logo-badge.png" alt="" width="40" height="40" /><b style="color:#fff">VSM SCHOLARS<span style="color:#7D8F84">The Digital School</span></b></a>
+   <a class="brand" href="/" style="margin-bottom:14px"><img src="/assets/img/logo-badge.png" alt="" width="40" height="40" /><b style="color:#fff">VSM SCHOLARS<span style="color:#7D8F84">The Digital School</span></b></a>
    {LOCATIONS.map((l)=>(<p style="font-size:13px;margin-top:10px"><b style="color:#fff">{l.city}</b><br />{l.line}<br />{l.hours}</p>))}
   </div>
-  <div><h6>Programs</h6>{COURSES.map((c)=><a href={`/v2/courses/${c.slug}/`}>{c.name}</a>)}<a href="/v2/courses/">All courses</a></div>
-  <div><h6>Institute</h6><a href="/v2/institute/">The institute</a><a href="/v2/outcomes/">Outcomes</a><a href="/v2/admissions/">Admissions</a><a href="/v2/demo/">Free demo class</a></div>
-  <div><h6>Help</h6><a href="/v2/contact/">Contact</a><a href="/faq/">FAQ</a><a href="/refund-policy/">Fees &amp; refunds</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
+  <div><h6>Programs</h6>{COURSES.map((c)=><a href={`/courses/${c.slug}/`}>{c.name}</a>)}<a href="/courses/">All courses</a></div>
+  <div><h6>Institute</h6><a href="/digital-marketing-institute-in-meerut/">The institute</a><a href="/placements/">Outcomes</a><a href="/admissions/">Admissions</a><a href="/free-demo-class/">Free demo class</a></div>
+  <div><h6>Help</h6><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="/refund-policy/">Fees &amp; refunds</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
  </div>
  <div class="fbot"><span>© 2026 VSM Scholars — a VSM Marketing company</span><span>{SITE.phoneLabel} · {SITE.email}</span></div>
 </div></footer>
