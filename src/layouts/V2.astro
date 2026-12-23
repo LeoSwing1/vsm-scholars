@@ -79,7 +79,7 @@ const path = Astro.url.pathname;
  setTimeout(finish,3000);
 
  /* scroll reveal */
- var rv=document.querySelectorAll('.rv');
+ var rv=document.querySelectorAll('.rvl');
  if(rv.length&&'IntersectionObserver'in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8%'});

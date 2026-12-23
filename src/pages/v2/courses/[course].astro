@@ -41,7 +41,7 @@ const others = COURSES.filter((x)=>x.slug!==c.slug);
 
 <section class="sec soft"><div class="wrap rvl">
  <h2>Other courses</h2>
- <div class="pg" style="grid-template-columns:repeat(2,1fr)">{others.map((o)=>(
+ <div class="pg two">{others.map((o)=>(
   <div class="pc"><h3>{o.name}</h3><p class="bl">{o.blurb}</p>
    <a class="btn o" href={`/v2/courses/${o.slug}/`}>Open course &nbsp;&rarr;</a></div>))}</div>
 </div></section>

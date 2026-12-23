@@ -106,7 +106,8 @@ h2{font-size:clamp(26px,3.3vw,42px)}
 
 /* programs */
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
-@media(max-width:940px){.pg{grid-template-columns:1fr}}
+.pg.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:940px){.pg,.pg.two{grid-template-columns:1fr}}
 .pc{border:1px solid var(--line);border-radius:16px;background:#fff;padding:26px;display:flex;flex-direction:column;transition:.18s}
 .pc:hover{border-color:var(--g);box-shadow:0 14px 36px rgba(15,169,88,.1);transform:translateY(-2px)}
 .pc h3{font-size:22px}
