@@ -176,107 +176,116 @@ const path = Astro.url.pathname;
   document.querySelector('[data-chat-close]').addEventListener('click',closeChat);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!cw.hidden)closeChat()});}
 
- /* ---- constellation: nodes, power lines, cursor magnet ---- */
+ /* ---- constellations: one loop, many hosts, light + dark palettes ---- */
  (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var host=document.querySelector('.hero')||document.querySelector('.phead');
-  if(!host) return;
-  var cv=document.createElement('canvas'); cv.className='constel'; cv.setAttribute('aria-hidden','true');
-  host.insertBefore(cv,host.firstChild);
-  var ctx=cv.getContext('2d',{alpha:true}); if(!ctx) return;
+  var SEL='.hero,.phead,.sec,.band,.ftr,.revs';
+  var DARK=[{c:'22,201,100',w:60},{c:'64,160,255',w:25},{c:'255,70,70',w:15}];
+  var LITE=[{c:'15,169,88', w:60},{c:'40,110,200',w:25},{c:'200,45,45',w:15}];
+  function pick(pal){var r=Math.random()*100,a=0;
+   for(var i=0;i<pal.length;i++){a+=pal[i].w; if(r<a)return pal[i].c} return pal[0].c}
+  function isDark(el){
+   var n=el,bg;
+   while(n&&n!==document.body){bg=getComputedStyle(n).backgroundColor;
+    if(bg&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent'){
+     var m=bg.match(/\d+/g); if(m) return (0.299*m[0]+0.587*m[1]+0.114*m[2])<128;}
+    n=n.parentElement}
+   return false;
+  }
 
-  var PAL=[
-   {c:'22,201,100',  w:62},   /* VSM green  */
-   {c:'64,160,255',  w:24},   /* neon blue  */
-   {c:'255,70,70',   w:14}    /* magnet red */
-  ];
-  function pick(){var r=Math.random()*100,a=0;
-   for(var i=0;i<PAL.length;i++){a+=PAL[i].w; if(r<a) return PAL[i].c}
-   return PAL[0].c}
+  var DPR=Math.min(devicePixelRatio||1,2), small=innerWidth<760, FIELDS=[], mouse={x:0,y:0,on:false}, raf=0;
 
-  var DPR=1,W=0,H=0,N=[],LINK=150,run=true,raf=0;
-  var mouse={x:-9999,y:-9999,on:false};
-
-  function build(){
-   DPR=Math.min(devicePixelRatio||1,2);
+  function makeField(host){
+   if(host.querySelector(':scope > .constel')) return null;
    var r=host.getBoundingClientRect();
-   W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
-   cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-   var small=W<760;
-   LINK=small?112:150;
-   var count=Math.min(small?34:78, Math.round(W*H/(small?16000:13500)));
-   N=[];
+   if(r.height<150) return null;
+   var cv=document.createElement('canvas'); cv.className='constel'; cv.setAttribute('aria-hidden','true');
+   if(getComputedStyle(host).position==='static') host.style.position='relative';
+   host.insertBefore(cv,host.firstChild);
+   var f={host:host,cv:cv,ctx:cv.getContext('2d',{alpha:true}),dark:isDark(host),N:[],W:0,H:0,vis:false};
+   if(!f.ctx) return null;
+   size(f); return f;
+  }
+  function size(f){
+   var r=f.host.getBoundingClientRect();
+   f.W=Math.max(1,Math.round(r.width)); f.H=Math.max(1,Math.round(r.height));
+   f.cv.width=f.W*DPR; f.cv.height=f.H*DPR; f.ctx.setTransform(DPR,0,0,DPR,0,0);
+   f.link=small?104:138;
+   var per=f.dark?(small?11000:8200):(small?15000:11500);
+   var cap=small?46:118;
+   var count=Math.max(8,Math.min(cap,Math.round(f.W*f.H/per)));
+   var pal=f.dark?DARK:LITE, old=f.N; f.N=[];
    for(var i=0;i<count;i++){
-    N.push({x:Math.random()*W, y:Math.random()*H,
-      vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22,
-      r:Math.random()*1.5+1, c:pick(), hx:0, hy:0});
+    var o=old[i];
+    f.N.push(o?{x:Math.min(o.x,f.W),y:Math.min(o.y,f.H),vx:o.vx,vy:o.vy,r:o.r,c:o.c,hx:0,hy:0}
+     :{x:Math.random()*f.W,y:Math.random()*f.H,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,
+       r:Math.random()*1.4+(f.dark?1:.8),c:pick(pal),hx:0,hy:0});
    }
   }
 
-  function frame(){
-   if(!run){raf=0;return}
-   ctx.clearRect(0,0,W,H);
-   var i,j,a,b,dx,dy,d;
-
+  function draw(f){
+   var ctx=f.ctx,N=f.N,L=f.link,i,j,a,b,dx,dy,d,t;
+   var mx=-9999,my=-9999;
+   if(mouse.on){var r=f.host.getBoundingClientRect(); mx=mouse.x-r.left; my=mouse.y-r.top;}
+   ctx.clearRect(0,0,f.W,f.H);
    for(i=0;i<N.length;i++){
     a=N[i];
-    /* magnet: cursor tugs nearby nodes, then they drift back */
-    if(mouse.on){
-     dx=mouse.x-a.x; dy=mouse.y-a.y; d=Math.sqrt(dx*dx+dy*dy);
-     if(d<190&&d>0.5){var p=(1-d/190)*0.5; a.hx+=(dx/d)*p; a.hy+=(dy/d)*p}
-    }
-    a.hx*=0.90; a.hy*=0.90;
+    dx=mx-a.x; dy=my-a.y; d=Math.sqrt(dx*dx+dy*dy);
+    if(d<180&&d>.5){t=(1-d/180)*.45; a.hx+=(dx/d)*t; a.hy+=(dy/d)*t}
+    a.hx*=.9; a.hy*=.9;
     a.x+=a.vx+a.hx; a.y+=a.vy+a.hy;
-    if(a.x<-20)a.x=W+20; if(a.x>W+20)a.x=-20;
-    if(a.y<-20)a.y=H+20; if(a.y>H+20)a.y=-20;
+    if(a.x<-20)a.x=f.W+20; if(a.x>f.W+20)a.x=-20;
+    if(a.y<-20)a.y=f.H+20; if(a.y>f.H+20)a.y=-20;
    }
-
-   /* power lines */
+   var lineA=f.dark?.26:.16, dotA=f.dark?.55:.4;
    for(i=0;i<N.length;i++){
     a=N[i];
     for(j=i+1;j<N.length;j++){
      b=N[j]; dx=a.x-b.x; dy=a.y-b.y;
-     if(dx>LINK||dx<-LINK||dy>LINK||dy<-LINK) continue;
-     d=Math.sqrt(dx*dx+dy*dy);
-     if(d>LINK) continue;
-     var t=1-d/LINK;
-     ctx.strokeStyle='rgba('+a.c+','+(t*0.26).toFixed(3)+')';
-     ctx.lineWidth=t*1.05;
+     if(dx>L||dx<-L||dy>L||dy<-L) continue;
+     d=Math.sqrt(dx*dx+dy*dy); if(d>L) continue;
+     t=1-d/L;
+     ctx.strokeStyle='rgba('+a.c+','+(t*lineA).toFixed(3)+')';
+     ctx.lineWidth=t*(f.dark?1.05:.85);
      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
     }
    }
-
-   /* nodes, with a soft glow */
    for(i=0;i<N.length;i++){
-    a=N[i];
-    var lit=0;
-    if(mouse.on){dx=mouse.x-a.x; dy=mouse.y-a.y; d=Math.sqrt(dx*dx+dy*dy);
-     if(d<190) lit=1-d/190}
-    ctx.beginPath();
-    ctx.arc(a.x,a.y,a.r+lit*1.6,0,6.2832);
-    ctx.fillStyle='rgba('+a.c+','+(0.55+lit*0.45).toFixed(3)+')';
-    ctx.shadowBlur=8+lit*14; ctx.shadowColor='rgba('+a.c+',0.85)';
+    a=N[i]; var lit=0;
+    dx=mx-a.x; dy=my-a.y; d=Math.sqrt(dx*dx+dy*dy); if(d<180) lit=1-d/180;
+    ctx.beginPath(); ctx.arc(a.x,a.y,a.r+lit*1.5,0,6.2832);
+    ctx.fillStyle='rgba('+a.c+','+(dotA+lit*.45).toFixed(3)+')';
+    if(f.dark){ctx.shadowBlur=7+lit*13; ctx.shadowColor='rgba('+a.c+',.85)'}
     ctx.fill(); ctx.shadowBlur=0;
    }
-   raf=requestAnimationFrame(frame);
   }
 
-  function start(){if(!raf){run=true;raf=requestAnimationFrame(frame)}}
-  function stop(){run=false; if(raf){cancelAnimationFrame(raf);raf=0}}
+  function tick(){
+   for(var i=0;i<FIELDS.length;i++) if(FIELDS[i].vis) draw(FIELDS[i]);
+   raf=requestAnimationFrame(tick);
+  }
+  function start(){ if(!raf) raf=requestAnimationFrame(tick) }
+  function stop(){ if(raf){cancelAnimationFrame(raf); raf=0} }
 
-  host.addEventListener('pointermove',function(e){
-   var r=host.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; mouse.on=true;},{passive:true});
-  host.addEventListener('pointerleave',function(){mouse.on=false;});
-
-  var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build()},180)},{passive:true});
+  addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true},{passive:true});
+  addEventListener('pointerleave',function(){mouse.on=false});
+  var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
+   small=innerWidth<760; DPR=Math.min(devicePixelRatio||1,2); FIELDS.forEach(size)},200)},{passive:true});
   document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
 
-  /* only paint once the page is settled, so it never competes with first render */
-  function go(){build(); cv.classList.add('on'); start();
+  function go(){
+   [].slice.call(document.querySelectorAll(SEL)).forEach(function(h){
+    var f=makeField(h); if(f) FIELDS.push(f)});
+   if(!FIELDS.length) return;
    if('IntersectionObserver'in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})},
-     {rootMargin:'120px'}).observe(host);}}
-  if(document.readyState==='complete') setTimeout(go,120); else addEventListener('load',function(){setTimeout(go,120)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+     for(var i=0;i<FIELDS.length;i++) if(FIELDS[i].host===e.target){FIELDS[i].vis=e.isIntersecting;
+      if(e.isIntersecting) FIELDS[i].cv.classList.add('on'); break}})},{rootMargin:'200px'});
+    FIELDS.forEach(function(f){io.observe(f.host)});
+   } else FIELDS.forEach(function(f){f.vis=true; f.cv.classList.add('on')});
+   start();
+  }
+  if(document.readyState==='complete') setTimeout(go,150); else addEventListener('load',function(){setTimeout(go,150)});
  })();
 })();
 </script>

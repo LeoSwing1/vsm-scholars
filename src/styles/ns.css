@@ -312,8 +312,9 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .constel{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
  opacity:0;transition:opacity .9s ease}
 .constel.on{opacity:1}
-.hero,.phead{position:relative}
-.hero>*:not(.constel),.phead>*:not(.constel){position:relative;z-index:2}
-.hero>.constel,.phead>.constel{position:absolute;z-index:0}
+.hero,.phead,.sec,.band,.ftr,.revs{position:relative}
+.hero>*:not(.constel),.phead>*:not(.constel),.sec>*:not(.constel),
+.band>*:not(.constel),.ftr>*:not(.constel),.revs>*:not(.constel){position:relative;z-index:2}
+.constel{position:absolute!important;z-index:0!important}
 .hero::before,.phead::before{z-index:1}
 @media(prefers-reduced-motion:reduce){.constel{display:none}}
