@@ -1,152 +1,53 @@
 ---
-import Base from '../layouts/Base.astro';
-import Crumb from '../components/Crumb.astro';
-import Faq from '../components/Faq.astro';
-import DemoForm from '../components/DemoForm.astro';
-import { SITE, breadcrumb } from '../config/site.js';
+import V2 from '../layouts/V2.astro';
+import LeadForm from '../components/LeadForm.astro';
 import { LOCALS } from '../data/locations.js';
 import { COURSES } from '../data/courses.js';
-
-export function getStaticPaths() {
-  return LOCALS.map((page) => ({ params: { local: page.slug }, props: { page } }));
-}
-
+import { SITE, breadcrumb } from '../config/site.js';
+export function getStaticPaths(){ return LOCALS.map((l)=>({ params:{ local:l.slug }, props:{ page:l } })); }
 const { page } = Astro.props;
 const path = `/${page.slug}/`;
 const url = SITE.url + path;
-const course = COURSES.find((c) => c.slug === page.course);
-const mod = page.module ? course?.modules.find((m) => m.slug === page.module) : null;
-const longestWord = Math.max(...page.h1.split(/\s+/).map((w: string) => w.length));
-const wa = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
-
-const related = [
-  course && { href: `/courses/${course.slug}/`, name: `${course.name} course`, note: course.blurb },
-  mod && course && {
-    href: `/courses/${course.slug}/${mod.slug}/`,
-    name: mod.name,
-    note: mod.lead,
-  },
-  { href: '/admissions/', name: 'Admissions & batches', note: 'Batch days, timings and how joining works.' },
-  { href: '/placements/', name: 'Placement support', note: 'What we do after the course, stated without the usual promises.' },
-].filter(Boolean) as { href: string; name: string; note: string }[];
-
+const course = COURSES.find((c)=>c.slug===page.course);
 const schema: unknown[] = [
-  breadcrumb(path, course ? [['Courses', '/courses/'], [page.h1, path]] : [[page.h1, path]]),
+  breadcrumb(path, course ? [['Courses','/courses/'],[page.h1,path]] : [[page.h1,path]]),
 ];
 if (page.faq?.length) {
-  schema.push({
-    '@type': 'FAQPage',
-    '@id': url + '#faq',
-    mainEntity: page.faq.map((f: { q: string; a: string }) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  });
-}
-if (page.kind === 'area' || page.kind === 'course') {
-  schema.push({
-    '@type': 'Course',
-    '@id': url + '#course',
-    name: course ? `${course.name} Course` : page.h1,
-    description: page.description,
-    url,
-    inLanguage: SITE.lang,
-    provider: { '@id': SITE.url + '/#org' },
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'onsite',
-      location: {
-        '@type': 'Place',
-        name: SITE.name,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: SITE.street,
-          addressLocality: SITE.city,
-          addressRegion: SITE.region,
-          postalCode: SITE.postalCode,
-          addressCountry: SITE.country,
-        },
-      },
-    },
-  });
+  schema.push({ '@type':'FAQPage','@id':url+'#faq',
+    mainEntity: page.faq.map((f:any)=>({ '@type':'Question', name:f.q,
+      acceptedAnswer:{ '@type':'Answer', text:f.a } })) });
 }
 ---
+<V2 title={page.title} description={page.description} schema={schema}>
+<section class="phead"><div class="wrap">
+ <p class="crumb" style="color:#7D8F84"><a href="/">Home</a> › {page.h1}</p>
+ <p class="eyebrow" style="margin-top:14px">{page.eyebrow}</p>
+ <h1>{page.h1}</h1>
+ <p class="lede">{page.lead}</p>
+ <div class="hcta"><a class="btn p" href="#apply">Book a Free Demo</a>
+  {course && <a class="btn gh" href={`/courses/${course.slug}/`}>Full curriculum &nbsp;&rarr;</a>}</div>
+</div></section>
 
-<Base title={page.title} description={page.description} ogType="website" schema={schema}>
-  <section class="phero g">
-    <div class="wrap">
-      <Crumb
-        items={[
-          { name: 'Home', href: '/' },
-          ...(course ? [{ name: 'Courses', href: '/courses/' }] : []),
-          { name: page.h1 },
-        ]}
-      />
-      <span class="eyebrow">{page.eyebrow}</span>
-      <h1 class={`mega mt1${longestWord > 11 ? ' longword' : ''}`}>{page.h1}</h1>
-      <div class="row fadein">
-        <p class="sub">{page.lead}</p>
-        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn" href="#demo">
-            Book a free demo
-            <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn ghost" href={wa(`Hi VSM Scholars! I am asking about: ${page.h1}.`)} target="_blank" rel="noopener">
-            Ask on WhatsApp
-          </a>
-        </div>
-      </div>
-      <div class="facts fadein">
-        <div><small>Campus</small><b>Mangal Pandey Nagar, Meerut</b></div>
-        <div><small>Batches</small><b>Weekday or weekend</b></div>
-        <div><small>Demo class</small><b>Free</b></div>
-        <div><small>Fee</small><b>Ask on WhatsApp</b></div>
-      </div>
-    </div>
-  </section>
+<section class="sec"><div class="wrap split">
+ <div>
+  <div class="prose rvl">{(page.intro||[]).map((p:string)=><p>{p}</p>)}</div>
+  {course && (<div class="rvl" style="margin-top:40px">
+   <h2>What the course covers</h2>
+   <div class="mods" style="margin-top:18px">{course.modules.map((m:any,j:number)=>(
+    <div class="mod"><em>{String(j+1).padStart(2,'0')}</em><b>{m.name}</b>
+     <a href={`/courses/${course.slug}/${m.slug}/`}>Read &rarr;</a></div>))}</div>
+  </div>)}
+  {page.faq?.length > 0 && (<div class="rvl" style="margin-top:44px">
+   <h2>Questions</h2>
+   <div class="faq">{page.faq.map((f:any)=>(<details class="fq"><summary>{f.q}</summary><p>{f.a}</p></details>))}</div>
+  </div>)}
+ </div>
+ <div class="sticky"><LeadForm preselect={page.course||''} /></div>
+</div></section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="prose">
-        {page.intro.map((p: string) => <p>{p}</p>)}
-      </div>
-      <ul class="checks">
-        {page.points.map((p: string) => <li>{p}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  {page.sections?.map((s: { h2: string; body: string[] }, i: number) => (
-    <section class={i % 2 === 0 ? 'sec paper' : 'sec tight'}>
-      <div class="wrap">
-        <div class="shead"><h2 class="mega md" data-split>{s.h2}</h2></div>
-        <div class="prose">{s.body.map((p) => <p>{p}</p>)}</div>
-      </div>
-    </section>
-  ))}
-
-  <Faq items={page.faq ?? []} />
-
-  <section class="sec paper">
-    <div class="wrap">
-      <div class="shead"><h2 class="mega md" data-split>Where to go next</h2></div>
-      <div class="mgrid">
-        {related.map((r, i) => (
-          <a class="mcard" href={r.href} data-r>
-            <span class="mn">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{r.name}</h3>
-            <p>{r.note}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <DemoForm
-    course={course?.name ?? ''}
-    uid={page.slug}
-    heading={'Book a<br>free demo'}
-    sub={`Sit in one full class free of cost, meet the trainers and get the fee structure in person.`}
-  />
-</Base>
+<section class="sec soft"><div class="wrap rvl">
+ <h2>Other courses in Meerut &amp; Noida</h2>
+ <div class="lgrid">{LOCALS.filter((x)=>x.slug!==page.slug).slice(0,6).map((x)=>(
+  <a class="lc" href={`/${x.slug}/`}><b>{x.h1}</b><span>{x.eyebrow}</span></a>))}</div>
+</div></section>
+</V2>

@@ -1,9 +1,6 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Crumb from '../../../components/Crumb.astro';
-import Faq from '../../../components/Faq.astro';
-import ModuleCards from '../../../components/ModuleCards.astro';
-import DemoForm from '../../../components/DemoForm.astro';
+import V2 from '../../../layouts/V2.astro';
+import LeadForm from '../../../components/LeadForm.astro';
 import { SITE, breadcrumb } from '../../../config/site.js';
 import { COURSES } from '../../../data/courses.js';
 import { LOCALS } from '../../../data/locations.js';
@@ -16,172 +13,71 @@ export function getStaticPaths() {
     }))
   );
 }
-
 const { course, mod } = Astro.props;
 const path = `/courses/${course.slug}/${mod.slug}/`;
 const url = SITE.url + path;
 const localPage = LOCALS.find((l) => l.course === course.slug && l.module === mod.slug);
-const longestWord = Math.max(...mod.name.split(/\s+/).map((w: string) => w.length));
-const wa = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+const idx = course.modules.findIndex((m: any) => m.slug === mod.slug);
+const prev = course.modules[idx - 1];
+const next = course.modules[idx + 1];
 
 const schema: unknown[] = [
-  breadcrumb(path, [
-    ['Courses', '/courses/'],
-    [course.name, `/courses/${course.slug}/`],
-    [mod.name, path],
-  ]),
-  {
-    '@type': 'Course',
-    '@id': url + '#course',
-    name: `${mod.name} — ${course.name} course`,
-    description: mod.description,
-    url,
-    inLanguage: SITE.lang,
-    provider: { '@id': SITE.url + '/#org' },
-    isPartOf: { '@type': 'Course', '@id': `${SITE.url}/courses/${course.slug}/#course`, name: `${course.name} Course` },
-    teaches: mod.learn,
-    courseMode: ['onsite'],
-    educationalLevel: 'Beginner to intermediate',
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'onsite',
-      location: {
-        '@type': 'Place',
-        name: SITE.name,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: SITE.street,
-          addressLocality: SITE.city,
-          addressRegion: SITE.region,
-          postalCode: SITE.postalCode,
-          addressCountry: SITE.country,
-        },
-      },
-    },
-  },
+  breadcrumb(path, [['Courses', '/courses/'], [course.name, `/courses/${course.slug}/`], [mod.name, path]]),
 ];
 if (mod.faq?.length) {
-  schema.push({
-    '@type': 'FAQPage',
-    '@id': url + '#faq',
-    mainEntity: mod.faq.map((f: { q: string; a: string }) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  });
+  schema.push({ '@type': 'FAQPage', '@id': url + '#faq',
+    mainEntity: mod.faq.map((f: any) => ({ '@type': 'Question', name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 }
 ---
+<V2 title={mod.title} description={mod.description} schema={schema}>
+<section class="phead"><div class="wrap">
+ <p class="crumb" style="color:#7D8F84"><a href="/">Home</a> › <a href="/courses/">Courses</a> › <a href={`/courses/${course.slug}/`}>{course.name}</a> › {mod.name}</p>
+ <p class="eyebrow" style="margin-top:14px">{course.name} · module {String(idx + 1).padStart(2, '0')} of {course.modules.length}</p>
+ <h1>{mod.name}</h1>
+ <p class="lede">{mod.lead}</p>
+ <div class="hcta"><a class="btn p" href="#apply">Book a Free Demo</a><a class="btn gh" href={`/courses/${course.slug}/`}>Full curriculum &nbsp;&rarr;</a></div>
+</div></section>
 
-<Base title={mod.title} description={mod.description} ogType="website" schema={schema}>
-  <section class="phero g">
-    <div class="wrap">
-      <Crumb
-        items={[
-          { name: 'Home', href: '/' },
-          { name: 'Courses', href: '/courses/' },
-          { name: course.name, href: `/courses/${course.slug}/` },
-          { name: mod.name },
-        ]}
-      />
-      <span class="eyebrow">{course.name} course · module</span>
-      <h1 class={`mega mt1${longestWord > 11 ? ' longword' : ''}`}>{mod.name}</h1>
-      <div class="row fadein">
-        <p class="sub">{mod.lead}</p>
-        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn" href="#demo">
-            Book a free demo
-            <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a
-            class="btn ghost"
-            href={wa(`Hi VSM Scholars! I want details of the ${mod.name} part of the ${course.name} course.`)}
-            target="_blank"
-            rel="noopener">Ask about this module</a>
-        </div>
-      </div>
-      <div class="facts fadein">
-        <div><small>Part of</small><b>{course.name}</b></div>
-        <div><small>Taught on</small><b>Live client work</b></div>
-        <div><small>Batches</small><b>Weekday or weekend</b></div>
-        <div><small>Fee</small><b>Ask at your free demo</b></div>
-      </div>
-    </div>
-  </section>
+<section class="sec"><div class="wrap split">
+ <div>
+  <div class="rvl">
+   <p class="eyebrow" style="color:var(--g)">What you learn</p>
+   <div class="mods" style="margin-top:16px">{mod.learn.map((l: string, j: number) => (
+    <div class="mod"><em>{String(j + 1).padStart(2, '0')}</em><b style="font-weight:400">{l}</b></div>))}</div>
+  </div>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="shead">
-        <h2 class="mega md" data-split>What you learn</h2>
-        <p data-r>
-          This is one module of the {course.name} course. You can join the full course, not this
-          module on its own — it is listed separately so you know exactly what is inside before you enrol.
-        </p>
-      </div>
-      <ul class="checks">
-        {mod.learn.map((item: string) => <li>{item}</li>)}
-      </ul>
-    </div>
-  </section>
+  <div class="rvl prose" style="margin-top:44px">
+   <h2>How you practise it</h2>
+   <p>{mod.practice}</p>
+  </div>
 
-  <section class="sec paper">
-    <div class="wrap">
-      <div class="shead">
-        <h2 class="mega md" data-split>How you practise it</h2>
-      </div>
-      <div class="prose">
-        <p>{mod.practice}</p>
-        <p>
-          VSM Scholars is run by <a href={SITE.agency} target="_blank" rel="noopener">VSM Marketing</a>, a working
-          agency in Meerut and Noida. The briefs are real, the deadlines are real, and the trainer sitting
-          with you does this work for paying clients the same week.
-        </p>
-      </div>
-      <div class="tags" style="margin-top:22px">
-        {mod.tools.map((t: string) => <i>{t}</i>)}
-      </div>
-    </div>
-  </section>
+  <div class="rvl" style="margin-top:44px">
+   <h2>Who this module suits</h2>
+   <div class="lgrid" style="margin-top:18px">{mod.forWho.map((w: string) => (
+    <div class="lc"><b style="font-weight:500;font-size:14.5px">{w}</b></div>))}</div>
+  </div>
 
-  <section class="sec tight">
-    <div class="wrap">
-      <div class="shead">
-        <h2 class="mega md" data-split>Who this suits</h2>
-      </div>
-      <ul class="checks">
-        {mod.forWho.map((item: string) => <li>{item}</li>)}
-      </ul>
-    </div>
-  </section>
+  {mod.tools?.length > 0 && (
+  <div class="rvl" style="margin-top:44px">
+   <h2>Tools</h2>
+   <div class="logos" style="justify-content:flex-start;margin-top:16px">{mod.tools.map((t: string) => <span>{t}</span>)}</div>
+  </div>)}
 
-  <Faq items={mod.faq ?? []} heading={`${mod.name} — questions`} />
+  {mod.faq?.length > 0 && (
+  <div class="rvl" style="margin-top:44px">
+   <h2>Questions</h2>
+   <div class="faq">{mod.faq.map((f: any) => (<details class="fq"><summary>{f.q}</summary><p>{f.a}</p></details>))}</div>
+  </div>)}
 
-  {localPage && (
-    <section class="sec tight">
-      <div class="wrap">
-        <div class="prose">
-          <p>
-            Searching for this as a course on its own? Read{' '}
-            <a href={`/${localPage.slug}/`}>{localPage.h1}</a> — it covers how this module fits into the
-            full course, who it suits and what it costs to find out.
-          </p>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <ModuleCards
-    course={course}
-    modules={course.modules}
-    current={mod.slug}
-    heading={`Rest of the ${course.name} course`}
-    sub={`Every module below is part of the same course, taught in the same batch.`}
-  />
-
-  <DemoForm
-    course={course.name}
-    uid={`${course.slug}-${mod.slug}`}
-    heading={'Book a<br>free demo'}
-    sub={`Sit in one full ${course.name} class for free, meet the trainers and ask anything about ${mod.name}.`}
-  />
-</Base>
+  <div class="rvl" style="margin-top:44px">
+   <div class="lgrid" style="grid-template-columns:1fr 1fr">
+    {prev && <a class="lc" href={`/courses/${course.slug}/${prev.slug}/`}><span>Previous module</span><b>{prev.name}</b></a>}
+    {next && <a class="lc" href={`/courses/${course.slug}/${next.slug}/`}><span>Next module</span><b>{next.name}</b></a>}
+   </div>
+   {localPage && (<p style="margin-top:20px;font-size:14px;color:var(--mut)">Looking for this specifically in Meerut? <a href={`/${localPage.slug}/`} style="color:var(--g);font-weight:600">{localPage.h1} &rarr;</a></p>)}
+  </div>
+ </div>
+ <div class="sticky"><LeadForm preselect={course.slug} heading={`Free demo — ${course.name}`} /></div>
+</div></section>
+</V2>

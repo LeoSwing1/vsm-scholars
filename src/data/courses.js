@@ -720,4 +720,404 @@ export const COURSES = [
       },
     ],
   },
+
+  {
+    slug: 'web-development',
+    name: 'Web Development',
+    short: 'Web Development',
+    blurb:
+      'HTML, CSS, JavaScript, WordPress and deployment, learned by building the same kind of client websites the agency ships.',
+    modules: [
+      {
+        slug: 'how-the-web-works',
+        name: 'How the web actually works',
+        title: 'Web Development Basics Class in Meerut | VSM Scholars',
+        description:
+          'The first module of the Web Development course in Meerut: what happens between typing a web address and a page appearing, in plain language.',
+        lead:
+          'Most people learn to write code before they understand what the code is talking to. This module fixes the order, so nothing later feels like magic.',
+        learn: [
+          'What a browser, a server, a domain and hosting each actually do, with no hand-waving',
+          'What happens in the seconds between pressing Enter and a page appearing',
+          'Why a site can be fast on your laptop and slow on a client\u2019s phone',
+          'The difference between a static site, a CMS site and a web app, and when each is the right answer',
+          'The words a client or a senior developer will use, so you are not guessing in a meeting',
+        ],
+        practice:
+          'You take a live Meerut business website, open the browser tools, and explain out loud what every request on the network tab is for.',
+        forWho: [
+          'Students starting from zero with no coding background',
+          'Designers who want to understand what happens after the design is handed over',
+          'Anyone who has watched tutorials and still cannot picture the whole system',
+        ],
+        tools: ['Chrome DevTools', 'A text editor', 'A real website to pull apart'],
+        faq: [
+          {
+            q: 'Do I need to be good at maths to learn web development?',
+            a: 'No. Front-end work is mostly structure, layout and logic you can reason about in plain language. Maths matters in a few specific areas you will not meet in this course.',
+          },
+        ],
+      },
+      {
+        slug: 'html-and-css',
+        name: 'HTML and CSS',
+        title: 'HTML CSS Classes in Meerut | VSM Scholars',
+        description:
+          'Learn HTML and CSS properly in Meerut: semantic structure, modern layout with flexbox and grid, and pages that hold up on a real phone.',
+        lead:
+          'HTML and CSS are where most self-taught developers pick up habits that slow them down for years. This module gets the foundation right.',
+        learn: [
+          'Semantic HTML, and why the tag you choose changes how search engines and screen readers read the page',
+          'The box model, spacing and typography \u2014 the three things that make a page look amateur or finished',
+          'Flexbox and CSS grid, used the way production sites actually use them',
+          'Working with a design: turning a Figma or Photoshop file into a page that matches it',
+          'Writing CSS you can still read a month later',
+        ],
+        practice:
+          'You rebuild a page from one of the agency\u2019s own client sites, from the design file, and it is reviewed against the original.',
+        forWho: [
+          'Anyone who finished the first module',
+          'Graphic design students who want to build what they design',
+        ],
+        tools: ['HTML5', 'CSS3', 'Flexbox', 'CSS Grid', 'Figma handoff'],
+        faq: [
+          {
+            q: 'Should I learn Bootstrap or Tailwind instead?',
+            a: 'Later, and only after plain CSS makes sense. A framework hides the thing you need to understand, and every framework expects you to know what it is hiding.',
+          },
+        ],
+      },
+      {
+        slug: 'javascript',
+        name: 'JavaScript',
+        title: 'JavaScript Classes in Meerut | VSM Scholars',
+        description:
+          'JavaScript classes in Meerut: the language fundamentals, working with the DOM, fetching data, and the patterns real client sites use.',
+        lead:
+          'This is the module where a page stops being a picture and starts responding to a person.',
+        learn: [
+          'Variables, functions, arrays and objects \u2014 the parts you will use every day, not the whole language at once',
+          'The DOM: finding elements, changing them, and reacting to what a visitor does',
+          'Events, forms and validation, including the things that go wrong on real forms',
+          'Fetching data from an API and putting it on the page',
+          'Reading an error message and working out what it is telling you',
+        ],
+        practice:
+          'You build a working enquiry form and a small interactive component, then debug one that is deliberately broken.',
+        forWho: [
+          'Students who have HTML and CSS in hand',
+          'Anyone who wants to move past static pages',
+        ],
+        tools: ['JavaScript (ES6+)', 'Browser DevTools', 'Fetch API'],
+        faq: [
+          {
+            q: 'Is JavaScript the same as Java?',
+            a: 'No, and the names are the only thing they share. JavaScript runs in the browser and is what this course teaches.',
+          },
+        ],
+      },
+      {
+        slug: 'responsive-and-accessible',
+        name: 'Responsive and accessible pages',
+        title: 'Responsive Web Design Class in Meerut | VSM Scholars',
+        description:
+          'Build pages that work on a real phone and for real people: responsive layout, performance basics and accessibility that actually matters.',
+        lead:
+          'Most of your visitors are on a mid-range Android phone on a patchy connection. This module makes you build for them rather than for your laptop.',
+        learn: [
+          'Mobile-first layout, and why it is easier than shrinking a desktop design',
+          'Images: sizes, formats and lazy loading, and what each one saves',
+          'Accessibility basics \u2014 contrast, focus, alt text, keyboard use \u2014 and who they are for',
+          'Testing on a real device instead of a browser window you dragged narrower',
+          'The handful of performance checks worth running before anything ships',
+        ],
+        practice:
+          'You take a page you built earlier, test it on a real phone, and fix what breaks.',
+        forWho: ['Everyone on the course', 'Anyone whose sites look fine until someone opens them on a phone'],
+        tools: ['Chrome DevTools device mode', 'Lighthouse', 'A real Android phone'],
+        faq: [
+          {
+            q: 'Does accessibility help SEO?',
+            a: 'Some of it overlaps \u2014 headings, alt text and semantic structure help both. But accessibility is worth doing for the people it serves, not only for search.',
+          },
+        ],
+      },
+      {
+        slug: 'wordpress',
+        name: 'WordPress and CMS work',
+        title: 'WordPress Course in Meerut | VSM Scholars',
+        description:
+          'WordPress training in Meerut: themes, page builders, plugins, and handing a site over to a client who has to update it themselves.',
+        lead:
+          'A large share of the paid website work in Meerut is WordPress. This module is about doing it properly rather than dragging blocks until it looks right.',
+        learn: [
+          'Installing and setting up WordPress on real hosting, not a local sandbox',
+          'Themes and page builders, and where each one stops being enough',
+          'The plugins worth having and the ones that slow a site to a crawl',
+          'Setting a site up so the client can edit it without breaking it',
+          'Backups, updates and the basic security steps every live site needs',
+        ],
+        practice:
+          'You build and hand over a small business site, including a short handover note written for a non-technical owner.',
+        forWho: [
+          'Students who want paid freelance work soonest',
+          'Business owners who want to run their own site',
+        ],
+        tools: ['WordPress', 'Elementor', 'cPanel', 'Hosting and domains'],
+        faq: [
+          {
+            q: 'Is WordPress still worth learning?',
+            a: 'For the kind of client work common in this market, yes. It is what most small businesses already run, and most paid work is editing or rebuilding one of those sites.',
+          },
+        ],
+      },
+      {
+        slug: 'hosting-and-deployment',
+        name: 'Domains, hosting and deployment',
+        title: 'Website Hosting and Deployment Class in Meerut | VSM Scholars',
+        description:
+          'Take a site from your laptop to a live domain: hosting, DNS, SSL, file uploads and the checks to run before you tell a client it is live.',
+        lead:
+          'Plenty of people can build a page and freeze at the point of putting it on the internet. This module removes that step as a problem.',
+        learn: [
+          'Domains and DNS in plain language, including why a change can take hours to show',
+          'cPanel, file uploads and where a site actually lives on a server',
+          'SSL, HTTPS and the redirects every site needs on day one',
+          'Deploying from Git, and why that beats dragging files once a site is real',
+          'The pre-launch checklist: 404 page, redirects, sitemap, analytics, mobile check',
+        ],
+        practice:
+          'You put one of your own builds on a live domain and run the full launch checklist on it.',
+        forWho: ['Everyone on the course', 'Freelancers who need to deliver, not just build'],
+        tools: ['cPanel', 'DNS', 'Git', 'Vercel', 'SSL certificates'],
+        faq: [
+          {
+            q: 'Do I need to buy a domain for the course?',
+            a: 'Not necessarily. The institute provides a space to deploy to during the course. Buying your own is useful if you want the live site in your portfolio afterwards.',
+          },
+        ],
+      },
+      {
+        slug: 'live-projects',
+        name: 'Live projects and portfolio',
+        title: 'Web Development Live Projects in Meerut | VSM Scholars',
+        description:
+          'The final module: build real websites for real briefs from the agency, and turn them into a portfolio you can send to anyone.',
+        lead:
+          'Everything before this was preparation. Here you build sites that go out to people who did not have to be nice about them.',
+        learn: [
+          'Taking a brief from a real client and asking the questions that stop rework later',
+          'Scoping and quoting a small website honestly',
+          'Working to a deadline with someone reviewing your work',
+          'Writing a case study that shows the thinking, not just the screenshot',
+          'Where to find freelance web work in this market, and how to talk about price',
+        ],
+        practice:
+          'Live agency briefs from start to delivery, reviewed by developers doing the same work for paying clients.',
+        forWho: ['Every student on the course, in the final stretch', 'Anyone who needs a portfolio that exists'],
+        tools: ['The whole stack from this course', 'Agency delivery process'],
+        faq: [
+          {
+            q: 'Will the work I do here be in my portfolio?',
+            a: 'Yes, within whatever the client agreement allows. Where a live client site cannot be shown publicly, you build an equivalent piece you own outright.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'app-development',
+    name: 'App Development',
+    short: 'App Development',
+    blurb:
+      'Build and publish real Android apps with Flutter \u2014 screens, data, APIs and the Play Store, on live project briefs.',
+    modules: [
+      {
+        slug: 'how-apps-work',
+        name: 'How apps actually work',
+        title: 'App Development Basics Class in Meerut | VSM Scholars',
+        description:
+          'The first module of the App Development course in Meerut: what an app is, where its data lives, and why apps are built differently from websites.',
+        lead:
+          'Before any code, you need a picture of where an app ends and a server begins. Everything later sits on that picture.',
+        learn: [
+          'What actually sits on the phone and what comes from a server every time',
+          'Why an app must work on a bad connection, and what that changes in how it is built',
+          'Native, cross-platform and web apps \u2014 what each costs and what each gives up',
+          'App stores, permissions and why they say no',
+          'Reading an app you already use and naming how it was probably built',
+        ],
+        practice:
+          'You take an app on your own phone, map its screens and data, and present where you think each piece comes from.',
+        forWho: [
+          'Students starting from zero',
+          'Web students who want to understand the difference',
+          'Anyone with an app idea who wants to know what building it involves',
+        ],
+        tools: ['An Android phone', 'A notebook', 'An app you already use'],
+        faq: [
+          {
+            q: 'Do I need a Mac to learn app development?',
+            a: 'Not for this course. The work is Android-first and runs on Windows. Publishing to the iPhone App Store needs a Mac, and that is outside what this course covers.',
+          },
+        ],
+      },
+      {
+        slug: 'designing-for-a-phone',
+        name: 'Designing for a phone',
+        title: 'Mobile App UI Design Class in Meerut | VSM Scholars',
+        description:
+          'Learn mobile UI: thumb reach, navigation patterns, states and the Material rules an Android user already expects.',
+        lead:
+          'An app that ignores what a phone user already knows feels broken, even when every feature works.',
+        learn: [
+          'Thumb reach, tap target size and why desktop layouts fail on a phone',
+          'Navigation patterns \u2014 tabs, stacks, drawers \u2014 and when each is right',
+          'The four states every screen needs: loading, empty, error, full',
+          'Material Design conventions, and when breaking one is a mistake',
+          'Turning a Figma screen into something a developer can actually build',
+        ],
+        practice:
+          'You design the main screens of a small app in Figma, including every state, and defend the layout in review.',
+        forWho: ['Everyone on the course', 'Graphic design students moving into product work'],
+        tools: ['Figma', 'Material Design guidelines'],
+        faq: [
+          {
+            q: 'Do I need to be a designer to build apps?',
+            a: 'No, but you need to recognise a bad screen. This module is about judgement more than drawing skill.',
+          },
+        ],
+      },
+      {
+        slug: 'flutter-basics',
+        name: 'Flutter basics',
+        title: 'Flutter Course in Meerut | VSM Scholars',
+        description:
+          'Flutter training in Meerut: Dart fundamentals, widgets, layout and building your first running Android screens.',
+        lead:
+          'Flutter is where the design becomes something you can hold in your hand. This is the first module where your work runs on a phone.',
+        learn: [
+          'Enough Dart to be productive \u2014 the parts you use daily, not the whole language',
+          'Widgets, and why almost everything in Flutter is one',
+          'Layout: rows, columns, stacks and the constraints that decide what fits',
+          'Setting up the toolchain and getting a build onto a real device',
+          'Reading Flutter\u2019s error output, which is long but usually tells you the answer',
+        ],
+        practice:
+          'You build the screens you designed in the previous module and run them on your own phone.',
+        forWho: ['Everyone on the course'],
+        tools: ['Flutter', 'Dart', 'Android Studio', 'A real Android device'],
+        faq: [
+          {
+            q: 'Why Flutter and not React Native or Kotlin?',
+            a: 'Flutter gets a beginner to a running app on a real phone fastest, and one codebase covers Android and iOS. The concepts carry over if you move to something else later.',
+          },
+        ],
+      },
+      {
+        slug: 'screens-state-navigation',
+        name: 'Screens, state and navigation',
+        title: 'Flutter State and Navigation Class in Meerut | VSM Scholars',
+        description:
+          'Make an app behave: moving between screens, holding state, passing data, and handling what happens when something fails.',
+        lead:
+          'This is the module where separate screens become an app that remembers what the user did.',
+        learn: [
+          'Navigating between screens and passing data without losing it',
+          'State: what it is, where it should live, and the bugs that come from getting that wrong',
+          'Forms, input validation and keyboard behaviour on a real device',
+          'Loading and error states that tell the user something useful',
+          'Keeping a growing project organised instead of one enormous file',
+        ],
+        practice:
+          'You wire your screens into a working flow, including the paths where things go wrong.',
+        forWho: ['Students who have Flutter basics in hand'],
+        tools: ['Flutter', 'Dart', 'Provider or Riverpod'],
+        faq: [
+          {
+            q: 'Which state management should I learn?',
+            a: 'One, properly. The course uses a single approach end to end; switching between three while learning is what confuses people.',
+          },
+        ],
+      },
+      {
+        slug: 'data-and-apis',
+        name: 'Data, APIs and storage',
+        title: 'App Data and API Integration Class in Meerut | VSM Scholars',
+        description:
+          'Connect an app to the outside world: REST APIs, JSON, authentication, local storage and working offline.',
+        lead:
+          'An app without data is a slideshow. This module connects yours to a real backend.',
+        learn: [
+          'REST APIs and JSON, and how to read documentation you have never seen before',
+          'Calling an API from Flutter and putting the result on screen',
+          'Login and tokens \u2014 what they are, and how to store them safely',
+          'Saving data on the device so the app still opens with no signal',
+          'What to do when a request fails, which on a phone is often',
+        ],
+        practice:
+          'You connect your app to a live API, including the login flow and the offline case.',
+        forWho: ['Everyone on the course', 'Web students who already know fetch and want the mobile version'],
+        tools: ['REST APIs', 'JSON', 'Supabase or Firebase', 'Local storage'],
+        faq: [
+          {
+            q: 'Do I need to learn backend development too?',
+            a: 'Not for this course. You consume an API rather than build one. Enough backend is covered that you can talk to whoever does.',
+          },
+        ],
+      },
+      {
+        slug: 'testing-and-publishing',
+        name: 'Testing and publishing to the Play Store',
+        title: 'Publish an App to Google Play \u2014 Class in Meerut | VSM Scholars',
+        description:
+          'Take an app from your laptop to the Play Store: testing on real devices, signing, store listing, and what gets a submission rejected.',
+        lead:
+          'Plenty of people build an app and never ship it. This module is the part nobody teaches.',
+        learn: [
+          'Testing on real devices, and the bugs an emulator never shows you',
+          'App signing, build variants and release builds',
+          'Preparing a store listing \u2014 icon, screenshots, description \u2014 that does not look abandoned',
+          'The Play Store policies that get submissions rejected, including billing rules',
+          'Shipping an update, and why the first one always needs to be quick',
+        ],
+        practice:
+          'You take a build all the way to a release-ready state and run the full pre-submission checklist.',
+        forWho: ['Everyone on the course, in the final stretch'],
+        tools: ['Android Studio', 'Google Play Console', 'Real devices'],
+        faq: [
+          {
+            q: 'Does the institute pay the Play Store developer fee?',
+            a: 'Google charges a one-time developer registration fee for a personal account. The course covers the full process; whether you register your own account is your choice.',
+          },
+        ],
+      },
+      {
+        slug: 'live-projects',
+        name: 'Live projects and portfolio',
+        title: 'App Development Live Projects in Meerut | VSM Scholars',
+        description:
+          'The final module: build a real app against a real brief, and turn it into a portfolio piece you can hand to anyone.',
+        lead:
+          'Here you build something with a user who is not you, and a deadline you did not set.',
+        learn: [
+          'Taking an app brief and cutting it down to what can actually ship',
+          'Working in small reviewable pieces instead of one long build',
+          'Handling feedback on work you are attached to',
+          'Writing a case study that shows the decisions, not only the screens',
+          'Where app work comes from in this market, and what it pays for',
+        ],
+        practice:
+          'A live project brief from start to a running build, reviewed by people who ship client work.',
+        forWho: ['Every student on the course, in the final stretch'],
+        tools: ['The whole stack from this course', 'Agency delivery process'],
+        faq: [
+          {
+            q: 'Will I have a published app at the end?',
+            a: 'You will have a release-ready build and the full process behind it. Whether it goes on the store depends on the project and on review timelines outside the institute\u2019s control.',
+          },
+        ],
+      },
+    ],
+  },
 ];

@@ -1,6 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Crumb from '../components/Crumb.astro';
+import V2 from '../layouts/V2.astro';
 import { SITE, breadcrumb } from '../config/site.js';
 const title = 'Privacy Policy | VSM Scholars';
 const description =
@@ -8,13 +7,12 @@ const description =
 const path = '/privacy-policy/';
 const updated = '22 December 2026';
 ---
-<Base title={title} description={description} ogType="website" schema={[breadcrumb(path, [['Privacy policy', path]])]}>
-  <section class="phero g">
+<V2 title={title} description={description} ogType="website" schema={[breadcrumb(path, [['Privacy policy', path]])]}>
+  <section class="phead">
     <div class="wrap">
-      <Crumb items={[{ name: 'Home', href: '/' }, { name: 'Privacy policy' }]} />
-      <span class="eyebrow">Legal</span>
-      <h1 class="mega mt1">Privacy policy</h1>
-      <p class="upd">Last updated: {updated}</p>
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy policy</h1>
+      <p class="lede">Last updated: {updated}</p>
     </div>
   </section>
   <section class="sec">
@@ -115,4 +113,4 @@ const updated = '22 December 2026';
       </div>
     </div>
   </section>
-</Base>
+</V2>

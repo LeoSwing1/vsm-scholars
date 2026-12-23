@@ -238,3 +238,37 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .lc b{display:block;font-size:15.5px}
 .lc span{font-size:13px;color:var(--mut);display:block;margin-top:6px}
 .lc:hover{border-color:var(--g)}
+
+.ghint{margin-top:10px;font-size:12.5px;color:var(--mut);background:var(--soft);
+ border:1px solid var(--line);border-radius:9px;padding:9px 12px;line-height:1.5}
+.ghint[hidden]{display:none}
+
+/* ---------- floating call + chat ---------- */
+.fab{position:fixed;right:18px;bottom:76px;z-index:80;display:flex;flex-direction:column;gap:10px}
+.fbtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;
+ box-shadow:0 8px 24px rgba(10,15,12,.28);transition:transform .16s ease}
+.fbtn:hover{transform:translateY(-2px)}
+.fbtn svg{width:22px;height:22px}
+.fbtn.call{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.fbtn.chat{background:var(--g);color:#fff}
+.chatw{position:fixed;right:18px;bottom:140px;z-index:81;width:min(354px,calc(100vw - 36px));
+ background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+ box-shadow:0 26px 70px rgba(10,15,12,.26);display:flex;flex-direction:column;max-height:min(560px,70vh)}
+.chatw[hidden]{display:none}
+.chath{display:flex;align-items:center;gap:11px;padding:14px 16px;background:var(--ink);color:#fff}
+.chath img{border-radius:50%}
+.chath b{display:block;font-size:14.5px;font-family:var(--d);font-weight:600}
+.chath span{display:block;font-size:11.5px;color:#9FB0A6}
+.chath button{margin-left:auto;background:0;border:0;color:#9FB0A6;font-size:24px;line-height:1;cursor:pointer;padding:0 2px}
+.chath button:hover{color:#fff}
+.chatb{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;flex:1;min-height:92px}
+.msg{max-width:84%;padding:10px 13px;border-radius:13px;font-size:13.5px;line-height:1.55}
+.msg.them{background:var(--soft);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--g);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chatq{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.chatq button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;
+ padding:7px 12px;cursor:pointer;color:#2A332D}
+.chatq button:hover{border-color:var(--g);color:var(--g)}
+.chatf{padding:12px 16px 14px;border-top:1px solid var(--line)}
+.chatf p{margin-top:9px;font-size:11px;color:var(--mut);text-align:center;line-height:1.45}
+@media(max-width:560px){.chatw{bottom:132px}.fab{bottom:72px;right:14px}}

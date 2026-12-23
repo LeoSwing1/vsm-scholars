@@ -1,0 +1,97 @@
+---
+import V2 from '../../layouts/V2.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { COURSES } from '../../data/courses.js';
+import { SITE, breadcrumb } from '../../config/site.js';
+
+export function getStaticPaths() {
+  return COURSES.map((c) => ({ params: { course: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const path = `/courses/${c.slug}/`;
+const url = SITE.url + path;
+const others = COURSES.filter((x) => x.slug !== c.slug);
+const title = `${c.name} Course in Meerut & Noida | VSM Scholars`;
+const description = c.blurb;
+
+const faqs = c.modules.flatMap((m) => (m.faq || []).map((f) => [f.q, f.a])).slice(0, 6);
+
+const schema: unknown[] = [
+  breadcrumb(path, [['Courses', '/courses/'], [c.name, path]]),
+  {
+    '@type': 'Course',
+    '@id': url + '#course',
+    name: `${c.name} Course`,
+    description: c.blurb,
+    url,
+    provider: { '@id': SITE.url + '/#org' },
+    inLanguage: SITE.lang,
+    teaches: c.modules.map((m) => m.name),
+    hasCourseInstance: [
+      {
+        '@type': 'CourseInstance',
+        courseMode: 'onsite',
+        courseWorkload: 'P3M',
+        location: { '@id': SITE.url + '/#org' },
+      },
+      { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'P3M' },
+    ],
+  },
+  ...(faqs.length
+    ? [{
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(([q, a]) => ({
+          '@type': 'Question', name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      }]
+    : []),
+];
+---
+<V2 title={title} description={description} schema={schema}>
+<section class="phead"><div class="wrap">
+ <p class="crumb" style="color:#7D8F84"><a href="/">Home</a> › <a href="/courses/">Courses</a> › {c.name}</p>
+ <p class="eyebrow" style="margin-top:14px">{c.modules.length} modules · live client work</p>
+ <h1>{c.name}</h1>
+ <p class="lede">{c.blurb}</p>
+ <div class="hcta"><a class="btn p" href="#apply">Book a Free Demo</a><a class="btn gh" href="#modules">See the modules &nbsp;&rarr;</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+ <div>
+  <div id="modules" class="rvl">
+   <p class="eyebrow" style="color:var(--g)">Curriculum</p>
+   <h2 style="margin-top:12px">{c.modules.length} modules, in order.</h2>
+   <div class="mods">{c.modules.map((m, j) => (
+    <div class="mod"><em>{String(j + 1).padStart(2, '0')}</em><b>{m.name}</b>
+     <a href={`/courses/${c.slug}/${m.slug}/`}>Read module &rarr;</a></div>))}</div>
+  </div>
+  <div class="rvl" style="margin-top:46px">
+   <h2>How a batch runs</h2>
+   <div class="prose">
+    <p>Batches run Monday to Saturday at both campuses, with weekday and weekend options. Every module ends with work you actually did, not a quiz.</p>
+    <p>From the first weeks you sit on live client accounts of VSM Marketing — the same campaigns, creatives, builds and edits the agency ships. By the end you have a portfolio you can show without explaining it away.</p>
+    <h3>What you need</h3>
+    <p>No prior background. A laptop is required for Graphic Design, Video Editing, Web Development and App Development; Digital Marketing can start on a phone.</p>
+    <h3>Fees</h3>
+    <p>Fees depend on the course and batch, so we do not publish them. After the demo class the office gives you the exact plan and installment options.</p>
+   </div>
+  </div>
+  {faqs.length > 0 && (
+   <div class="rvl" style="margin-top:46px">
+    <h2>Questions about this course</h2>
+    <div class="faq">{faqs.map(([q, a]) => (<details class="fq"><summary>{q}</summary><p>{a}</p></details>))}</div>
+   </div>)}
+ </div>
+ <div class="sticky"><LeadForm preselect={c.slug} heading={`Free demo — ${c.name}`} /></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap rvl">
+ <h2>Other courses</h2>
+ <div class="pg">{others.map((o) => (
+  <div class="pc"><h3>{o.name}</h3><p class="bl">{o.blurb}</p>
+   <div class="meta"><div><b>{o.modules.length}</b><span>modules</span></div>
+    <div><b>Live</b><span>client work</span></div></div>
+   <a class="btn o" href={`/courses/${o.slug}/`}>Open course &nbsp;&rarr;</a></div>))}</div>
+</div></section>
+</V2>

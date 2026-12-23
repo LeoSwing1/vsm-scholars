@@ -45,24 +45,6 @@ const STATIC = {
     "priority": 0.9,
     "changefreq": "weekly"
   },
-  "/courses/digital-marketing/": {
-    "title": "Digital Marketing Course in Meerut | VSM Scholars",
-    "description": "Digital marketing course in Meerut: SEO, Google Ads, Meta Ads, social media and analytics on live agency projects. Free demo class.",
-    "priority": 0.9,
-    "changefreq": "monthly"
-  },
-  "/courses/graphic-design/": {
-    "title": "Graphic Design Course in Meerut | VSM Scholars",
-    "description": "Graphic design course in Meerut: Photoshop, Illustrator, Canva, branding and social media creatives, practised on live agency projects. Free demo class.",
-    "priority": 0.9,
-    "changefreq": "monthly"
-  },
-  "/courses/video-editing/": {
-    "title": "Video Editing Course in Meerut | VSM Scholars",
-    "description": "Video editing course in Meerut: Premiere Pro, reels and shorts editing, storytelling and motion basics, practised on real brand projects. Free demo class.",
-    "priority": 0.9,
-    "changefreq": "monthly"
-  },
   "/digital-marketing-course-in-meerut/": {
     "title": "Best Digital Marketing Course in Meerut | VSM Scholars",
     "description": "Looking for the best digital marketing course in Meerut? What to learn, how to compare institutes, fees and certification at VSM Scholars.",
@@ -140,6 +122,18 @@ const MODULES = Object.fromEntries(
   )
 );
 
+const COURSE_PAGES = Object.fromEntries(
+  COURSES.map((course) => [
+    `/courses/${course.slug}/`,
+    {
+      title: `${course.name} Course in Meerut & Noida | VSM Scholars`,
+      description: course.blurb,
+      priority: 0.9,
+      changefreq: 'weekly',
+    },
+  ])
+);
+
 const LOCAL_PAGES = Object.fromEntries(
   LOCALS.map((page) => [
     `/${page.slug}/`,
@@ -152,4 +146,5 @@ const LOCAL_PAGES = Object.fromEntries(
   ])
 );
 
-export const PAGES = { ...STATIC, ...MODULES, ...LOCAL_PAGES };
+export const PAGES = { ...STATIC,
+  ...COURSE_PAGES, ...MODULES, ...LOCAL_PAGES };

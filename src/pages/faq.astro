@@ -1,7 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import Crumb from '../components/Crumb.astro';
-import DemoForm from '../components/DemoForm.astro';
+import V2 from '../layouts/V2.astro';
+import LeadForm from '../components/LeadForm.astro';
 import { SITE, breadcrumb } from '../config/site.js';
 
 const title = 'FAQ | VSM Scholars, Meerut';
@@ -60,19 +59,18 @@ const schema: unknown[] = [
 ];
 ---
 
-<Base title={title} description={description} ogType="website" schema={schema}>
-  <section class="phero g">
+<V2 title={title} description={description} ogType="website" schema={schema}>
+  <section class="phead">
     <div class="wrap">
-      <Crumb items={[{ name: 'Home', href: '/' }, { name: 'FAQ' }]} />
       <span class="eyebrow">Questions</span>
-      <h1 class="mega mt1">Straight answers</h1>
-      <div class="row fadein">
-        <p class="sub">
+      <h1>Straight answers</h1>
+      <div class="rvl">
+        <p class="lede">
           Fees, batches, placements and the things institutes usually avoid putting in writing. If your
           question is not here, WhatsApp us and ask it.
         </p>
-        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn ghost" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <div class="hcta" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn o" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -80,11 +78,11 @@ const schema: unknown[] = [
 
   {groups.map((g, i) => (
     <section class={i % 2 === 0 ? 'sec' : 'sec paper'}>
-      <div class="wrap faq">
+      <div class="wrap rvl faq">
         <h2 class="mega md" data-split>{g.h2}</h2>
         <div>
           {g.items.map((f) => (
-            <details class="qa">
+            <details class="fq">
               <summary>{f.q}</summary>
               <p>{f.a}</p>
             </details>
@@ -94,5 +92,5 @@ const schema: unknown[] = [
     </section>
   ))}
 
-  <DemoForm uid="faq" heading={'Still<br>unsure?'} sub="Book a free demo class and ask everything in person." />
-</Base>
+  <LeadForm />
+</V2>

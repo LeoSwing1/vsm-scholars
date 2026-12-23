@@ -57,6 +57,30 @@ const path = Astro.url.pathname;
  <div class="fbot"><span>© 2026 VSM Scholars — a VSM Marketing company</span><span>{SITE.phoneLabel} · {SITE.email}</span></div>
 </div></footer>
 
+
+<div class="fab">
+ <a class="fbtn call" href={`tel:${SITE.phone}`} aria-label="Call VSM Scholars">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+ </a>
+ <button class="fbtn chat" data-chat-open aria-label="Open chat" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+ </button>
+</div>
+
+<div class="chatw" id="chatw" hidden>
+ <div class="chath">
+  <img src="/assets/img/logo-badge.png" alt="" width="34" height="34" />
+  <div><b>VSM Scholars</b><span>Usually replies on WhatsApp</span></div>
+  <button data-chat-close aria-label="Close chat">&times;</button>
+ </div>
+ <div class="chatb" id="chatb" role="log" aria-live="polite"></div>
+ <div class="chatq" id="chatq"></div>
+ <div class="chatf">
+  <a class="btn p" style="width:100%;height:42px;font-size:13.5px" href={WA}>Talk to a person on WhatsApp</a>
+  <p>Quick answers only. For fees and batch timings the office will call you.</p>
+ </div>
+</div>
+
 <div class="callbar">
  <span>Batch timings ya fees poochni hai? Call <b>{SITE.phoneLabel}</b></span>
  <a class="cb" href={WA}>Request a call &rarr;</a>
@@ -98,7 +122,37 @@ const path = Astro.url.pathname;
    window.open('https://wa.me/918279574755?text='+m,'_blank')})});
  document.querySelectorAll('[data-google]').forEach(function(g){
   g.addEventListener('click',function(){
-   alert('Google sign-in abhi wire nahi hua — OAuth client ID chahiye. Tab tak form bhar dijiye.')})});
+   var f=g.closest('form'); if(!f)return;
+   var h=f.querySelector('[data-ghint]'); if(h)h.hidden=false;
+   var n=f.querySelector('input[name=name]'); if(n)n.focus();})});
+
+ /* ---- scripted assistant: fixed answers, no AI, no backend ---- */
+ var CHAT={
+  greet:"Hi! I can answer the common questions right away. Pick one, or message us on WhatsApp.",
+  q:[
+   ["What courses do you run?","We run five: Digital Marketing, Graphic Design, Video Editing, Web Development and App Development. Each one is 7 modules and ends with a portfolio of live client work. You can see the full curriculum for any of them on the Courses page."],
+   ["What are the fees?","Fees depend on the course and the batch, so we don't publish them. Book a free demo class and the office will give you the exact plan and installment options after it. The demo itself costs nothing."],
+   ["When do batches start?","A new batch starts every month, Monday to Saturday, with weekday and weekend options. For the exact next date at your campus, the office will tell you when they call."],
+   ["Where are you located?","Two campuses. Meerut: Aakansha Tower, 3rd Floor, Mangal Pandey Nagar. Noida: Office 102, First Floor, H-207, Sector 63. Both Monday to Saturday."],
+   ["Do I need any background?","No. Every course starts from zero. A laptop is needed for Graphic Design, Video Editing, Web Development and App Development; Digital Marketing can start on a phone."],
+   ["Will I get a job?","We don't guarantee jobs, and no institute honestly can. What you get is live client work from week one, a real portfolio, interview preparation, and consideration for an in-house internship at VSM Marketing."],
+   ["How do I book a demo?","Fill the form on this page, or tap the WhatsApp button below. The office calls you back with the batch timings for your campus. Nothing is owed if you decide not to join."]
+  ]};
+ var cw=document.getElementById('chatw'),cb=document.getElementById('chatb'),cq=document.getElementById('chatq');
+ function bubble(t,who){var d=document.createElement('div');d.className='msg '+who;d.textContent=t;cb.appendChild(d);cb.scrollTop=cb.scrollHeight;}
+ function quick(){cq.innerHTML='';CHAT.q.forEach(function(pair){
+   var b=document.createElement('button');b.type='button';b.textContent=pair[0];
+   b.addEventListener('click',function(){bubble(pair[0],'me');
+     setTimeout(function(){bubble(pair[1],'them')},320)});
+   cq.appendChild(b)})}
+ var started=false;
+ function openChat(){cw.hidden=false;document.querySelector('[data-chat-open]').setAttribute('aria-expanded','true');
+   if(!started){started=true;bubble(CHAT.greet,'them');quick()}}
+ function closeChat(){cw.hidden=true;document.querySelector('[data-chat-open]').setAttribute('aria-expanded','false')}
+ var ob=document.querySelector('[data-chat-open]');
+ if(ob){ob.addEventListener('click',function(){cw.hidden?openChat():closeChat()});
+  document.querySelector('[data-chat-close]').addEventListener('click',closeChat);
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!cw.hidden)closeChat()});}
 })();
 </script>
 </body></html>
