@@ -50,7 +50,7 @@ const schema: unknown[] = [
    <div><b><span class="star">★</span> {PROOF.googleRating}</b><span>{PROOF.googleReviews} Google reviews</span></div>
    <div><b>{PROOF.instagramFollowers}</b><span>on Instagram</span></div>
    <div><b>2</b><span>campuses — Meerut &amp; Noida</span></div>
-   <div><b>21</b><span>modules across 3 courses</span></div>
+   <div><b>{COURSES.reduce((a,c)=>a+c.modules.length,0)}</b><span>modules across {COURSES.length} courses</span></div>
   </div>
  </div>
  <LeadForm />
