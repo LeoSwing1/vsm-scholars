@@ -4,6 +4,7 @@ import LeadForm from '../components/LeadForm.astro';
 import Reviews from '../components/Reviews.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
+import { LOCALS } from '../data/locations.js';
 
 const title = "VSM Scholars | Digital Marketing Institute in Meerut";
 const description = "VSM Scholars, Meerut: Digital Marketing, Graphic Design and Video Editing courses on live agency projects. Certificate, placement help, free demo.";
@@ -105,6 +106,28 @@ const schema: unknown[] = [
 <section class="sec"><div class="wrap rvl" style="text-align:center">
  <p class="eyebrow" style="color:var(--g)">Tools taught in class</p>
  <div class="logos"><span>Google Ads</span><span>Meta Ads Manager</span><span>GA4</span><span>Search Console</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>Premiere Pro</span><span>After Effects basics</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap rvl">
+ <p class="eyebrow" style="color:var(--g)">Near you</p>
+ <h2 style="margin-top:12px">Students travel in from across the district.</h2>
+ <p style="font-size:15px;color:var(--mut);margin-top:12px;max-width:62ch">Batch timings are set so students from outside Meerut city can make a round trip the same day. Here is what that looks like from where you are.</p>
+ <div class="lgrid" style="margin-top:28px">
+  {LOCALS.filter((l)=>l.kind==='area').map((l)=>(
+   <a class="lc" href={`/${l.slug}/`}><b>{l.h1}</b><span>{l.eyebrow}</span></a>))}
+ </div>
+
+ <p class="eyebrow" style="color:var(--g);margin-top:46px">Course guides</p>
+ <div class="lgrid" style="margin-top:16px">
+  {LOCALS.filter((l)=>l.kind!=='area').map((l)=>(
+   <a class="lc" href={`/${l.slug}/`}><b>{l.h1}</b><span>{l.eyebrow}</span></a>))}
+  <a class="lc" href="/digital-marketing-course-in-meerut/"><b>Digital marketing course in Meerut</b><span>What the course covers, batch by batch</span></a>
+  <a class="lc" href="/seo-course-in-meerut/"><b>SEO course in Meerut</b><span>Search, on-page, technical and local SEO</span></a>
+  <a class="lc" href="/google-ads-course-in-meerut/"><b>Google Ads course in Meerut</b><span>Search, display and shopping campaigns</span></a>
+  <a class="lc" href="/video-editing-course-in-meerut/"><b>Video editing course in Meerut</b><span>Premiere Pro, reels, motion and sound</span></a>
+  <a class="lc" href="/digital-marketing-institute-in-meerut/"><b>The institute in Meerut</b><span>Where it runs, who teaches, how a batch works</span></a>
+  <a class="lc" href="/blog/"><b>All guides</b><span>Read before you enrol</span></a>
+ </div>
 </div></section>
 
 <section class="sec soft"><div class="wrap rvl">

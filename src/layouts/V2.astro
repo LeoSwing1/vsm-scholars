@@ -46,9 +46,36 @@ const path = Astro.url.pathname;
  </nav>
  <div class="hdr">
   <a class="btn o" href="/courses/">Explore courses</a>
-  <a class="btn p" href="/free-demo-class/">Book a Free Demo</a>
+  <a class="btn p" href="/free-demo-class/"><span class="ctafull">Book a Free Demo</span><span class="ctashort">Free Demo</span></a>
+  <button class="burger" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+   <i></i><i></i><i></i>
+  </button>
  </div>
 </div></header>
+
+<div class="mmenu" id="mmenu" hidden>
+ <div class="mmhead">
+  <a class="brand" href="/"><img src="/assets/img/logo-badge.png" alt="" width="36" height="36" />
+   <b>VSM SCHOLARS<span>The Digital School</span></b></a>
+  <button data-menu-close aria-label="Close menu">&times;</button>
+ </div>
+ <nav class="mmnav">
+  <p class="mmlabel">Programs</p>
+  {COURSES.map((c)=>(<a href={`/courses/${c.slug}/`}>{c.name}<em>{c.modules.length} modules</em></a>))}
+  <a href="/courses/">All programs<em>Compare all {COURSES.length}</em></a>
+  <p class="mmlabel">Institute</p>
+  <a href="/digital-marketing-institute-in-meerut/">The institute</a>
+  <a href="/placements/">Outcomes</a>
+  <a href="/admissions/">Admissions</a>
+  <a href="/blog/">Guides</a>
+  <a href="/faq/">FAQ</a>
+  <a href="/contact/">Contact</a>
+ </nav>
+ <div class="mmfoot">
+  <a class="btn p" href="/free-demo-class/">Book a Free Demo</a>
+  <a class="btn o" href={`tel:${SITE.phone}`}>Call {SITE.phoneLabel}</a>
+ </div>
+</div>
 
 <main><slot /></main>
 
@@ -59,8 +86,8 @@ const path = Astro.url.pathname;
    {LOCATIONS.map((l)=>(<p style="font-size:13px;margin-top:10px"><b style="color:#fff">{l.city}</b><br />{l.line}<br />{l.hours}</p>))}
   </div>
   <div><h6>Programs</h6>{COURSES.map((c)=><a href={`/courses/${c.slug}/`}>{c.name}</a>)}<a href="/courses/">All courses</a></div>
-  <div><h6>Institute</h6><a href="/digital-marketing-institute-in-meerut/">The institute</a><a href="/placements/">Outcomes</a><a href="/admissions/">Admissions</a><a href="/free-demo-class/">Free demo class</a></div>
-  <div><h6>Help</h6><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="/refund-policy/">Fees &amp; refunds</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
+  <div><h6>Institute</h6><a href="/about/">About us</a><a href="/digital-marketing-institute-in-meerut/">The institute</a><a href="/placements/">Outcomes</a><a href="/admissions/">Admissions</a><a href="/free-demo-class/">Free demo class</a></div>
+  <div><h6>Help</h6><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="/blog/">Guides</a><a href="/refund-policy/">Fees &amp; refunds</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
  </div>
  <div class="fbot"><span>© 2026 VSM Scholars — a VSM Marketing company</span><span>{SITE.phoneLabel} · {SITE.email}</span></div>
 </div></footer>
@@ -89,9 +116,14 @@ const path = Astro.url.pathname;
  </div>
 </div>
 
-<div class="callbar">
- <span>Batch timings ya fees poochni hai? Call <b>{SITE.phoneLabel}</b></span>
- <a class="cb" href={WA}>Request a call &rarr;</a>
+<div class="callbar" id="callbar">
+ <span class="cbtext">Batch timings ya fees poochni hai?</span>
+ <a class="cb" href={`tel:${SITE.phone}`}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  <span class="cbfull">Call {SITE.phoneLabel}</span><span class="cbshort">Call</span></a>
+ <a class="cb alt" href={WA}>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.95 1.35-.5.05-.96.23-3.24-.68-2.73-1.08-4.47-3.86-4.6-4.04-.14-.18-1.1-1.46-1.1-2.79s.7-1.98.95-2.25c.25-.27.54-.34.72-.34h.52c.17 0 .39-.03.6.46.24.57.8 1.97.87 2.11.07.14.12.3.02.48-.09.18-.14.3-.28.46l-.42.49c-.14.14-.28.29-.12.57.16.27.72 1.18 1.54 1.91 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.6-.14.25.09 1.57.74 1.84.87.27.14.45.21.51.32.07.11.07.63-.17 1.31z"/></svg>
+  <span>WhatsApp</span></a>
 </div>
 
 <script is:inline>
@@ -159,6 +191,31 @@ const path = Astro.url.pathname;
   })();
  }
 
+ /* ---- mobile menu ---- */
+ (function(){
+  var mm=document.getElementById('mmenu'), ob=document.querySelector('[data-menu-open]');
+  if(!mm||!ob)return;
+  var cb2=mm.querySelector('[data-menu-close]');
+  function open(){mm.hidden=false; requestAnimationFrame(function(){mm.classList.add('on')});
+   ob.setAttribute('aria-expanded','true'); document.documentElement.style.overflow='hidden';
+   var f=mm.querySelector('a'); if(f)f.focus();}
+  function close(){mm.classList.remove('on'); ob.setAttribute('aria-expanded','false');
+   document.documentElement.style.overflow=''; setTimeout(function(){mm.hidden=true},280); ob.focus();}
+  ob.addEventListener('click',open);
+  cb2.addEventListener('click',close);
+  mm.addEventListener('click',function(e){if(e.target===mm)close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!mm.hidden)close()});
+  addEventListener('resize',function(){if(innerWidth>820&&!mm.hidden)close()},{passive:true});
+ })();
+
+ /* keep the page clear of the sticky bar, whatever height it ends up */
+ (function(){
+  var cbEl=document.getElementById('callbar'); if(!cbEl)return;
+  function pad(){document.body.style.paddingBottom=(cbEl.offsetHeight+6)+'px'}
+  pad(); addEventListener('resize',pad,{passive:true});
+  if('ResizeObserver'in window)new ResizeObserver(pad).observe(cbEl);
+ })();
+
  /* ---- top bar while a page is loading ---- */
  (function(){
   var nl=document.getElementById('navload'); if(!nl)return;
@@ -210,6 +267,17 @@ const path = Astro.url.pathname;
    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8%'});
   rv.forEach(function(e){io.observe(e)});
  } else { rv.forEach(function(e){e.classList.add('in')}) }
+ /* anything the viewport has already passed is revealed at once, so a jump
+    scroll, an anchor link or a restored position never waits on the observer */
+ function catchUp(){
+  var vb=innerHeight;
+  for(var i=0;i<rv.length;i++){var el=rv[i];
+   if(el.classList.contains('in'))continue;
+   if(el.getBoundingClientRect().top<vb) el.classList.add('in');}
+ }
+ addEventListener('scroll',catchUp,{passive:true});
+ addEventListener('hashchange',function(){setTimeout(catchUp,60)});
+ catchUp();
  setTimeout(function(){rv.forEach(function(e){e.classList.add('in')})},2600);
 
  /* curriculum tabs, where present */
