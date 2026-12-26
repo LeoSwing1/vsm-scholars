@@ -16,12 +16,20 @@ const path = Astro.url.pathname;
 </head>
 <body>
 
-<div id="sp" aria-hidden="true"><div class="spin">
- <img class="splogo" src="/assets/img/logo-badge.png" alt="" width="74" height="74" />
- <div class="spname">VSM SCHOLARS<em>THE DIGITAL SCHOOL</em></div>
- <div class="spbar"><i id="spb"></i></div>
- <div class="sppct" id="spp">0%</div>
-</div></div>
+<div id="sp" aria-hidden="true">
+ <canvas id="spcv" class="spcv"></canvas>
+ <div class="spin">
+  <img class="splogo" src="/assets/img/logo-badge.png" alt="" width="84" height="84" />
+  <div class="spname">
+   <span class="spw">{'VSM SCHOLARS'.split('').map((ch, i) => (
+     <i style={`--d:${i * 36}ms`}>{ch === ' ' ? '\u00A0' : ch}</i>))}</span>
+   <em>THE DIGITAL SCHOOL</em>
+  </div>
+  <div class="spbar"><i id="spb"></i></div>
+  <div class="sprow"><span id="spp">0</span><span class="sppc">%</span><b id="spmsg">Loading</b></div>
+ </div>
+</div>
+<div class="navbar-load" id="navload" aria-hidden="true"><i></i></div>
 
 <div class="ann">New batch every month in <b>Meerut</b> &amp; <b>Noida</b> · Walk in for a free demo class</div>
 
@@ -88,15 +96,91 @@ const path = Astro.url.pathname;
 
 <script is:inline>
 (function(){
- /* splash */
- var sp=document.getElementById('sp'),b=document.getElementById('spb'),t=document.getElementById('spp'),p=0,done=false;
- function set(v){p=Math.min(100,v);if(b)b.style.width=p+'%';if(t)t.textContent=Math.round(p)+'%'}
- var iv=setInterval(function(){if(p<88)set(p+Math.random()*11)},130);
- function finish(){if(done)return;done=true;clearInterval(iv);set(100);
-  setTimeout(function(){sp&&sp.classList.add('done')},330);}
- if(document.readyState==='complete')finish(); else addEventListener('load',finish);
- setTimeout(finish,3000);
+ /* ---- splash ---- */
+ var sp=document.getElementById('sp'),b=document.getElementById('spb'),t=document.getElementById('spp'),
+     msg=document.getElementById('spmsg'),p=0,done=false;
+ var SEEN=false; try{SEEN=sessionStorage.getItem('vsm_seen')==='1'}catch(e){}
 
+ function wipe(){ if(sp){sp.classList.add('done'); setTimeout(function(){sp.remove()},700)} }
+
+ if(SEEN && sp){ sp.classList.add('instant'); wipe(); }
+ else {
+  var STAGES=[[0,'Loading'],[34,'Fonts'],[58,'Styles'],[78,'Almost there']];
+  function set(v){
+   p=Math.min(100,v);
+   if(b)b.style.width=p+'%';
+   if(t)t.textContent=Math.round(p);
+   if(msg){for(var i=STAGES.length-1;i>=0;i--) if(p>=STAGES[i][0]){msg.textContent=STAGES[i][1];break}}
+  }
+  var iv=setInterval(function(){if(p<90)set(p+Math.random()*9+2)},120);
+  function finish(){
+   if(done)return; done=true; clearInterval(iv); set(100);
+   if(msg)msg.textContent='Ready';
+   try{sessionStorage.setItem('vsm_seen','1')}catch(e){}
+   setTimeout(wipe,420);
+  }
+  if(document.readyState==='complete')setTimeout(finish,520); else addEventListener('load',finish);
+  setTimeout(finish,4000);
+
+  /* a small constellation inside the splash, same language as the page */
+  (function(){
+   var cv=document.getElementById('spcv'); if(!cv)return;
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   var ctx=cv.getContext('2d'); if(!ctx)return;
+   var DPR=Math.min(devicePixelRatio||1,2), W=0,H=0,N=[],stop=false;
+   function build(){
+    W=innerWidth;H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.min(70,Math.round(W*H/16000)); N=[];
+    var pal=['22,201,100','64,160,255','255,70,70'];
+    for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.4+1,
+      c:pal[Math.random()<.62?0:(Math.random()<.65?1:2)]});
+   }
+   function loop(){
+    if(stop)return;
+    ctx.clearRect(0,0,W,H);
+    var i,j,a,bb,dx,dy,d;
+    for(i=0;i<N.length;i++){a=N[i];a.x+=a.vx;a.y+=a.vy;
+     if(a.x<-15)a.x=W+15; if(a.x>W+15)a.x=-15; if(a.y<-15)a.y=H+15; if(a.y>H+15)a.y=-15}
+    for(i=0;i<N.length;i++){a=N[i];
+     for(j=i+1;j<N.length;j++){bb=N[j];dx=a.x-bb.x;dy=a.y-bb.y;
+      if(dx>140||dx<-140||dy>140||dy<-140)continue;
+      d=Math.sqrt(dx*dx+dy*dy); if(d>140)continue;
+      ctx.strokeStyle='rgba('+a.c+','+((1-d/140)*.22).toFixed(3)+')';
+      ctx.lineWidth=(1-d/140); ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(bb.x,bb.y);ctx.stroke()}}
+    for(i=0;i<N.length;i++){a=N[i];ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.2832);
+     ctx.fillStyle='rgba('+a.c+',.6)';ctx.shadowBlur=8;ctx.shadowColor='rgba('+a.c+',.8)';
+     ctx.fill();ctx.shadowBlur=0}
+    requestAnimationFrame(loop);
+   }
+   build(); loop();
+   addEventListener('resize',build,{passive:true});
+   if(sp)sp.addEventListener('transitionend',function(){stop=true});
+  })();
+ }
+
+ /* ---- top bar while a page is loading ---- */
+ (function(){
+  var nl=document.getElementById('navload'); if(!nl)return;
+  var bar=nl.firstElementChild, w=0, tm=0, going=false;
+  function begin(){
+   if(going)return; going=true; w=8; nl.classList.add('on'); bar.style.width='8%';
+   tm=setInterval(function(){ if(w<88){w+=Math.random()*7+1; bar.style.width=w+'%'} },140);
+  }
+  function end(){ clearInterval(tm); bar.style.width='100%';
+   setTimeout(function(){nl.classList.remove('on'); going=false; setTimeout(function(){bar.style.width='0'},260)},180); }
+  document.addEventListener('click',function(e){
+   var a=e.target.closest&&e.target.closest('a'); if(!a)return;
+   var href=a.getAttribute('href')||'';
+   if(a.target==='_blank'||a.hasAttribute('download'))return;
+   if(!href||href.charAt(0)==='#'||/^(mailto|tel|https?):/.test(href)&&a.host!==location.host)return;
+   if(a.host&&a.host!==location.host)return;
+   if(href.indexOf('#')===0)return;
+   begin();
+  },true);
+  addEventListener('pagehide',end);
+  addEventListener('pageshow',function(){clearInterval(tm);nl.classList.remove('on');going=false;bar.style.width='0'});
+ })();
 
  /* count up any [data-count] when it scrolls into view */
  var nums=document.querySelectorAll('[data-count]');
@@ -139,6 +223,11 @@ const path = Astro.url.pathname;
  /* lead forms */
  document.querySelectorAll('[data-lead]').forEach(function(f){
   f.addEventListener('submit',function(e){e.preventDefault();
+   var btn=f.querySelector('button[type=submit]');
+   if(btn&&!btn.dataset.busy){btn.dataset.busy='1';btn.dataset.label=btn.textContent;
+    btn.classList.add('busy');btn.textContent='Opening WhatsApp…';
+    setTimeout(function(){btn.classList.remove('busy');btn.textContent=btn.dataset.label;
+     delete btn.dataset.busy},2200)}
    var d=new FormData(f),m='New demo booking%0A';
    d.forEach(function(v,k){m+=k+': '+v+'%0A'});
    window.open('https://wa.me/918279574755?text='+m,'_blank')})});

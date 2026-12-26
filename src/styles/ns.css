@@ -201,18 +201,47 @@ body{padding-bottom:62px}
 
 /* ---------- loading splash ---------- */
 #sp{position:fixed;inset:0;z-index:999;background:var(--ink);display:grid;place-items:center;
- transition:opacity .5s ease,visibility .5s}
-#sp.done{opacity:0;visibility:hidden}
+ overflow:hidden;transition:transform .66s cubic-bezier(.76,0,.24,1),opacity .4s ease .24s}
+#sp.done{transform:translateY(-100%);opacity:0;pointer-events:none}
+#sp.instant{transition:none;display:none}
 html:not(.js) #sp{display:none}
-.spin{display:flex;flex-direction:column;align-items:center;gap:22px}
-.splogo{width:74px;height:74px;border-radius:50%;animation:bob 2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.spname{font-family:var(--d);font-size:15px;letter-spacing:.3em;color:#fff;font-weight:600}
-.spname em{display:block;font-style:normal;font-size:9px;letter-spacing:.22em;color:#7D8F84;margin-top:5px;text-align:center}
-.spbar{width:min(260px,62vw);height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
-.spbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2));transition:width .25s ease}
-.sppct{font-family:var(--d);font-size:11.5px;letter-spacing:.14em;color:#7D8F84}
-@media(prefers-reduced-motion:reduce){.splogo{animation:none}#sp{transition:none}}
+.spcv{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.spin{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:20px;
+ padding:0 24px;text-align:center}
+.splogo{width:84px;height:84px;border-radius:50%;animation:spPop .8s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes spPop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+.spname{font-family:var(--d)}
+.spw{display:flex;gap:.01em;font-size:clamp(15px,2.4vw,19px);letter-spacing:.3em;color:#fff;font-weight:600}
+.spw i{font-style:normal;display:inline-block;opacity:0;transform:translateY(12px);
+ animation:spIn .5s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(260ms + var(--d))}
+@keyframes spIn{to{opacity:1;transform:none}}
+.spname em{display:block;font-style:normal;font-size:9px;letter-spacing:.24em;color:#7D8F84;
+ margin-top:8px;opacity:0;animation:spIn .5s ease forwards .82s}
+.spbar{width:min(280px,64vw);height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;
+ opacity:0;animation:spIn .4s ease forwards .6s}
+.spbar i{display:block;height:100%;width:0;border-radius:2px;
+ background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 0 12px rgba(22,201,100,.75);
+ transition:width .22s cubic-bezier(.3,.8,.4,1)}
+.sprow{display:flex;align-items:baseline;gap:3px;font-family:var(--d);font-size:12px;color:#7D8F84;
+ letter-spacing:.1em;opacity:0;animation:spIn .4s ease forwards .7s}
+.sprow #spp{color:#fff;font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.sprow .sppc{color:#fff;margin-right:10px}
+.sprow b{font-weight:400}
+@media(prefers-reduced-motion:reduce){
+ .splogo,.spw i,.spname em,.spbar,.sprow{animation:none;opacity:1;transform:none}
+ #sp{transition:opacity .25s ease}#sp.done{transform:none;opacity:0}}
+
+/* ---------- top bar while a page loads ---------- */
+.navbar-load{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;pointer-events:none;
+ opacity:0;transition:opacity .2s ease}
+.navbar-load.on{opacity:1}
+.navbar-load i{display:block;height:100%;width:0;
+ background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 0 10px rgba(22,201,100,.8);
+ transition:width .2s ease}
+
+/* ---------- button working state ---------- */
+.btn.busy{opacity:.78;pointer-events:none;position:relative}
+
 /* reveal on scroll */
 html.js .rvl{opacity:0;transform:translateY(16px)}
 html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
