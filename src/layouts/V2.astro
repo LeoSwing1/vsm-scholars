@@ -19,7 +19,10 @@ const path = Astro.url.pathname;
 <div id="sp" aria-hidden="true">
  <canvas id="spcv" class="spcv"></canvas>
  <div class="spin">
-  <img class="splogo" src="/assets/img/logo-badge.png" alt="" width="84" height="84" />
+  <div class="splogow">
+   <span class="spring" aria-hidden="true"></span>
+   <img class="splogo" src="/assets/img/logo-badge.png" alt="" width="84" height="84" />
+  </div>
   <div class="spname">
    <span class="spw">{'VSM SCHOLARS'.split('').map((ch, i) => (
      <i style={`--d:${i * 36}ms`}>{ch === ' ' ? '\u00A0' : ch}</i>))}</span>
@@ -27,6 +30,7 @@ const path = Astro.url.pathname;
   </div>
   <div class="spbar"><i id="spb"></i></div>
   <div class="sprow"><span id="spp">0</span><span class="sppc">%</span><b id="spmsg">Loading</b></div>
+  <p class="spskip" id="spskip">Tap anywhere to enter &rarr;</p>
  </div>
 </div>
 <div class="navbar-load" id="navload" aria-hidden="true"><i></i></div>
@@ -285,6 +289,10 @@ const path = Astro.url.pathname;
    if(msg)msg.textContent='Ready';
    setTimeout(wipe,420);
   }
+  /* the splash never blocks: it clears on its own. A tap just skips the wait. */
+  var hint=document.getElementById('spskip');
+  if(hint) setTimeout(function(){ hint.classList.add('on') }, 700);
+  if(sp) sp.addEventListener('click', function(){ if(msg) msg.textContent='Ready'; set(100); wipe(); });
   if(document.readyState==='complete')setTimeout(finish,520); else addEventListener('load',finish);
   addEventListener('pageshow',function(e){if(e.persisted)finish()});
   setTimeout(finish,4000);
