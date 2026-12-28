@@ -131,12 +131,9 @@ const path = Astro.url.pathname;
  /* ---- splash ---- */
  var sp=document.getElementById('sp'),b=document.getElementById('spb'),t=document.getElementById('spp'),
      msg=document.getElementById('spmsg'),p=0,done=false;
- var SEEN=false; try{SEEN=sessionStorage.getItem('vsm_seen')==='1'}catch(e){}
-
  function wipe(){ if(sp){sp.classList.add('done'); setTimeout(function(){sp.remove()},700)} }
 
- if(SEEN && sp){ sp.classList.add('instant'); wipe(); }
- else {
+ {
   var STAGES=[[0,'Loading'],[34,'Fonts'],[58,'Styles'],[78,'Almost there']];
   function set(v){
    p=Math.min(100,v);
@@ -148,10 +145,10 @@ const path = Astro.url.pathname;
   function finish(){
    if(done)return; done=true; clearInterval(iv); set(100);
    if(msg)msg.textContent='Ready';
-   try{sessionStorage.setItem('vsm_seen','1')}catch(e){}
    setTimeout(wipe,420);
   }
   if(document.readyState==='complete')setTimeout(finish,520); else addEventListener('load',finish);
+  addEventListener('pageshow',function(e){if(e.persisted)finish()});
   setTimeout(finish,4000);
 
   /* a small constellation inside the splash, same language as the page */
@@ -279,6 +276,55 @@ const path = Astro.url.pathname;
  addEventListener('hashchange',function(){setTimeout(catchUp,60)});
  catchUp();
  setTimeout(function(){rv.forEach(function(e){e.classList.add('in')})},2600);
+
+ /* ---- course rail: arrows, dots, auto-advance ---- */
+ document.querySelectorAll('[data-rail]').forEach(function(rail){
+  var track=rail.querySelector('[data-rail-track]');
+  var prev=rail.querySelector('[data-rail-prev]'), next=rail.querySelector('[data-rail-next]');
+  var dots=[].slice.call(rail.querySelectorAll('[data-dot]'));
+  var cards=[].slice.call(track.children);
+  if(!cards.length)return;
+  var timer=0, held=false;
+
+  function step(){ return cards.length>1 ? cards[1].offsetLeft-cards[0].offsetLeft : track.clientWidth }
+  function current(){ var s=track.scrollLeft, st=step();
+   return Math.max(0,Math.min(cards.length-1,Math.round(s/st))) }
+  function goTo(i,smooth){
+   i=Math.max(0,Math.min(cards.length-1,i));
+   track.scrollTo({left:i*step(),behavior:smooth===false?'auto':'smooth'});
+  }
+  function sync(){
+   var i=current();
+   dots.forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false')});
+   var atEnd=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
+   if(prev)prev.disabled=track.scrollLeft<=4;
+   if(next)next.disabled=atEnd;
+  }
+  if(prev)prev.addEventListener('click',function(){hold();goTo(current()-1)});
+  if(next)next.addEventListener('click',function(){hold();goTo(current()+1)});
+  dots.forEach(function(d){d.addEventListener('click',function(){hold();goTo(+d.getAttribute('data-dot'))})});
+  track.addEventListener('scroll',function(){clearTimeout(track._t);track._t=setTimeout(sync,90)},{passive:true});
+
+  function hold(){ held=true; clearInterval(timer); }
+  ['pointerdown','touchstart','focusin','wheel'].forEach(function(ev){
+   track.addEventListener(ev,hold,{passive:true})});
+
+  function auto(){
+   if(held||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   clearInterval(timer);
+   timer=setInterval(function(){
+    if(document.hidden)return;
+    var i=current();
+    goTo(i>=cards.length-1 ? 0 : i+1);
+   },4800);
+  }
+  if('IntersectionObserver'in window){
+   new IntersectionObserver(function(es){es.forEach(function(e){
+    e.isIntersecting?auto():clearInterval(timer)})},{threshold:.35}).observe(rail);
+  } else auto();
+  addEventListener('resize',function(){clearTimeout(rail._r);rail._r=setTimeout(sync,150)},{passive:true});
+  sync();
+ });
 
  /* curriculum tabs, where present */
  var tabs=document.querySelectorAll('.tab');

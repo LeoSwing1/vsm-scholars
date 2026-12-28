@@ -2,12 +2,13 @@
 import V2 from '../layouts/V2.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Reviews from '../components/Reviews.astro';
+import CourseRail from '../components/CourseRail.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
 import { LOCALS } from '../data/locations.js';
 
-const title = "VSM Scholars | Digital Marketing Institute in Meerut";
-const description = "VSM Scholars, Meerut: Digital Marketing, Graphic Design and Video Editing courses on live agency projects. Certificate, placement help, free demo.";
+const title = "VSM Scholars | Digital Skills Institute, Meerut & Noida";
+const description = "Digital Marketing, Graphic Design, Video Editing, Web Development and App Development, taught on live agency projects in Meerut and Noida. Free demo class.";
 const baseSchema: unknown[] = [{"@type": "ItemList", "itemListElement": [{"@type": "Course", "position": 1, "name": "Digital Marketing Course", "description": "SEO, Google Ads, Meta Ads, social media and analytics. The complete skillset agencies and brands hire for.", "url": "https://vsmscholars.com/courses/digital-marketing/", "provider": {"@id": "https://vsmscholars.com/#org"}}, {"@type": "Course", "position": 2, "name": "Graphic Design Course", "description": "Photoshop, Illustrator, Canva, branding and social creatives. Design skills that turn into a job or freelance income.", "url": "https://vsmscholars.com/courses/graphic-design/", "provider": {"@id": "https://vsmscholars.com/#org"}}, {"@type": "Course", "position": 3, "name": "Video Editing Course", "description": "Premiere Pro, reels editing, storytelling and motion basics. Edit for brands, creators and yourself.", "url": "https://vsmscholars.com/courses/video-editing/", "provider": {"@id": "https://vsmscholars.com/#org"}}]}];
 
 const WHY = [
@@ -66,17 +67,7 @@ const schema: unknown[] = [
  </div>
 </div></section>
 
-<section class="sec soft"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">Programs</p>
- <h2 style="margin-top:12px">{COURSES.length} courses. Each one ends with a portfolio.</h2>
- <div class="pg">{COURSES.map((c)=>(
-  <div class="pc"><h3>{c.name}</h3><p class="bl">{c.blurb}</p>
-   <div class="meta"><div><b>{c.modules.length}</b><span>modules</span></div>
-    <div><b>Live</b><span>client work</span></div>
-    <div><b>Offline<br />+ online</b><span>batches</span></div></div>
-   <a class="btn o" href={`/courses/${c.slug}/`}>View curriculum &nbsp;&rarr;</a></div>))}
- </div>
-</div></section>
+<section class="sec soft"><div class="wrap rvl"><CourseRail /></div></section>
 
 <section class="sec" id="curriculum"><div class="wrap rvl">
  <p class="eyebrow" style="color:var(--g)">Curriculum</p>

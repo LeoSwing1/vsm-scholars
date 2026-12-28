@@ -1,0 +1,49 @@
+---
+import { COURSES } from '../data/courses.js';
+import { PROOF } from '../config/proof.js';
+---
+<div class="rail" data-rail>
+ <div class="railhead">
+  <div>
+   <p class="eyebrow" style="color:var(--g)">Programs</p>
+   <h2 style="margin-top:12px">{COURSES.length} courses. Each one ends with a portfolio.</h2>
+  </div>
+  <div class="railnav">
+   <button type="button" data-rail-prev aria-label="Previous course">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+   <button type="button" data-rail-next aria-label="Next course">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+ </div>
+
+ <div class="railtrack" data-rail-track tabindex="0" role="region" aria-label="Courses, scroll sideways">
+  {COURSES.map((c, i) => (
+   <article class="rcard" data-i={i}>
+    <div class="rtop">
+     <span class="rnum">{String(i + 1).padStart(2, '0')}</span>
+     <span class="rrate"><b>{PROOF.googleRating}</b><i>★</i></span>
+    </div>
+    <h3>{c.name}</h3>
+    <p class="rbl">{c.blurb}</p>
+    <ul class="rmods">
+     {c.modules.slice(0, 4).map((m) => <li>{m.name}</li>)}
+     {c.modules.length > 4 && <li class="more">+{c.modules.length - 4} more modules</li>}
+    </ul>
+    <div class="rmeta">
+     <div><b>{c.modules.length}</b><span>modules</span></div>
+     <div><b>Live</b><span>client work</span></div>
+     <div><b>2</b><span>campuses</span></div>
+    </div>
+    <a class="btn p" href={`/courses/${c.slug}/`}>View curriculum &nbsp;&rarr;</a>
+   </article>))}
+ </div>
+
+ <div class="raildots" data-rail-dots>
+  {COURSES.map((c, i) => (
+   <button type="button" data-dot={i} aria-label={`Go to ${c.name}`} aria-current={i === 0 ? 'true' : 'false'}></button>))}
+ </div>
+
+ <p class="railnote">
+  Rated <b>{PROOF.googleRating}★</b> by <b>{PROOF.googleReviews}</b> students and parents on Google · Meerut &amp; Noida
+ </p>
+</div>

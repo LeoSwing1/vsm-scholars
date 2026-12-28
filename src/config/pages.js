@@ -10,8 +10,8 @@ import { LOCALS } from '../data/locations.js';
 
 const STATIC = {
   "/": {
-    "title": "VSM Scholars | Digital Marketing Institute in Meerut",
-    "description": "VSM Scholars, Meerut: Digital Marketing, Graphic Design and Video Editing courses on live agency projects. Certificate, placement help, free demo.",
+    "title": "VSM Scholars | Digital Skills Institute, Meerut & Noida",
+    "description": "Digital Marketing, Graphic Design, Video Editing, Web Development and App Development, taught on live agency projects in Meerut and Noida. Free demo class.",
     "priority": 1.0,
     "changefreq": "weekly"
   },
@@ -107,7 +107,7 @@ const STATIC = {
   },
   "/refund-policy/": {
     "title": "Fee & Refund Policy | VSM Scholars",
-    "description": "How fees, cancellations, batch transfers and refunds work at VSM Scholars, Meerut, written plainly so there is nothing to discover later.",
+    "description": "How fees, cancellations, batch transfers and refunds work at VSM Scholars in Meerut and Noida, written plainly so there is nothing to discover later.",
     "priority": 0.3,
     "changefreq": "yearly"
   }
