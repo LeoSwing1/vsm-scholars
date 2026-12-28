@@ -205,7 +205,7 @@ const path = Astro.url.pathname;
   cb2.addEventListener('click',close);
   mm.addEventListener('click',function(e){if(e.target===mm)close()});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!mm.hidden)close()});
-  addEventListener('resize',function(){if(innerWidth>820&&!mm.hidden)close()},{passive:true});
+  addEventListener('resize',function(){if(innerWidth>980&&!mm.hidden)close()},{passive:true});
  })();
 
  /* keep the page clear of the sticky bar, whatever height it ends up */
