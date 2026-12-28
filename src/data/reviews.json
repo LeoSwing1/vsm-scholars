@@ -1,1 +1,97 @@
-{"_readme":["Real Google reviews for VSM Scholars. Nothing here is written by us.","Add them by hand, or paste an export and run: node tools/import-reviews.mjs <file>","Fields: name (required), text (required), stars (1-5), course, date"],"reviews":[]}
+{
+  "_readme": [
+    "Real Google reviews for VSM Scholars, transcribed from the listing. Nothing here is written by us.",
+    "Only reviews whose full text was visible are included; the ones Google truncated with 'More' were left out rather than cut mid-sentence.",
+    "Add more with: node tools/import-reviews.mjs <file>",
+    "Ratings left without any written text are not included — there is nothing of theirs to quote."
+  ],
+  "reviews": [
+    {
+      "name": "Alishba Qureshi",
+      "text": "I had a great learning experience at VSM Scholars. Their Digital Marketing Training in Meerut focuses on practical knowledge, live projects, and industry-relevant skills. The trainers are supportive and explain every concept clearly. Highly recommended for students who want to build a career in digital marketing",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Manan Chhabra",
+      "text": "I had a wonderful experience learning at VSM Scholars. The digital marketing course covers important topics like SEO, Google Ads, social media marketing and practical projects. The trainers are supportive and explain every concept clearly.",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Uday Aggarwal",
+      "text": "Joining VSM Scholars was a great decision. From SEO to paid advertising, everything is taught step by step. The practical exposure and placement assistance make it a great option for anyone exploring digital marketing training in Meerut.",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Chanchal Chauhan",
+      "text": "VSM Scholars offers a well-structured Digital Marketing Course in Meerut. I learned SEO, social media marketing, Google Ads, and content creation with practical knowledge. A great experience for beginners!",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Umang",
+      "text": "If you want to build your career in Digital Marketing in Meerut, VSM Scholars is a good choice. The teaching approach is practical, and learning with AI tools makes the experience even better.",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Rupesh Kumar",
+      "text": "My experience at VSM Scholars has been good. The trainers explain digital marketing topics simply and help clear doubts during class. I liked the practical learning approach, which makes concepts easier to understand. If you're looking for the best digital marketing institute in meerut, this place is overall worth considering.",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Bishnu Kumar",
+      "text": "Vsm scholars is the best digital marketing institute in meerut. It is highly recommend practical, training and proper guidance make it stand out in meerut",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Rishab Maheshwari",
+      "text": "VSM Scholars The Digital School is the best institute for digital marketing in Meerut. Yahan practical training aur real projects par kaam karwaya jata hai. SEO, Google Ads aur Social Media seekhne ke liye Ramgarhi, Meerut me sabse achhi jagah hai. Highly recommended!",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Dhiraj Kumar",
+      "text": "VSM Scholars mein mujhe Digital Marketing ke saath SEO aur Google Ads ke practical concepts seekhne ko mile. Classes informative hain aur doubts ko patiently clear kiya jata hai. Course ke during practical assignments bhi useful rahe. Agar aap Meerut mein digital marketing course karna chahte hain, to VSM Scholars ek option hai.",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Rajni Saloniya",
+      "text": "I joined vsm scholars for a digital marketing course at vsm scholars marketing in Meerut. The training was practically and helped me understand SEO, Google Ads and other digital marketing concept better. The session were useful and easy to follow.",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Bhumika Kanojia",
+      "text": "One of the best digital marketing institutes! The course covers SEO, Google Ads, Social Media Marketing, Content Marketing, and more with practical training. The mentors are experienced, always ready to help, and focus on real-world skills rather than just theory. Great learning experience with excellent support. Highly recommended!",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Pankaj Agarwal",
+      "text": "VSM Scholars helped me transition from a non-tech background into the digital world. Thanks to their practical approach, I now feel confident managing marketing campaigns.",
+      "stars": 5,
+      "course": "Digital Marketing"
+    },
+    {
+      "name": "Harsh Thakur",
+      "text": "Best Digital Marketing institute in Meerut",
+      "stars": 5
+    },
+    {
+      "name": "Lokesh Kumar",
+      "text": "Vsm scholar is best institute",
+      "stars": 5
+    },
+    {
+      "name": "Sahib",
+      "text": "Best degital marketing in meerut",
+      "stars": 5
+    }
+  ]
+}

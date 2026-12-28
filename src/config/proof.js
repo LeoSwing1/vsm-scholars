@@ -6,7 +6,7 @@
 export const PROOF = {
   /* Google Business Profile — a stranger can click and verify this. */
   googleRating: '4.9',
-  googleReviews: '369',
+  googleReviews: '371',
   googleUrl: 'https://share.google/tkf08HWF8C15Yf95v',
 
   /* Instagram — public follower count. */
