@@ -245,6 +245,7 @@ const path = Astro.url.pathname;
    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
     el.textContent=isInt?target.toLocaleString('en-IN'):target.toFixed(1);return}
    var t0=null, dur=1100;
+   el.textContent=isInt?'0':'0.0';
    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3), v=target*e;
     el.textContent=isInt?Math.round(v).toLocaleString('en-IN'):v.toFixed(1);
     if(k<1)requestAnimationFrame(step)}
