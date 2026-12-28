@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import Reviews from '../components/Reviews.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { PAGES, breadcrumb } from '../config/site.js';
 import { PROOF, LOCATIONS } from '../config/proof.js';
@@ -23,6 +24,8 @@ const schema: unknown[] = [breadcrumb(path, [['Free demo class', path]])];
  </div>
  <LeadForm />
 </div></section>
+<Reviews />
+
 <section class="sec"><div class="wrap rvl">
  <p class="eyebrow" style="color:var(--g)">What happens</p>
  <h2 style="margin-top:12px">The demo, step by step.</h2>

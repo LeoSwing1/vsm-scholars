@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import Reviews from '../components/Reviews.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { PAGES, breadcrumb } from '../config/site.js';
 const path = '/placements/';
@@ -14,6 +15,8 @@ const schema: unknown[] = [breadcrumb(path, [['A portfolio beats a promise — e
  <div class="hcta"><a class="btn p" href="/free-demo-class/">Book a Free Demo</a></div>
 </div></section>
 <section class="sec"><div class="wrap rvl"><div class="wg"><div class="wc"><h3>A real portfolio</h3><p>Live client work from week one. By the end you have campaigns, creatives, builds or edits you can show without apologising for them.</p></div><div class="wc"><h3>A certificate</h3><p>Issued on completion. The sample and issuing details are being added to this page.</p></div><div class="wc"><h3>An internship pathway</h3><p>Strong students are considered for internships at VSM Marketing — same office, payroll side.</p></div><div class="wc"><h3>No job guarantee</h3><p>No institute can honestly promise a job. We prepare you to win one; we do not sell one.</p></div><div class="wc"><h3>Interview preparation</h3><p>Mock interviews, portfolio review and help writing about your own work.</p></div><div class="wc"><h3>Referrals</h3><p>Where the agency knows of an opening that fits, students hear about it. That is a referral, not a placement.</p></div></div></div></section>
+
+<Reviews tone="dark" />
 
 <section class="sec soft"><div class="wrap rvl"><div class="band">
  <h2>Demo class free hai.</h2>

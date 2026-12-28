@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import Reviews from '../components/Reviews.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { PAGES, breadcrumb } from '../config/site.js';
 const path = '/admissions/';
@@ -14,6 +15,8 @@ const schema: unknown[] = [breadcrumb(path, [['Four steps, and the first one is 
  <div class="hcta"><a class="btn p" href="/free-demo-class/">Book a Free Demo</a></div>
 </div></section>
 <section class="sec"><div class="wrap rvl"><div class="wg"><div class="wc"><h3>1 — Book a free demo</h3><p>Fill the form or WhatsApp us. The office calls you back with batch timings for your campus.</p></div><div class="wc"><h3>2 — Sit in a real class</h3><p>Not a sales pitch — an actual running class. Meet the trainer, see the batch, see the work.</p></div><div class="wc"><h3>3 — Pick your batch</h3><p>Weekday or weekend, Meerut or Noida, offline or online. The office gives you fees and installment options after the demo.</p></div><div class="wc"><h3>4 — Start</h3><p>You are on live client work in the first weeks, not at the end.</p></div></div></div></section>
+
+<Reviews />
 
 <section class="sec soft"><div class="wrap rvl"><div class="band">
  <h2>Demo class free hai.</h2>

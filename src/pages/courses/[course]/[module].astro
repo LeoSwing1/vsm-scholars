@@ -1,5 +1,6 @@
 ---
 import V2 from '../../../layouts/V2.astro';
+import Reviews from '../../../components/Reviews.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import { SITE, breadcrumb } from '../../../config/site.js';
 import { COURSES } from '../../../data/courses.js';
@@ -80,4 +81,6 @@ if (mod.faq?.length) {
  </div>
  <div class="sticky"><LeadForm preselect={course.slug} heading={`Free demo — ${course.name}`} /></div>
 </div></section>
+<Reviews tone="dark" />
+
 </V2>

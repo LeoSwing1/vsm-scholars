@@ -1,5 +1,6 @@
 ---
 import V2 from '../../layouts/V2.astro';
+import Reviews from '../../components/Reviews.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { COURSES } from '../../data/courses.js';
 import { SITE, breadcrumb } from '../../config/site.js';
@@ -85,6 +86,8 @@ const schema: unknown[] = [
  </div>
  <div class="sticky"><LeadForm preselect={c.slug} heading={`Free demo — ${c.name}`} /></div>
 </div></section>
+
+<Reviews tone="dark" />
 
 <section class="sec soft"><div class="wrap rvl">
  <h2>Other courses</h2>

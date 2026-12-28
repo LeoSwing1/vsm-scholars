@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import Reviews from '../components/Reviews.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { LOCALS } from '../data/locations.js';
 import { COURSES } from '../data/courses.js';
@@ -44,6 +45,8 @@ if (page.faq?.length) {
  </div>
  <div class="sticky"><LeadForm preselect={page.course||''} /></div>
 </div></section>
+
+<Reviews tone="dark" />
 
 <section class="sec soft"><div class="wrap rvl">
  <h2>Other courses in Meerut &amp; Noida</h2>

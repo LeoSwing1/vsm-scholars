@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import Reviews from '../components/Reviews.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { SITE, breadcrumb } from '../config/site.js';
 
@@ -93,4 +94,6 @@ const schema: unknown[] = [
   ))}
 
   <LeadForm />
+<Reviews tone="dark" />
+
 </V2>
