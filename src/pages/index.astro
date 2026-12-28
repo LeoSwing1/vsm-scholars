@@ -2,6 +2,7 @@
 import V2 from '../layouts/V2.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Reviews from '../components/Reviews.astro';
+import ReviewWall from '../components/ReviewWall.astro';
 import CourseRail from '../components/CourseRail.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
@@ -118,7 +119,7 @@ const schema: unknown[] = [
  </div>
 </div></section>
 
-<Reviews />
+<ReviewWall />
 
 <section class="sec"><div class="wrap rvl" style="text-align:center">
  <p class="eyebrow" style="color:var(--g)">Tools taught in class</p>

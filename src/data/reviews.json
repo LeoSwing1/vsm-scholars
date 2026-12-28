@@ -1,0 +1,1 @@
+{"_readme":["Real Google reviews for VSM Scholars. Nothing here is written by us.","Add them by hand, or paste an export and run: node tools/import-reviews.mjs <file>","Fields: name (required), text (required), stars (1-5), course, date"],"reviews":[]}
