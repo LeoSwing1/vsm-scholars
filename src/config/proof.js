@@ -30,7 +30,7 @@ export const LOCATIONS = [
 export function proofStats() {
   const out = [];
   if (PROOF.googleRating && PROOF.googleReviews)
-    out.push({ b: PROOF.googleRating + '★', s: `From ${PROOF.googleReviews} Google reviews`, href: PROOF.googleUrl });
+    out.push({ b: PROOF.googleRating + '★', s: 'Rated on Google', href: PROOF.googleUrl });
   if (PROOF.studentsTrained) out.push({ b: PROOF.studentsTrained, s: 'Students trained since 2021' });
   if (PROOF.placed) out.push({ b: PROOF.placed, s: 'Placed in paid roles' });
   if (PROOF.internsAtVSM) out.push({ b: PROOF.internsAtVSM, s: 'Interned in-house at VSM Marketing' });
