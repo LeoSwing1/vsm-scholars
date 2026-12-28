@@ -527,7 +527,7 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 
 /* ---------- review wall ---------- */
 .wall{background:var(--ink);color:#fff;overflow:hidden}
-.wallhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.wallhead{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .wallhead h2{color:#fff;margin-top:12px}
 .wallhead em{font-style:normal;color:var(--g2)}
 .wallsub{margin-top:14px;font-size:14.5px;color:#9FB0A6;max-width:56ch}
