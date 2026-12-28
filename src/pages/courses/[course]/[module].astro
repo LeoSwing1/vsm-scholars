@@ -39,7 +39,7 @@ if (mod.faq?.length) {
  <p class="eyebrow" style="margin-top:14px">{course.name} · module {String(idx + 1).padStart(2, '0')} of {course.modules.length}</p>
  <h1>{mod.name}</h1>
  <p class="lede">{mod.lead}</p>
- <div class="hcta"><a class="btn p" href="#apply">Book a Free Demo</a><a class="btn gh" href={`/courses/${course.slug}/`}>Full curriculum &nbsp;&rarr;</a></div>
+ <div class="hcta"><a class="btn p" href="#apply">Book a Free Demo</a><button class="btn o" type="button" data-brochure={course.slug}>Get the brochure</button><a class="btn gh" href={`/courses/${course.slug}/`}>Full curriculum &nbsp;&rarr;</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap split">

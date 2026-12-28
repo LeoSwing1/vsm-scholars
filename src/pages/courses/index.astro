@@ -19,7 +19,7 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
  <p class="eyebrow">Programs</p>
  <h1>{COURSES.length} courses. {totalModules} modules. One portfolio.</h1>
  <p class="lede">Every course is taught on live client accounts inside VSM Marketing. Pick the one that fits, or book a demo and let a trainer help you choose.</p>
- <div class="hcta"><a class="btn p" href="/free-demo-class/">Book a Free Demo</a></div>
+ <div class="hcta"><a class="btn p" href="/free-demo-class/">Book a Free Demo</a><button class="btn o" type="button" data-brochure>Get a course brochure</button></div>
 </div></section>
 <section class="sec"><div class="wrap rvl">
  <div class="pg" style="margin-top:0">{COURSES.map((c)=>(
@@ -27,7 +27,8 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
    <div class="meta"><div><b>{c.modules.length}</b><span>modules</span></div>
     <div><b>Live</b><span>client work</span></div>
     <div><b>Offline<br />+ online</b><span>batches</span></div></div>
-   <a class="btn p" href={`/courses/${c.slug}/`}>Open course &nbsp;&rarr;</a></div>))}</div>
+   <a class="btn p" href={`/courses/${c.slug}/`}>Open course &nbsp;&rarr;</a>
+   <button class="cbro" type="button" data-brochure={c.slug}>Get brochure</button></div>))}</div>
 </div></section>
 
 <section class="sec"><div class="wrap rvl prose">
