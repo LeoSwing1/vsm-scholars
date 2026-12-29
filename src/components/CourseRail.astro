@@ -1,11 +1,12 @@
 ---
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
+import { courseVars } from '../config/course-colors.js';
 ---
 <div class="rail" data-rail>
  <div class="railhead">
   <div>
-   <p class="eyebrow" style="color:var(--g)">Programs</p>
+   <p class="eyebrow">Programs</p>
    <h2 style="margin-top:12px">{COURSES.length} courses. Each one ends with a portfolio.</h2>
   </div>
   <div class="railnav">
@@ -18,7 +19,7 @@ import { PROOF } from '../config/proof.js';
 
  <div class="railtrack" data-rail-track tabindex="0" role="region" aria-label="Courses, scroll sideways">
   {COURSES.map((c, i) => (
-   <article class="rcard" data-i={i}>
+   <article class="rcard" data-i={i} style={courseVars(c.slug)}>
     <div class="rtop">
      <span class="rnum">{String(i + 1).padStart(2, '0')}</span>
      <span class="rrate"><b>{PROOF.googleRating}</b><i>★</i></span>

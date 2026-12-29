@@ -6,6 +6,7 @@ import { SITE, breadcrumb } from '../../../config/site.js';
 import { COURSES } from '../../../data/courses.js';
 import { LOCALS } from '../../../data/locations.js';
 import { MODULE_NOTES } from '../../../data/module-notes.js';
+import { courseVars } from '../../../config/course-colors.js';
 
 export function getStaticPaths() {
   return COURSES.flatMap((course) =>
@@ -34,7 +35,7 @@ if (mod.faq?.length) {
 }
 ---
 <V2 title={mod.title} description={mod.description} schema={schema}>
-<section class="phead"><div class="wrap">
+<section class="phead" style={courseVars(course.slug)}><div class="wrap">
  <p class="crumb" style="color:#7D8F84"><a href="/">Home</a> › <a href="/courses/">Courses</a> › <a href={`/courses/${course.slug}/`}>{course.name}</a> › {mod.name}</p>
  <p class="eyebrow" style="margin-top:14px">{course.name} · module {String(idx + 1).padStart(2, '0')} of {course.modules.length}</p>
  <h1>{mod.name}</h1>
@@ -45,7 +46,7 @@ if (mod.faq?.length) {
 <section class="sec"><div class="wrap split">
  <div>
   <div class="rvl">
-   <p class="eyebrow" style="color:var(--g)">What you learn</p>
+   <p class="eyebrow">What you learn</p>
    <div class="mods" style="margin-top:16px">{mod.learn.map((l: string, j: number) => (
     <div class="mod"><em>{String(j + 1).padStart(2, '0')}</em><b style="font-weight:400">{l}</b></div>))}</div>
   </div>

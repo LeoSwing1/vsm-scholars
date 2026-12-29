@@ -3,7 +3,7 @@
 @font-face{font-family:Geist;src:url(/assets/fonts/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{
  --ink:#0A0F0C; --ink2:#111A14; --line:#E4E8E5; --dline:rgba(255,255,255,.12);
- --g:#0FA958; --g2:#16C964; --gd:#0A7B3F;
+ --g:#0FA958; --g2:#16C964; --gd:#0A7B3F; --gb:#12C062;
  --mut:#5B6660; --dim:#9FB0A6; --bg:#fff; --soft:#F5F8F6;
  --f:Jak,system-ui,sans-serif; --d:Geist,system-ui,sans-serif;
  --wrapmax:1200px;
@@ -25,7 +25,10 @@ img{display:block;max-width:100%}
 h1,h2,h3{font-family:var(--d);letter-spacing:-.03em;line-height:1.06;font-weight:600}
 h1{font-size:clamp(32px,4.4vw,72px)}
 h2{font-size:clamp(25px,3.2vw,52px)}
-.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--g2)}
+/* on white the eyebrow needs the darker tone; on dark sections the
+   bright one is used explicitly where it sits                      */
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gd)}
+.hero .eyebrow,.phead .eyebrow,.cstrip .eyebrow,.band .eyebrow,.ftr .eyebrow,.revs .eyebrow,.wall .eyebrow,.spin .eyebrow{color:var(--g2)}
 .sec{padding:clamp(52px,6.4vw,128px) 0}
 .sec.soft{background:var(--soft)}
 
@@ -52,9 +55,10 @@ h2{font-size:clamp(25px,3.2vw,52px)}
 .hdr{margin-left:auto;display:flex;align-items:center;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;
  font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
-.btn.p{background:var(--g);color:#fff}
-.btn.p:hover{background:var(--gd)}
-.btn.o{border-color:var(--line);background:#fff}
+/* ink on a bright fill: 8:1, versus 3.07:1 for white on the old green */
+.btn.p{background:var(--gb);color:var(--ink);font-weight:700}
+.btn.p:hover{background:var(--g2)}
+.btn.o{border-color:var(--line);background:#fff;color:var(--ink)}
 .btn.o:hover{border-color:#B9C4BD}
 .btn.w{background:#fff;color:var(--ink)}
 .btn.gh{border-color:var(--dline);color:#fff}
@@ -226,8 +230,8 @@ h2{font-size:clamp(25px,3.2vw,52px)}
  background:#fff;color:var(--gd);border-radius:9px;padding:9px 16px;font-weight:600;font-size:13.5px;
  white-space:nowrap;line-height:1}
 .callbar .cb svg{width:15px;height:15px;flex-shrink:0}
-.callbar .cb.alt{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.callbar .cb.alt:hover{background:rgba(255,255,255,.22)}
+.callbar .cb.alt{background:#fff;color:var(--ink);box-shadow:none}
+.callbar .cb.alt:hover{background:#EEF4F0}
 .cbshort{display:none}
 @media(max-width:720px){
  .callbar{gap:8px;padding:8px 10px}
@@ -579,7 +583,7 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 /* module teaching notes */
 .notes{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(18px,2.4vw,40px);align-items:start}
 .nblk p:not(.eyebrow){color:var(--mut);line-height:1.74;margin:9px 0 0;font-size:clamp(15px,1.07vw,16.5px)}
-.nblk .eyebrow{color:var(--g2)}
+.nblk .eyebrow{color:var(--gd)}
 .nblk.ncheck{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,1.7vw,26px);background:#fff}
 .nblk.ncheck p:not(.eyebrow){color:var(--ink);font-weight:500}
 @media(max-width:860px){.notes{grid-template-columns:1fr;gap:22px}}
@@ -705,3 +709,107 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .btn.ro:hover svg{transform:translateY(2px)}
 @media(max-width:480px){.rcta{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#sp::before{animation:none}#sp.done .spin{transition:none}}
+
+/* ============================================================
+   Course colour. Each course sets --c (accent), --cd (readable
+   on white) and --cf (text that sits on the accent). Everything
+   falls back to brand green, so an uncoloured surface is unchanged.
+   ============================================================ */
+.rcard,.pc.crs,.phead{--c:var(--gb);--cd:var(--gd);--cf:var(--ink)}
+
+/* rail card */
+.rcard{position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);z-index:3}
+.rcard .rnum{color:var(--cd)}
+.rcard .rmods li::marker,.rcard .rmods li::before{color:var(--c)}
+.rcard .btn.p{background:var(--c);border-color:var(--c);color:var(--cf)}
+.rcard .btn.p:hover{filter:brightness(.93)}
+.rcard .btn.ro svg{color:var(--cd)}
+.rcard .btn.ro:hover{border-color:var(--c);color:var(--cd);background:color-mix(in srgb,var(--c) 7%,#fff)}
+
+/* courses hub card */
+.pc.crs{position:relative;overflow:hidden}
+.pc.crs::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.pc.crs .btn.p{background:var(--c);border-color:var(--c);color:var(--cf)}
+.pc.crs .btn.p:hover{filter:brightness(.93)}
+.pc.crs .cbro:hover{background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--cd)}
+.pc.crs .meta b{color:var(--cd)}
+
+/* course and module page heads */
+.phead{position:relative}
+.phead .eyebrow{color:var(--c)}
+.pc.crs .eyebrow,.rcard .eyebrow{color:var(--cd)}
+.phead .btn.p{background:var(--c);border-color:var(--c);color:var(--cf)}
+.phead .btn.p:hover{filter:brightness(.93)}
+.phead .btn.live{background:color-mix(in srgb,var(--c) 12%,transparent);border-color:var(--c)}
+.phead .btn.live svg{color:var(--c)}
+/* on the dark page head the outline button is a ghost, not a white chip */
+.phead .btn.o{background:transparent;color:#fff;border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.phead .btn.o:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+
+/* ============================================================
+   Depth. Layered shadows rather than one flat drop, so cards sit
+   above the page instead of being outlined on it. Tinted with the
+   course colour where there is one.
+   ============================================================ */
+:root{
+ --e1:0 1px 2px rgba(10,15,12,.05), 0 2px 6px rgba(10,15,12,.04);
+ --e2:0 1px 2px rgba(10,15,12,.06), 0 4px 12px rgba(10,15,12,.07), 0 12px 28px rgba(10,15,12,.05);
+ --e3:0 2px 4px rgba(10,15,12,.07), 0 10px 24px rgba(10,15,12,.1), 0 24px 56px rgba(10,15,12,.09);
+}
+.rcard,.pc{box-shadow:var(--e2);transition:box-shadow .26s cubic-bezier(.2,.7,.3,1),transform .26s cubic-bezier(.2,.7,.3,1)}
+.rcard:hover,.pc:hover{transform:translateY(-4px);
+ box-shadow:var(--e3), 0 18px 44px color-mix(in srgb,var(--c,var(--g)) 16%,transparent)}
+.rcard .btn.p,.pc.crs .btn.p{box-shadow:0 2px 6px color-mix(in srgb,var(--c) 30%,transparent),
+ 0 8px 20px color-mix(in srgb,var(--c) 22%,transparent)}
+.rcard .btn.p:hover,.pc.crs .btn.p:hover{box-shadow:0 3px 8px color-mix(in srgb,var(--c) 36%,transparent),
+ 0 12px 28px color-mix(in srgb,var(--c) 28%,transparent)}
+
+/* dark surfaces gain a soft gradient and an inner top edge, so they
+   read as planes stacked over the page rather than flat black fills */
+.cstrip{position:relative;overflow:hidden;
+ background:linear-gradient(170deg,#0D1612 0%,var(--ink) 52%,#080D0A 100%)}
+.cstrip::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+.cstrip::after{content:"";position:absolute;left:50%;top:-40%;width:min(760px,120vw);aspect-ratio:1;
+ transform:translateX(-50%);border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(22,201,100,.09),transparent 64%)}
+.cstrip .wrap{position:relative;z-index:2}
+.cstrip .csbig{box-shadow:0 3px 10px rgba(15,169,88,.34),0 14px 34px rgba(15,169,88,.24)}
+.cstrip .csbig:hover{box-shadow:0 4px 14px rgba(15,169,88,.42),0 18px 44px rgba(15,169,88,.3)}
+
+/* the hero sits on a plane of its own */
+.hero{position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;z-index:3;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.1) 30%,rgba(255,255,255,.1) 70%,transparent)}
+
+/* white cards and panels generally */
+.wcard,.ncheck,.bmd{box-shadow:var(--e2)}
+.bmd{box-shadow:var(--e3),0 40px 90px rgba(10,15,12,.26)}
+
+@media(prefers-reduced-motion:reduce){
+ .rcard,.pc{transition:none}
+ .rcard:hover,.pc:hover{transform:none}
+}
+
+/* Eyebrows: the bright green is only readable on the dark sections.
+   Everywhere else the darkened tone is used, which clears 4.5:1 on white. */
+.hero .eyebrow,.phead .eyebrow,.cstrip .eyebrow,.ftr .eyebrow,.band .eyebrow,
+.revs.dark .eyebrow,.wall .eyebrow,.spin .eyebrow,.bmd .eyebrow{color:var(--g2)}
+.cstrip .csnum{color:#B9C4BE}
+
+
+/* Light review panels keep the darker eyebrow; only the dark wall gets the
+   bright one. Stated explicitly so a future tone change cannot regress it. */
+.revs:not(.dark) .eyebrow,.revtop .eyebrow{color:var(--gd)}
+.wall .revtop .eyebrow,.wall .eyebrow{color:var(--g2)}
+
+/* The dark-section eyebrow rule above is generic; the course head must win
+   so its eyebrow matches that course. All five clear 4.5:1 on the ink. */
+.phead .eyebrow{color:var(--c)}
+
+
+/* Last two inherited from the old palette: white on the green call bar
+   (3.07:1) and the green step numbers on white (3.07:1). */
+.callbar .cbtext{color:var(--ink);opacity:.82}
+.tnum{color:var(--gd)}

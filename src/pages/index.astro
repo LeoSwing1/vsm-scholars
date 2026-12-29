@@ -75,7 +75,7 @@ const schema: unknown[] = [
 <section class="sec soft"><div class="wrap rvl"><CourseRail /></div></section>
 
 <section class="sec" id="curriculum"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">Curriculum</p>
+ <p class="eyebrow">Curriculum</p>
  <h2 style="margin-top:12px">Every module, in order.</h2>
  <div class="tabs" role="tablist">{COURSES.map((c,i)=><button class="tab" role="tab" data-t={c.slug} aria-selected={i===0?'true':'false'}>{c.name}</button>)}</div>
  {COURSES.map((c,i)=>(<div class="mods" data-pane={c.slug} style={i===0?'':'display:none'}>
@@ -84,13 +84,13 @@ const schema: unknown[] = [
 </div></section>
 
 <section class="sec soft"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">Why VSM Scholars</p>
+ <p class="eyebrow">Why VSM Scholars</p>
  <h2 style="margin-top:12px">An institute inside an agency.</h2>
  <div class="wg">{WHY.map(([h,p],i)=>(<div class="wc"><em>0{i+1}</em><h3>{h}</h3><p>{p}</p></div>))}</div>
 </div></section>
 
 <section class="sec"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">How you are taught</p>
+ <p class="eyebrow">How you are taught</p>
  <h2 style="margin-top:12px">One-to-one, on work that ships.</h2>
  <p style="font-size:15.5px;color:var(--mut);margin-top:14px;max-width:64ch">Nobody learns a craft from the back of a lecture hall. Here you sit with a trainer on your own screen, on an account that belongs to a paying client.</p>
 
@@ -126,12 +126,12 @@ const schema: unknown[] = [
 <ReviewWall />
 
 <section class="sec"><div class="wrap rvl" style="text-align:center">
- <p class="eyebrow" style="color:var(--g)">Tools taught in class</p>
+ <p class="eyebrow">Tools taught in class</p>
  <div class="logos"><span>Google Ads</span><span>Meta Ads Manager</span><span>GA4</span><span>Search Console</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>Premiere Pro</span><span>After Effects basics</span></div>
 </div></section>
 
 <section class="sec"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">Near you</p>
+ <p class="eyebrow">Near you</p>
  <h2 style="margin-top:12px">Students travel in from across the district.</h2>
  <p style="font-size:15px;color:var(--mut);margin-top:12px;max-width:62ch">Batch timings are set so students from outside Meerut city can make a round trip the same day. Here is what that looks like from where you are.</p>
  <div class="lgrid" style="margin-top:28px">
@@ -139,7 +139,7 @@ const schema: unknown[] = [
    <a class="lc" href={`/${l.slug}/`}><b>{l.h1}</b><span>{l.eyebrow}</span></a>))}
  </div>
 
- <p class="eyebrow" style="color:var(--g);margin-top:46px">Course guides</p>
+ <p class="eyebrow" style="margin-top:46px">Course guides</p>
  <div class="lgrid" style="margin-top:16px">
   {LOCALS.filter((l)=>l.kind!=='area').map((l)=>(
    <a class="lc" href={`/${l.slug}/`}><b>{l.h1}</b><span>{l.eyebrow}</span></a>))}
@@ -153,8 +153,8 @@ const schema: unknown[] = [
 </div></section>
 
 <section class="sec soft"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">Questions</p>
- <h2 style="margin-top:12px">Jo sab poochte hain.</h2>
+ <p class="eyebrow">Questions</p>
+ <h2 style="margin-top:12px">What everyone asks.</h2>
  <div class="faq">{FAQS.map(([q,a])=>(<details class="fq"><summary>{q}</summary><p>{a}</p></details>))}</div>
 </div></section>
 

@@ -21,12 +21,12 @@ const courses = LOCALS.filter((l)=>l.kind !== 'guide');
 
 
 <section class="sec"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">Choosing an institute</p>
+ <p class="eyebrow">Choosing an institute</p>
  <div class="lgrid">{guides.map((g)=>(
   <a class="lc" href={`/${g.slug}/`}><b>{g.h1}</b><span>{g.description}</span></a>))}</div>
 </div></section>)}
 <section class="sec soft"><div class="wrap rvl">
- <p class="eyebrow" style="color:var(--g)">Course guides</p>
+ <p class="eyebrow">Course guides</p>
  <div class="lgrid">{courses.map((g)=>(
   <a class="lc" href={`/${g.slug}/`}><b>{g.h1}</b><span>{g.description}</span></a>))}</div>
 </div></section>

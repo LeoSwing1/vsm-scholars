@@ -30,16 +30,30 @@ def headline(title):
 
 LOGO = os.path.join(os.path.dirname(__file__), '..', 'public', 'assets', 'img', 'logo-badge.png')
 
+# course colours, matching src/config/course-colors.js
+COURSE_HEX = {
+    'digital-marketing': '#12C062', 'graphic-design': '#A78BFA', 'video-editing': '#F59E0B',
+    'web-development': '#5B9BFF', 'app-development': '#22C9E5',
+}
+def hexrgb(h):
+    h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+def accent_for(slug):
+    for key, hx in COURSE_HEX.items():
+        if key in slug:
+            return hexrgb(hx)
+    return GREEN
+
 for r in ROWS:
+    ACC = accent_for(r['slug'])
     im = Image.new('RGB', (W, H), INK); dr = ImageDraw.Draw(im)
     # green edge + soft glow in the corner
-    dr.rectangle([0, 0, 10, H], fill=GREEN)
+    dr.rectangle([0, 0, 10, H], fill=ACC)
     glow = Image.new('RGB', (W, H), INK); gd = ImageDraw.Draw(glow)
-    gd.ellipse([W - 520, -300, W + 220, 380], fill=(16, 54, 34))
+    gd.ellipse([W - 520, -300, W + 220, 380], fill=tuple(int(c * 0.26) for c in ACC))
     im = Image.blend(im, glow, 0.5); dr = ImageDraw.Draw(im)
-    dr.rectangle([0, 0, 10, H], fill=GREEN)
+    dr.rectangle([0, 0, 10, H], fill=ACC)
 
-    dr.text((64, 70), 'MEERUT  &  NOIDA   ·   SINCE 2021', font=G(21), fill=GREEN2)
+    dr.text((64, 70), 'MEERUT  &  NOIDA   ·   SINCE 2021', font=G(21), fill=ACC)
 
     head = headline(r['title'])
     size = 74 if len(head) < 34 else (62 if len(head) < 52 else 52)

@@ -4,6 +4,7 @@ import Reviews from '../../components/Reviews.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { COURSES } from '../../data/courses.js';
 import { SITE, breadcrumb } from '../../config/site.js';
+import { courseVars } from '../../config/course-colors.js';
 
 export function getStaticPaths() {
   return COURSES.map((c) => ({ params: { course: c.slug }, props: { c } }));
@@ -50,7 +51,7 @@ const schema: unknown[] = [
 ];
 ---
 <V2 title={title} description={description} schema={schema}>
-<section class="phead"><div class="wrap">
+<section class="phead" style={courseVars(c.slug)}><div class="wrap">
  <p class="crumb" style="color:#7D8F84"><a href="/">Home</a> › <a href="/courses/">Courses</a> › {c.name}</p>
  <p class="eyebrow" style="margin-top:14px">{c.modules.length} modules · live client work</p>
  <h1>{c.name}</h1>
@@ -61,7 +62,7 @@ const schema: unknown[] = [
 <section class="sec"><div class="wrap split">
  <div>
   <div id="modules" class="rvl">
-   <p class="eyebrow" style="color:var(--g)">Curriculum</p>
+   <p class="eyebrow">Curriculum</p>
    <h2 style="margin-top:12px">{c.modules.length} modules, in order.</h2>
    <div class="mods">{c.modules.map((m, j) => (
     <div class="mod"><em>{String(j + 1).padStart(2, '0')}</em><b>{m.name}</b>

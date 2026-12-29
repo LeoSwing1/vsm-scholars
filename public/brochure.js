@@ -1,7 +1,13 @@
 /* VSM Scholars — personalised course brochure.
    Builds a 4-page A4 PDF in the browser. jsPDF is fetched only on first use. */
 (function () {
-  var INK = [10, 15, 12], G = [15, 169, 88], MUT = [92, 103, 97], LINE = [228, 232, 229];
+  var INK = [10, 15, 12], MUT = [92, 103, 97], LINE = [228, 232, 229];
+  var G = [15, 169, 88];            /* set per course before drawing */
+  var GTXT = [255, 255, 255];       /* text that sits on G */
+  function hex2rgb(h) {
+    h = String(h || '').replace('#', '');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
   var M = 18, W = 210, H = 297, data = null, lib = null;
   var WA = 'https://wa.me/918279574755';
 
@@ -52,6 +58,10 @@
     var r = await ready(), d = r.data;
     var course = d.courses.filter(function (c) { return c.slug === opts.course; })[0] || d.courses[0];
     var name = (opts.name || '').trim().replace(/\s+/g, ' ').slice(0, 42);
+    /* the course's own colour carries through the whole document */
+    if (course.color) { G = hex2rgb(course.color.c); GTXT = hex2rgb(course.color.cf); }
+    else { G = [15, 169, 88]; GTXT = [255, 255, 255]; }
+
     var doc = new r.jsPDF({ unit: 'mm', format: 'a4' });
     doc.setProperties({ title: course.name + ' — VSM Scholars', author: 'VSM Scholars' });
 
@@ -177,7 +187,7 @@
 
     /* call */
     doc.setFillColor(G[0], G[1], G[2]).roundedRect(M + 9, by, half, bhh, 3, 3, 'F');
-    doc.setFont('helvetica', 'bold').setFontSize(12.5).setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold').setFontSize(12.5).setTextColor(GTXT[0], GTXT[1], GTXT[2]);
     doc.text('Call us now', M + 9 + half / 2, by + 11.5, { align: 'center' });
     doc.setFont('helvetica', 'normal').setFontSize(9.6);
     doc.text(d.phone, M + 9 + half / 2, by + 19.5, { align: 'center' });
