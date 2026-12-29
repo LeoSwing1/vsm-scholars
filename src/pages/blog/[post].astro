@@ -1,0 +1,58 @@
+---
+import V2 from '../../layouts/V2.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Reviews from '../../components/Reviews.astro';
+import { POSTS } from '../../data/posts.js';
+import { SITE, breadcrumb } from '../../config/site.js';
+
+export function getStaticPaths() {
+  return POSTS.map((post) => ({ params: { post: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const path = `/blog/${post.slug}/`;
+const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+const schema: unknown[] = [
+  breadcrumb(path, [['Guides', '/blog/'], [post.title, path]]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': SITE.url + path },
+    author: { '@id': SITE.url + '/#org' },
+    publisher: { '@id': SITE.url + '/#org' },
+  },
+];
+---
+<V2 title={`${post.title} | VSM Scholars`} description={post.description} schema={schema}>
+<section class="phead"><div class="wrap">
+ <p class="crumb"><a href="/">Home</a> › <a href="/blog/">Guides</a> › {post.title}</p>
+ <p class="eyebrow">{post.read} min read</p>
+ <h1>{post.title}</h1>
+ <p class="lede">{post.lead}</p>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+ <article class="prose rvl post">
+  {post.body.map((s) => (
+   <>
+    <h2>{s.h}</h2>
+    {s.p.map((t) => <p>{t}</p>)}
+   </>
+  ))}
+  <p class="postend">Written by the team that runs the courses and the agency accounts at VSM Marketing, Meerut and Noida. If something here is wrong for your situation, call the office and ask — that is a faster answer than a page.</p>
+ </article>
+ <div class="sticky"><LeadForm heading="Book a free demo" sub="Sit in a live class before you decide." /></div>
+</div></section>
+
+<Reviews />
+
+{others.length > 0 && (
+<section class="sec soft"><div class="wrap rvl">
+ <p class="eyebrow">Keep reading</p>
+ <div class="lgrid">{others.map((o) => (
+  <a class="lc" href={`/blog/${o.slug}/`}><b>{o.title}</b><span>{o.description}</span></a>))}</div>
+</div></section>)}
+</V2>

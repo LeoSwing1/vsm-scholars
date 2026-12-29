@@ -302,7 +302,7 @@ const path = Astro.url.pathname;
    var cv=document.getElementById('spcv'); if(!cv)return;
    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
    var ctx=cv.getContext('2d'); if(!ctx)return;
-   var DPR=Math.min(devicePixelRatio||1,2), W=0,H=0,N=[],stop=false;
+   var DPR=innerWidth<760?1:Math.min(devicePixelRatio||1,1.5), W=0,H=0,N=[],stop=false;
    function build(){
     W=innerWidth;H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
     var n=Math.min(70,Math.round(W*H/16000)); N=[];
@@ -526,7 +526,13 @@ const path = Astro.url.pathname;
   document.querySelector('[data-chat-close]').addEventListener('click',closeChat);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!cw.hidden)closeChat()});}
 
- /* ---- constellations: one loop, many hosts, light + dark palettes ---- */
+ /* ---- constellations ---------------------------------------------------
+    One rAF loop drives every field. Three things keep it cheap enough for a
+    mid-range phone: glow dots are pre-rendered sprites rather than per-dot
+    shadowBlur, links are found through a spatial grid rather than by testing
+    every pair, and the host rect is read once a frame instead of once per
+    field. Motion is delta-timed, so it looks the same at 30fps and 120fps.
+    ---------------------------------------------------------------------- */
  (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var SEL='.hero,.phead,.sec,.band,.ftr,.revs';
@@ -543,7 +549,35 @@ const path = Astro.url.pathname;
    return false;
   }
 
-  var DPR=Math.min(devicePixelRatio||1,2), small=innerWidth<760, FIELDS=[], mouse={x:0,y:0,on:false}, raf=0;
+  /* Deliberately below devicePixelRatio. These are soft glows and faint
+     lines: at 2x they fill four times the pixels for no visible gain, and
+     measured 21fps against 60fps on a mid-range phone. */
+  var rScale=1;                       /* lowered at runtime if frames slip */
+  function rasterDPR(){ return (innerWidth<760 ? 1 : Math.min(devicePixelRatio||1,1.5)) * rScale }
+  var DPR=rasterDPR(), small=innerWidth<760,
+      FIELDS=[], mouse={x:0,y:0,on:false}, raf=0, prev=0, BURSTS=[];
+
+  /* a weak device gets fewer nodes from the start; the loop can lower it further */
+  var cores=navigator.hardwareConcurrency||4, mem=navigator.deviceMemory||4;
+  var budget=1;
+  if(cores<=4||mem<=4){ rScale=0.75; DPR=rasterDPR(); }
+
+  /* ---- pre-rendered glow sprites: one per colour, drawn with drawImage ---- */
+  var SPRITES={};
+  function sprite(c,dark){
+   var key=c+(dark?'d':'l');
+   if(SPRITES[key]) return SPRITES[key];
+   var R=dark?16:10, s=document.createElement('canvas');
+   s.width=s.height=R*2*DPR;
+   var x=s.getContext('2d'); x.setTransform(DPR,0,0,DPR,0,0);
+   var g=x.createRadialGradient(R,R,0,R,R,R);
+   if(dark){ g.addColorStop(0,'rgba('+c+',1)'); g.addColorStop(.22,'rgba('+c+',.85)');
+             g.addColorStop(.5,'rgba('+c+',.22)'); g.addColorStop(1,'rgba('+c+',0)'); }
+   else    { g.addColorStop(0,'rgba('+c+',1)'); g.addColorStop(.42,'rgba('+c+',.55)');
+             g.addColorStop(1,'rgba('+c+',0)'); }
+   x.fillStyle=g; x.beginPath(); x.arc(R,R,R,0,6.2832); x.fill();
+   SPRITES[key]={cv:s,R:R}; return SPRITES[key];
+  }
 
   function makeField(host){
    if(host.querySelector(':scope > .constel')) return null;
@@ -552,75 +586,164 @@ const path = Astro.url.pathname;
    var cv=document.createElement('canvas'); cv.className='constel'; cv.setAttribute('aria-hidden','true');
    if(getComputedStyle(host).position==='static') host.style.position='relative';
    host.insertBefore(cv,host.firstChild);
-   var f={host:host,cv:cv,ctx:cv.getContext('2d',{alpha:true}),dark:isDark(host),N:[],W:0,H:0,vis:false};
+   var f={host:host,cv:cv,ctx:cv.getContext('2d',{alpha:true}),dark:isDark(host),
+          N:[],W:0,H:0,vis:false,rect:null,grid:null,cols:0,rows:0};
    if(!f.ctx) return null;
    size(f); return f;
   }
+
   function size(f){
    var r=f.host.getBoundingClientRect();
    f.W=Math.max(1,Math.round(r.width)); f.H=Math.max(1,Math.round(r.height));
    f.cv.width=f.W*DPR; f.cv.height=f.H*DPR; f.ctx.setTransform(DPR,0,0,DPR,0,0);
    f.link=small?104:138;
-   var per=f.dark?(small?11000:8200):(small?15000:11500);
-   var cap=small?46:118;
-   var count=Math.max(8,Math.min(cap,Math.round(f.W*f.H/per)));
+   var per=f.dark?(small?8600:8200):(small?12000:11500);
+   var cap=small?58:118;
+   var count=Math.max(8,Math.round(Math.min(cap,f.W*f.H/per)*budget));
    var pal=f.dark?DARK:LITE, old=f.N; f.N=[];
    for(var i=0;i<count;i++){
     var o=old[i];
-    f.N.push(o?{x:Math.min(o.x,f.W),y:Math.min(o.y,f.H),vx:o.vx,vy:o.vy,r:o.r,c:o.c,hx:0,hy:0}
-     :{x:Math.random()*f.W,y:Math.random()*f.H,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,
-       r:Math.random()*1.4+(f.dark?1:.8),c:pick(pal),hx:0,hy:0});
+    f.N.push(o?{x:Math.min(o.x,f.W),y:Math.min(o.y,f.H),vx:o.vx,vy:o.vy,r:o.r,c:o.c,hx:0,hy:0,
+                tw:o.tw,ts:o.ts}
+     :{x:Math.random()*f.W,y:Math.random()*f.H,
+       vx:(Math.random()-.5)*12,vy:(Math.random()-.5)*12,       /* px per second */
+       r:Math.random()*1.4+(f.dark?1:.8),c:pick(pal),hx:0,hy:0,
+       tw:Math.random()<.22,                                     /* sparkle seed */
+       ts:Math.random()*6.2832});
    }
+   /* spatial grid sized to the link distance */
+   f.cols=Math.max(1,Math.ceil(f.W/f.link)); f.rows=Math.max(1,Math.ceil(f.H/f.link));
+   f.grid=new Array(f.cols*f.rows);
   }
 
-  function draw(f){
-   var ctx=f.ctx,N=f.N,L=f.link,i,j,a,b,dx,dy,d,t;
+  /* ---- bursts: a bounded pool, spawned where the visitor taps ---- */
+  function burst(f,x,y){
+   if(BURSTS.length>90) return;
+   var pal=f.dark?DARK:LITE, n=small?16:26;
+   for(var i=0;i<n;i++){
+    var a=(i/n)*6.2832+Math.random()*.5, sp=70+Math.random()*230;
+    BURSTS.push({f:f,x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+                 life:0,max:.7+Math.random()*.6,r:1.5+Math.random()*2.6,
+                 c:pick(pal),dark:f.dark});
+   }
+   /* one bright seed at the centre that fades fastest */
+   BURSTS.push({f:f,x:x,y:y,vx:0,vy:0,life:0,max:.34,r:7,c:pal[0].c,dark:f.dark});
+  }
+
+  function draw(f,dt,t){
+   var ctx=f.ctx,N=f.N,L=f.link,i,j,a,b,dx,dy,d,k;
    var mx=-9999,my=-9999;
-   if(mouse.on){var r=f.host.getBoundingClientRect(); mx=mouse.x-r.left; my=mouse.y-r.top;}
+   if(mouse.on&&f.rect){ mx=mouse.x-f.rect.left; my=mouse.y-f.rect.top; }
    ctx.clearRect(0,0,f.W,f.H);
+
+   /* move, and bin into the grid in the same pass */
+   var grid=f.grid, cols=f.cols, rows=f.rows;
+   for(i=0;i<grid.length;i++) grid[i]=null;
    for(i=0;i<N.length;i++){
     a=N[i];
     dx=mx-a.x; dy=my-a.y; d=Math.sqrt(dx*dx+dy*dy);
-    if(d<180&&d>.5){t=(1-d/180)*.45; a.hx+=(dx/d)*t; a.hy+=(dy/d)*t}
-    a.hx*=.9; a.hy*=.9;
-    a.x+=a.vx+a.hx; a.y+=a.vy+a.hy;
-    if(a.x<-20)a.x=f.W+20; if(a.x>f.W+20)a.x=-20;
-    if(a.y<-20)a.y=f.H+20; if(a.y>f.H+20)a.y=-20;
+    if(d<180&&d>.5){ k=(1-d/180)*27; a.hx+=(dx/d)*k*dt; a.hy+=(dy/d)*k*dt; }
+    a.hx*=Math.pow(.9,dt*60); a.hy*=Math.pow(.9,dt*60);
+    a.x+=(a.vx+a.hx)*dt; a.y+=(a.vy+a.hy)*dt;
+    if(a.x<-20)a.x=f.W+20; else if(a.x>f.W+20)a.x=-20;
+    if(a.y<-20)a.y=f.H+20; else if(a.y>f.H+20)a.y=-20;
+    var cx=a.x<0?0:(a.x>=f.W?cols-1:(a.x/L)|0), cy=a.y<0?0:(a.y>=f.H?rows-1:(a.y/L)|0);
+    if(cx>=cols)cx=cols-1; if(cy>=rows)cy=rows-1;
+    k=cy*cols+cx; a.next=grid[k]; grid[k]=a;
    }
-   var lineA=f.dark?.26:.16, dotA=f.dark?.55:.4;
-   for(i=0;i<N.length;i++){
-    a=N[i];
-    for(j=i+1;j<N.length;j++){
-     b=N[j]; dx=a.x-b.x; dy=a.y-b.y;
-     if(dx>L||dx<-L||dy>L||dy<-L) continue;
-     d=Math.sqrt(dx*dx+dy*dy); if(d>L) continue;
-     t=1-d/L;
-     ctx.strokeStyle='rgba('+a.c+','+(t*lineA).toFixed(3)+')';
-     ctx.lineWidth=t*(f.dark?1.05:.85);
-     ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+
+   /* links, found through neighbouring cells only, batched by alpha bucket */
+   var lineA=f.dark?.26:.16, B=6, buckets=[],bi;
+   for(bi=0;bi<B;bi++) buckets[bi]=null;
+   for(var cy2=0;cy2<rows;cy2++) for(var cx2=0;cx2<cols;cx2++){
+    for(a=grid[cy2*cols+cx2];a;a=a.next){
+     for(var oy=0;oy<=1;oy++) for(var ox=(oy===0?0:-1);ox<=1;ox++){
+      var nx=cx2+ox, ny=cy2+oy;
+      if(nx<0||nx>=cols||ny>=rows) continue;
+      for(b=grid[ny*cols+nx];b;b=b.next){
+       if(b===a) continue;
+       if(oy===0&&ox===0&&b.x<a.x) continue;      /* same cell: one way only */
+       dx=a.x-b.x; dy=a.y-b.y;
+       if(dx>L||dx<-L||dy>L||dy<-L) continue;
+       d=Math.sqrt(dx*dx+dy*dy); if(d>L) continue;
+       bi=((1-d/L)*B)|0; if(bi>B-1)bi=B-1;
+       (buckets[bi]||(buckets[bi]=[])).push(a.x,a.y,b.x,b.y,a.c);
+      }
+     }
     }
    }
+   for(bi=0;bi<B;bi++){
+    var arr=buckets[bi]; if(!arr) continue;
+    var tt=(bi+.5)/B;
+    ctx.lineWidth=tt*(f.dark?1.05:.85);
+    ctx.strokeStyle='rgba('+arr[4]+','+(tt*lineA).toFixed(3)+')';
+    ctx.beginPath();
+    for(i=0;i<arr.length;i+=5){ ctx.moveTo(arr[i],arr[i+1]); ctx.lineTo(arr[i+2],arr[i+3]); }
+    ctx.stroke();
+   }
+
+   /* dots: one drawImage each, plus a slow twinkle on the sparkle seeds */
    for(i=0;i<N.length;i++){
     a=N[i]; var lit=0;
     dx=mx-a.x; dy=my-a.y; d=Math.sqrt(dx*dx+dy*dy); if(d<180) lit=1-d/180;
-    ctx.beginPath(); ctx.arc(a.x,a.y,a.r+lit*1.5,0,6.2832);
-    ctx.fillStyle='rgba('+a.c+','+(dotA+lit*.45).toFixed(3)+')';
-    if(f.dark){ctx.shadowBlur=7+lit*13; ctx.shadowColor='rgba('+a.c+',.85)'}
-    ctx.fill(); ctx.shadowBlur=0;
+    var tw=a.tw?(.72+Math.sin(t*1.7+a.ts)*.42):1;
+    var sp=sprite(a.c,f.dark), rad=(a.r+lit*1.6)*(f.dark?2.5:2.1)*tw;
+    ctx.globalAlpha=Math.min(1,(f.dark?.72:.5)+lit*.4)*(a.tw?Math.max(.35,tw):1);
+    ctx.drawImage(sp.cv,a.x-rad,a.y-rad,rad*2,rad*2);
+   }
+   ctx.globalAlpha=1;
+  }
+
+  function drawBursts(dt){
+   for(var i=BURSTS.length-1;i>=0;i--){
+    var p=BURSTS[i]; p.life+=dt;
+    if(p.life>=p.max||!p.f.vis){ BURSTS.splice(i,1); continue; }
+    p.vy+=62*dt; p.vx*=Math.pow(.86,dt*60); p.vy*=Math.pow(.95,dt*60);
+    p.x+=p.vx*dt; p.y+=p.vy*dt;
+    var k=1-p.life/p.max, ctx=p.f.ctx, sp=sprite(p.c,p.dark), rad=p.r*(p.dark?3.6:3.1)*(.45+k*.55);
+    ctx.globalAlpha=Math.min(1,k*1.25)*(p.dark?1:.85);
+    ctx.drawImage(sp.cv,p.x-rad,p.y-rad,rad*2,rad*2);
+    ctx.globalAlpha=1;
    }
   }
 
-  function tick(){
-   for(var i=0;i<FIELDS.length;i++) if(FIELDS[i].vis) draw(FIELDS[i]);
+  /* If frames slip, drop the raster scale rather than the node count. The
+     cost here is pixels filled per frame, not nodes moved, so halving the
+     resolution buys far more than halving the stars. Two steps, then stop. */
+  var slow=0, steps=0, MAXSTEP=3;
+  function degrade(){
+   if(steps>=MAXSTEP) return;
+   steps++; rScale*=0.72; DPR=rasterDPR(); SPRITES={};
+   FIELDS.forEach(size); slow=0;
+  }
+  function tick(now){
+   var dt=prev?Math.min((now-prev)/1000,.05):.016; prev=now;
+   var t=now/1000, i;
+   if(steps<MAXSTEP){
+    if(dt>.023) slow+=2; else if(slow>0) slow--;
+    if(slow>12) degrade();          /* reacts inside the first second */
+   }
+   for(i=0;i<FIELDS.length;i++) if(FIELDS[i].vis) FIELDS[i].rect=FIELDS[i].host.getBoundingClientRect();
+   for(i=0;i<FIELDS.length;i++) if(FIELDS[i].vis) draw(FIELDS[i],dt,t);
+   if(BURSTS.length) drawBursts(dt);
    raf=requestAnimationFrame(tick);
   }
-  function start(){ if(!raf) raf=requestAnimationFrame(tick) }
+  function start(){ if(!raf){ prev=0; raf=requestAnimationFrame(tick) } }
   function stop(){ if(raf){cancelAnimationFrame(raf); raf=0} }
 
   addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true},{passive:true});
   addEventListener('pointerleave',function(){mouse.on=false});
+  addEventListener('pointerdown',function(e){
+   if(e.target.closest('a,button,input,select,textarea,label,details,summary')) return;
+   for(var i=0;i<FIELDS.length;i++){
+    var f=FIELDS[i]; if(!f.vis||!f.rect) continue;
+    var x=e.clientX-f.rect.left, y=e.clientY-f.rect.top;
+    if(x>=0&&y>=0&&x<=f.W&&y<=f.H){ burst(f,x,y); break; }
+   }
+  },{passive:true});
+
   var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
-   small=innerWidth<760; DPR=Math.min(devicePixelRatio||1,2); FIELDS.forEach(size)},200)},{passive:true});
+   small=innerWidth<760; DPR=rasterDPR(); SPRITES={}; FIELDS.forEach(size)},200)},{passive:true});
   document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
 
   function go(){

@@ -1,6 +1,7 @@
 ---
 import V2 from '../layouts/V2.astro';
 import { LOCALS } from '../data/locations.js';
+import { POSTS } from '../data/posts.js';
 import { PAGES, breadcrumb } from '../config/site.js';
 const path = '/blog/';
 const meta = PAGES[path];
@@ -16,6 +17,11 @@ const courses = LOCALS.filter((l)=>l.kind !== 'guide');
 </div></section>
 <section class="sec"><div class="wrap rvl prose">
  <p>These are written by the people who run the courses and the agency accounts, mostly because the same questions keep coming up in the office — which course to take, whether a certificate is worth anything, what the Meerut job market actually pays. Where we do not know something, the post says so.</p>
+</div></section>
+<section class="sec"><div class="wrap rvl">
+ <p class="eyebrow">Articles</p>
+ <div class="lgrid">{POSTS.map((p)=>(
+  <a class="lc" href={`/blog/${p.slug}/`}><b>{p.title}</b><span>{p.description}</span><i class="lcm">{p.read} min read</i></a>))}</div>
 </div></section>
 {guides.length > 0 && (
 

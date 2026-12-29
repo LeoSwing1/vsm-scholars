@@ -7,6 +7,7 @@
  */
 import { COURSES } from '../data/courses.js';
 import { LOCALS } from '../data/locations.js';
+import { POSTS } from '../data/posts.js';
 
 const STATIC = {
   "/": {
@@ -146,5 +147,17 @@ const LOCAL_PAGES = Object.fromEntries(
   ])
 );
 
+const POST_PAGES = Object.fromEntries(
+  POSTS.map((post) => [
+    `/blog/${post.slug}/`,
+    {
+      title: `${post.title} | VSM Scholars`,
+      description: post.description,
+      priority: 0.7,
+      changefreq: 'monthly',
+    },
+  ])
+);
+
 export const PAGES = { ...STATIC,
-  ...COURSE_PAGES, ...MODULES, ...LOCAL_PAGES };
+  ...COURSE_PAGES, ...MODULES, ...LOCAL_PAGES, ...POST_PAGES };

@@ -813,3 +813,10 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
    (3.07:1) and the green step numbers on white (3.07:1). */
 .callbar .cbtext{color:var(--ink);opacity:.82}
 .tnum{color:var(--gd)}
+
+/* article pages */
+.post h2{font-size:clamp(20px,1.9vw,27px);margin:34px 0 10px;letter-spacing:-.018em}
+.post h2:first-child{margin-top:0}
+.postend{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.lcm{display:block;font-style:normal;margin-top:9px;font-size:11.5px;letter-spacing:.1em;
+ text-transform:uppercase;font-weight:700;color:var(--gd)}
