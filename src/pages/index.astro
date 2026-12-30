@@ -8,6 +8,7 @@ import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
 import { LOCALS } from '../data/locations.js';
 import { courseVars } from '../config/course-colors.js';
+import LinkCard from '../components/LinkCard.astro';
 
 const title = "VSM Scholars | Digital Skills Institute, Meerut & Noida";
 const description = "Digital Marketing, Graphic Design, Video Editing, Web Development and App Development, taught on live agency projects in Meerut and Noida. Free demo class.";
@@ -141,19 +142,19 @@ const schema: unknown[] = [
  <p style="font-size:15px;color:var(--mut);margin-top:12px;max-width:62ch">Batch timings are set so students from outside Meerut city can make a round trip the same day. Here is what that looks like from where you are.</p>
  <div class="lgrid" style="margin-top:28px">
   {LOCALS.filter((l)=>l.kind==='area').map((l)=>(
-   <a class="lc" href={`/${l.slug}/`}><b>{l.h1}</b><span>{l.eyebrow}</span></a>))}
+   <LinkCard href={`/${l.slug}/`} title={l.h1} sub={l.eyebrow} icon="pin" />))}
  </div>
 
  <p class="eyebrow" style="margin-top:46px">Course guides</p>
  <div class="lgrid" style="margin-top:16px">
   {LOCALS.filter((l)=>l.kind!=='area').map((l)=>(
-   <a class="lc" href={`/${l.slug}/`}><b>{l.h1}</b><span>{l.eyebrow}</span></a>))}
-  <a class="lc" href="/digital-marketing-course-in-meerut/"><b>Digital marketing course in Meerut</b><span>What the course covers, batch by batch</span></a>
-  <a class="lc" href="/seo-course-in-meerut/"><b>SEO course in Meerut</b><span>Search, on-page, technical and local SEO</span></a>
-  <a class="lc" href="/google-ads-course-in-meerut/"><b>Google Ads course in Meerut</b><span>Search, display and shopping campaigns</span></a>
-  <a class="lc" href="/video-editing-course-in-meerut/"><b>Video editing course in Meerut</b><span>Premiere Pro, reels, motion and sound</span></a>
-  <a class="lc" href="/digital-marketing-institute-in-meerut/"><b>The institute in Meerut</b><span>Where it runs, who teaches, how a batch works</span></a>
-  <a class="lc" href="/blog/"><b>All guides</b><span>Read before you enrol</span></a>
+   <LinkCard href={`/${l.slug}/`} title={l.h1} sub={l.eyebrow} icon="book" />))}
+  <LinkCard href="/digital-marketing-course-in-meerut/" title="Digital marketing course in Meerut" sub="What the course covers, batch by batch" icon="book" />
+  <LinkCard href="/seo-course-in-meerut/" title="SEO course in Meerut" sub="Search, on-page, technical and local SEO" icon="book" />
+  <LinkCard href="/google-ads-course-in-meerut/" title="Google Ads course in Meerut" sub="Search, display and shopping campaigns" icon="book" />
+  <LinkCard href="/video-editing-course-in-meerut/" title="Video editing course in Meerut" sub="Premiere Pro, reels, motion and sound" icon="book" />
+  <LinkCard href="/digital-marketing-institute-in-meerut/" title="The institute in Meerut" sub="Where it runs, who teaches, how a batch works" icon="book" />
+  <LinkCard href="/blog/" title="All guides" sub="Read before you enrol" icon="book" />
  </div>
 </div></section>
 

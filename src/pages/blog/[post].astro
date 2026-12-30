@@ -4,6 +4,7 @@ import LeadForm from '../../components/LeadForm.astro';
 import Reviews from '../../components/Reviews.astro';
 import { POSTS } from '../../data/posts.js';
 import { SITE, breadcrumb } from '../../config/site.js';
+import LinkCard from '../../components/LinkCard.astro';
 
 export function getStaticPaths() {
   return POSTS.map((post) => ({ params: { post: post.slug }, props: { post } }));
@@ -53,6 +54,6 @@ const schema: unknown[] = [
 <section class="sec soft"><div class="wrap rvl">
  <p class="eyebrow">Keep reading</p>
  <div class="lgrid">{others.map((o) => (
-  <a class="lc" href={`/blog/${o.slug}/`}><b>{o.title}</b><span>{o.description}</span></a>))}</div>
+  <LinkCard href={`/blog/${o.slug}/`} title={o.title} sub={o.description} icon="article" />))}</div>
 </div></section>)}
 </V2>

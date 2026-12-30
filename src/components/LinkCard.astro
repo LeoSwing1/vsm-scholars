@@ -1,0 +1,23 @@
+---
+/* A link card with a symbol, a corner arrow and real elevation.
+   Styling lives on .lc in ns.css so every card matches wherever it appears. */
+interface Props { href: string; title: string; sub?: string; meta?: string; icon?: string; }
+const { href, title, sub, meta, icon = 'compass' } = Astro.props;
+
+const PATHS: Record<string, string> = {
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+  article: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+};
+const d = PATHS[icon] || PATHS.compass;
+---
+<a class="lc" href={href}>
+  <span class="lcic" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={d}></svg>
+  </span>
+  <b>{title}</b>
+  {sub && <span>{sub}</span>}
+  {meta && <i class="lcm">{meta}</i>}
+</a>

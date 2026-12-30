@@ -5,6 +5,7 @@ import LeadForm from '../components/LeadForm.astro';
 import { LOCALS } from '../data/locations.js';
 import { COURSES } from '../data/courses.js';
 import { SITE, breadcrumb } from '../config/site.js';
+import LinkCard from '../components/LinkCard.astro';
 export function getStaticPaths(){ return LOCALS.map((l)=>({ params:{ local:l.slug }, props:{ page:l } })); }
 const { page } = Astro.props;
 const path = `/${page.slug}/`;
@@ -51,6 +52,6 @@ if (page.faq?.length) {
 <section class="sec soft"><div class="wrap rvl">
  <h2>Other courses in Meerut &amp; Noida</h2>
  <div class="lgrid">{LOCALS.filter((x)=>x.slug!==page.slug).slice(0,6).map((x)=>(
-  <a class="lc" href={`/${x.slug}/`}><b>{x.h1}</b><span>{x.eyebrow}</span></a>))}</div>
+  <LinkCard href={`/${x.slug}/`} title={x.h1} sub={x.eyebrow} icon="pin" />))}</div>
 </div></section>
 </V2>

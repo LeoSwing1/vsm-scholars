@@ -1,6 +1,7 @@
 ---
 import V2 from '../layouts/V2.astro';
 import { COURSES } from '../data/courses.js';
+import LinkCard from '../components/LinkCard.astro';
 const title = 'Page not found | VSM Scholars';
 const description = 'That page is not here. Browse the courses in Meerut and Noida, or book a free demo class at VSM Scholars.';
 ---
@@ -14,10 +15,10 @@ const description = 'That page is not here. Browse the courses in Meerut and Noi
 <section class="sec"><div class="wrap">
  <p class="eyebrow">Courses</p>
  <div class="lgrid">{COURSES.map((c)=>(
-  <a class="lc" href={`/courses/${c.slug}/`}><b>{c.name}</b><span>{c.modules.length} modules · live client work</span></a>))}
-  <a class="lc" href="/free-demo-class/"><b>Free demo class</b><span>Sit in a real class before you pay</span></a>
-  <a class="lc" href="/admissions/"><b>Admissions</b><span>Batches, campuses and how to join</span></a>
-  <a class="lc" href="/contact/"><b>Contact</b><span>Meerut and Noida</span></a>
+  <LinkCard href={`/courses/${c.slug}/`} title={c.name} sub={`${c.modules.length} modules · live client work`} icon="compass" />))}
+  <LinkCard href="/free-demo-class/" title="Free demo class" sub="Sit in a real class before you pay" icon="spark" />
+  <LinkCard href="/admissions/" title="Admissions" sub="Batches, campuses and how to join" icon="spark" />
+  <LinkCard href="/contact/" title="Contact" sub="Meerut and Noida" icon="spark" />
  </div>
 </div></section>
 </V2>

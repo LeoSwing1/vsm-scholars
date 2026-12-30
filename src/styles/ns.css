@@ -244,8 +244,17 @@ h2{font-size:clamp(25px,3.2vw,52px)}
 .tc .nm span{font-size:12.5px;color:var(--mut)}
 
 /* tools */
-.logos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
-.logos span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13.5px;color:#3A453E;background:#fff}
+.logos{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:22px}
+.logos span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+ padding:8px 16px 8px 12px;font-size:13.5px;font-weight:550;color:#3A453E;background:#fff;
+ box-shadow:var(--e1);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.logos span::before{content:"";width:7px;height:7px;border-radius:50%;flex-shrink:0;
+ background:var(--g);box-shadow:0 0 0 3px rgba(18,192,98,.16)}
+.logos span:nth-child(5n+2)::before{background:#A78BFA;box-shadow:0 0 0 3px rgba(167,139,250,.18)}
+.logos span:nth-child(5n+3)::before{background:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.logos span:nth-child(5n+4)::before{background:#5B9BFF;box-shadow:0 0 0 3px rgba(91,155,255,.18)}
+.logos span:nth-child(5n+5)::before{background:#22C9E5;box-shadow:0 0 0 3px rgba(34,201,229,.18)}
+.logos span:hover{transform:translateY(-2px);box-shadow:var(--e2);border-color:color-mix(in srgb,var(--g) 35%,var(--line))}
 
 /* faq */
 .faq{margin-top:30px;border-top:1px solid var(--line)}
@@ -350,10 +359,43 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .sticky{position:sticky;top:92px}
 .lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
 @media(max-width:900px){.lgrid{grid-template-columns:1fr}}
-.lc{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
-.lc b{display:block;font-size:15.5px}
-.lc span{font-size:13px;color:var(--mut);display:block;margin-top:6px}
-.lc:hover{border-color:var(--g)}
+/* Link cards. They were flat panels with no sign they could be clicked:
+   no arrow, no button, no lift. Each now carries a symbol, a corner arrow
+   that travels on hover, and real elevation. */
+.lc{position:relative;display:block;border:1px solid var(--line);border-radius:16px;
+ padding:20px 46px 20px 20px;background:#fff;overflow:hidden;
+ box-shadow:var(--e1);
+ transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .24s cubic-bezier(.2,.7,.3,1),
+            border-color .24s ease}
+/* a hairline of brand colour down the leading edge, revealed on hover */
+a.lc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+ background:linear-gradient(180deg,var(--g2),var(--g));
+ transform:scaleY(0);transform-origin:50% 50%;transition:transform .26s cubic-bezier(.2,.8,.3,1)}
+/* the affordance that was missing */
+a.lc::after{content:"";position:absolute;right:16px;top:50%;width:26px;height:26px;margin-top:-13px;
+ border-radius:50%;background:var(--soft) no-repeat center/13px 13px;
+ background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A7B3F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+ transition:transform .26s cubic-bezier(.2,.8,.3,1),background-color .24s ease}
+a.lc:hover,a.lc:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--g) 45%,var(--line));
+ box-shadow:var(--e2),0 14px 32px rgba(15,169,88,.13)}
+a.lc:hover::before,a.lc:focus-visible::before{transform:scaleY(1)}
+a.lc:hover::after,a.lc:focus-visible::after{transform:translateX(4px);background-color:#DFF3E7}
+
+/* the symbol */
+.lc .lcic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:13px;
+ background:var(--soft);border:1px solid var(--line);color:var(--gd);
+ transition:background-color .24s ease,border-color .24s ease,color .24s ease}
+.lc .lcic svg{width:17px;height:17px}
+a.lc:hover .lcic{background:#DFF3E7;border-color:color-mix(in srgb,var(--g) 40%,var(--line));color:var(--g)}
+.lc b{display:block;font-size:15.5px;line-height:1.3}
+.lc span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.5}
+.lc .lcm{display:block;font-style:normal;margin-top:10px;font-size:11px;letter-spacing:.1em;
+ text-transform:uppercase;font-weight:800;color:var(--gd)}
+div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
+@media(prefers-reduced-motion:reduce){
+ .lc,a.lc::before,a.lc::after,.lc .lcic{transition:none}
+ a.lc:hover{transform:none}
+}
 
 .ghint{margin-top:10px;font-size:12.5px;color:var(--mut);background:var(--soft);
  border:1px solid var(--line);border-radius:9px;padding:9px 12px;line-height:1.5}
