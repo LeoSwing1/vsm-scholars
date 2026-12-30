@@ -7,8 +7,9 @@
    assets are cleared for use. */
 import { TOOLS } from '../data/tools.js';
 import { CLIENTS } from '../data/clients.js';
+import { PARTNERS } from '../data/partners.js';
 
-interface Props { set?: 'tools' | 'clients'; heading?: string; eyebrow?: string; sub?: string; }
+interface Props { set?: 'tools' | 'clients' | 'partners'; heading?: string; eyebrow?: string; sub?: string; }
 const { set = 'tools' } = Astro.props;
 const PRESET = {
   tools: {
@@ -22,6 +23,12 @@ const PRESET = {
     heading: 'You work on real accounts, not practice briefs',
     sub: 'VSM Scholars runs inside VSM Marketing. These are the agency’s own clients, and coursework happens on their live accounts under supervision.',
     source: CLIENTS.map(c => ({ ...c, slug: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') })),
+  },
+  partners: {
+    eyebrow: 'Placement partners',
+    heading: 'Agencies we place students with',
+    sub: 'Studios and agencies VSM Scholars works with on hiring, across Delhi NCR and beyond.',
+    source: PARTNERS,
   },
 };
 const preset = PRESET[set];
@@ -42,7 +49,7 @@ const loop = [...items, ...items];   // duplicated so the marquee wraps seamless
     <p class="lede">{sub}</p>
   </div>
 
-  <div class="lwrail" role="list" aria-label={set === 'clients' ? `${items.length} client accounts students work on` : `${items.length} tools taught across the courses`}>
+  <div class="lwrail" role="list" aria-label={set === 'partners' ? `${items.length} placement partners` : set === 'clients' ? `${items.length} client accounts students work on` : `${items.length} tools taught across the courses`}>
     <div class="lwtrack">
       {loop.map((t, i) => (
         <div class="lwtile" role={i < items.length ? 'listitem' : 'presentation'} aria-hidden={i >= items.length}>

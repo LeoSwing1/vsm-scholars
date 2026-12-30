@@ -11,6 +11,8 @@ export const TOOLS = [
   { name: 'Canva',            slug: 'canva',            courses: ['digital-marketing', 'graphic-design'] },
   { name: 'Adobe Photoshop',  slug: 'photoshop',        courses: ['graphic-design', 'web-development'] },
   { name: 'Adobe Illustrator',slug: 'illustrator',      courses: ['graphic-design'] },
+  { name: 'CorelDRAW',        slug: 'coreldraw',        courses: ['graphic-design'] },
+  { name: 'Adobe Lightroom',  slug: 'lightroom',        courses: ['graphic-design'] },
   { name: 'Premiere Pro',     slug: 'premiere-pro',     courses: ['video-editing'] },
   { name: 'After Effects',    slug: 'after-effects',    courses: ['video-editing'] },
   { name: 'CapCut',           slug: 'capcut',           courses: ['video-editing'] },
