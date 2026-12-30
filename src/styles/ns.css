@@ -1003,23 +1003,49 @@ html:not(.js) #sp{display:none}
    so every band rendered identically and the rhythm was lost. */
 .sec.paper{background:var(--soft)}
 
-/* ---------- tool wall ----------
-   The tools the curriculum actually teaches, scrolling. Tiles render the
-   tool's name as a wordmark until an official logo file is added to
-   src/assets/logos/, at which point LogoWall swaps it in with no code
-   change. vsmgrowth.com's own brand wall is text for the same reason:
-   a name is a statement of fact, a logo is someone else's trademark. */
-.lw .lede{max-width:62ch}
-.lwrail{margin-top:clamp(26px,3vw,40px);overflow:hidden;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
- mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.lwtrack{display:flex;width:max-content;gap:14px;animation:lwscroll 46s linear infinite;will-change:transform}
+/* ---------- logo walls ----------
+   Three compact rows, not one long strip. Middle row runs the other way so
+   the block reads as motion rather than a conveyor belt. Heights are kept
+   tight because three of these sections stack on the home page. */
+.lw{padding-block:clamp(26px,2.6vw,44px)}
+.lwhead{margin-bottom:clamp(14px,1.6vw,22px)}
+.lwhead h2{font-size:clamp(20px,2.2vw,30px);margin:0 0 6px;letter-spacing:-.02em}
+.lwhead p{font-size:14px;color:var(--mut);margin:0;max-width:58ch;line-height:1.55}
+.lwhead .eyebrow{margin-bottom:9px}
+
+.lwrail{display:grid;gap:9px;overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.lwtrack{display:flex;width:max-content;gap:9px;will-change:transform;
+ animation:lwscroll 96s linear infinite}
+.lwtrack.rev{animation-direction:reverse;animation-duration:112s}
 .lwrail:hover .lwtrack,.lwrail:focus-within .lwtrack{animation-play-state:paused}
-.lwtile{flex:0 0 auto;display:grid;place-items:center;height:72px;min-width:168px;padding:0 24px;
- border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--e1)}
-.lwtile img{max-width:112px;max-height:34px;width:auto;height:auto;object-fit:contain;
- filter:grayscale(1);opacity:.78;transition:filter .24s ease,opacity .24s ease}
-.lwtile:hover img{filter:none;opacity:1}
+
+.lwtile{flex:0 0 auto;display:grid;place-items:center;height:54px;min-width:128px;padding:0 18px;
+ border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:var(--e1)}
+.lwtile img{height:30px;width:auto;max-width:132px;object-fit:contain;display:block;
+ filter:saturate(.94);transition:filter .22s ease,transform .22s ease}
+/* a wall of marks alone sizes each tile to its logo instead of a fixed
+   min-width, which left wide wordmarks floating in empty space */
+.lw.marks .lwtile{min-width:0;padding:0 17px;height:60px}
+.lw.marks .lwtile img{height:38px;max-width:164px}
+.lwtile:hover img{filter:none;transform:scale(1.05)}
+.lwmark{font-family:var(--d);font-weight:700;font-size:13.5px;letter-spacing:-.01em;color:var(--ink);
+ white-space:nowrap;opacity:.84}
+.lwtile:hover .lwmark{opacity:1;color:var(--gd)}
+@keyframes lwscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media(max-width:760px){
+ .lwtile{height:46px;min-width:104px;padding:0 13px}
+ .lwtile img{height:21px;max-width:88px}
+ .lwmark{font-size:12px}
+ .lwrail{gap:7px}
+ .lwtrack{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lwtrack{animation:none}
+ .lwrail{mask-image:none;-webkit-mask-image:none;overflow-x:auto}
+}
 .lwmark{font-family:var(--d);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);
  white-space:nowrap;opacity:.82;transition:opacity .2s ease,color .2s ease}
 .lwtile:hover .lwmark{opacity:1;color:var(--gd)}
@@ -1039,3 +1065,18 @@ html:not(.js) #sp{display:none}
 .lwtile img{max-width:30px;max-height:30px;width:30px;height:30px;border-radius:7px;
  filter:none;opacity:1;flex:0 0 auto}
 .lwtile:hover img{filter:none;opacity:1}
+
+/* a set too short to marquee is laid out static and centred, so nothing repeats */
+.lwrail.static{mask-image:none;-webkit-mask-image:none;display:block}
+.lwrail.static .lwtrack{width:auto;flex-wrap:wrap;justify-content:center;animation:none}
+/* a tile carrying both a mark and a name needs them side by side */
+.lwtile{gap:10px;grid-auto-flow:column}
+
+/* Mobile: wrapping ten names on a narrow screen stacked them into eight rows
+   and made this the tallest block on the page. Swipe it instead.
+   This has to sit after the .lwrail.static rules above, which set wrap. */
+@media(max-width:760px){
+ .lwrail.static{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .lwrail.static::-webkit-scrollbar{display:none}
+ .lwrail.static .lwtrack{flex-wrap:nowrap;width:max-content;justify-content:flex-start;padding-inline:16px}
+}

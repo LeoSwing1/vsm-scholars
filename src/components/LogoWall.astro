@@ -17,11 +17,13 @@ const PRESET = {
     heading: 'The tools the work actually runs on',
     sub: 'Every one of these is used inside a course, on live client work — not listed to pad a syllabus.',
     source: TOOLS,
+    nameWithLogo: true,
   },
   clients: {
     eyebrow: 'Live client work',
     heading: 'You work on real accounts, not practice briefs',
     sub: 'VSM Scholars runs inside VSM Marketing. These are the agency’s own clients, and coursework happens on their live accounts under supervision.',
+    nameWithLogo: true,
     source: CLIENTS.map(c => ({ ...c, slug: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') })),
   },
   partners: {
@@ -29,6 +31,7 @@ const PRESET = {
     heading: 'Agencies we place students with',
     sub: 'Studios and agencies VSM Scholars works with on hiring, across Delhi NCR and beyond.',
     source: PARTNERS,
+    nameWithLogo: false,
   },
 };
 const preset = PRESET[set];
@@ -40,23 +43,46 @@ const logoFor = (slug: string) => {
   return hit ? (files[hit] as string) : null;
 };
 const items = preset.source.map((t: any) => ({ ...t, logo: logoFor(t.slug) }));
-const loop = [...items, ...items];   // duplicated so the marquee wraps seamlessly
+
+/* Three rows rather than one long strip. A single row forced the section
+   tall and thin, and three of them stacked read as one endless band.
+
+   Each row carries the WHOLE list, rotated to a different starting point,
+   rather than a third of it. Splitting 28 logos across three rows left
+   nine per row, so every logo came back around inside a single screen and
+   looked like a glitch. A full list per row is wider than any viewport,
+   so nothing visibly repeats; the rotation keeps the rows from marching
+   in lockstep.
+
+   A short set does not scroll at all -- ten client names would still
+   repeat, so under fourteen items the block lays out static and centred. */
+const MARQUEE = items.length >= 14;
+const rotate = (arr: any[], n: number) => [...arr.slice(n), ...arr.slice(0, n)];
+const rows = MARQUEE
+  ? [0, 1, 2].map(i => {
+      const r = rotate(items, Math.floor((items.length / 3) * i));
+      return [...r, ...r];            // doubled so the loop is seamless
+    })
+  : [items];
+const withName = preset.nameWithLogo !== false;
 ---
-<section class="sec slim lw">
-  <div class="wrap rvl">
+<section class:list={['sec','slim','lw', !withName && 'marks']}>
+  <div class="wrap rvl lwhead">
     <p class="eyebrow">{eyebrow}</p>
     <h2>{heading}</h2>
-    <p class="lede">{sub}</p>
+    <p>{sub}</p>
   </div>
 
-  <div class="lwrail" role="list" aria-label={set === 'partners' ? `${items.length} placement partners` : set === 'clients' ? `${items.length} client accounts students work on` : `${items.length} tools taught across the courses`}>
-    <div class="lwtrack">
-      {loop.map((t, i) => (
-        <div class="lwtile" role={i < items.length ? 'listitem' : 'presentation'} aria-hidden={i >= items.length}>
-          {t.logo && <img src={t.logo} alt="" width="30" height="30" loading="lazy" decoding="async" />}
-          <span class="lwmark">{t.name}</span>
-        </div>
-      ))}
-    </div>
+  <div class:list={['lwrail', !MARQUEE && 'static']} role="list" aria-label={set === 'partners' ? `${items.length} placement partners` : set === 'clients' ? `${items.length} client accounts students work on` : `${items.length} tools taught across the courses`}>
+    {rows.map((row, ri) => (
+      <div class:list={['lwtrack', MARQUEE && ri % 2 === 1 && 'rev']}>
+        {row.map((t: any, i: number) => (
+          <div class="lwtile" role={ri === 0 && i < items.length ? 'listitem' : 'presentation'} aria-hidden={!(ri === 0 && i < items.length)}>
+            {t.logo && <img src={t.logo} alt={withName ? '' : t.name} height="26" loading="lazy" decoding="async" />}
+            {(withName || !t.logo) && <span class="lwmark">{t.name}</span>}
+          </div>
+        ))}
+      </div>
+    ))}
   </div>
 </section>
