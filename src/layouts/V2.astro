@@ -283,19 +283,28 @@ const path = Astro.url.pathname;
    if(t)t.textContent=Math.round(p);
    if(msg){for(var i=STAGES.length-1;i>=0;i--) if(p>=STAGES[i][0]){msg.textContent=STAGES[i][1];break}}
   }
-  var iv=setInterval(function(){if(p<90)set(p+Math.random()*9+2)},120);
+  var iv=setInterval(function(){if(p<90)set(p+Math.random()*16+5)},90);
   function finish(){
    if(done)return; done=true; clearInterval(iv); set(100);
    if(msg)msg.textContent='Ready';
-   setTimeout(wipe,420);
+   setTimeout(wipe,260);
   }
-  /* the splash never blocks: it clears on its own. A tap just skips the wait. */
+  /* The splash is a moment, not a gate. It used to wait for the load event —
+     every image, font and script — which held the hero for 2.8s on a phone
+     and left the page with no LCP candidate at all. It now clears as soon as
+     the document is parsed, with a hard ceiling either way. A tap skips it. */
   var hint=document.getElementById('spskip');
-  if(hint) setTimeout(function(){ hint.classList.add('on') }, 700);
+  if(hint) setTimeout(function(){ hint.classList.add('on') }, 420);
   if(sp) sp.addEventListener('click', function(){ if(msg) msg.textContent='Ready'; set(100); wipe(); });
-  if(document.readyState==='complete')setTimeout(finish,520); else addEventListener('load',finish);
+  /* Timed from navigation start, not from when this script runs. The script
+     sits at the end of the body, so on a slow connection a plain setTimeout
+     here starts a second late and the ceiling stops meaning anything. */
+  function since(){ try{ return performance.now() }catch(e){ return 0 } }
+  function finishIn(ms){ setTimeout(finish, Math.max(0, ms - since())) }
+  if(document.readyState!=='loading') finishIn(900);
+  else document.addEventListener('DOMContentLoaded',function(){ finishIn(900) });
   addEventListener('pageshow',function(e){if(e.persisted)finish()});
-  setTimeout(finish,4000);
+  finishIn(1400);
 
   /* a small constellation inside the splash, same language as the page */
   (function(){
