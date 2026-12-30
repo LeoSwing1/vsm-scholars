@@ -1,0 +1,43 @@
+---
+/* A marquee of the tools the curriculum actually teaches.
+
+   Each tile shows an official logo when one has been added to
+   src/assets/logos/<slug>.svg, and the tool's name as a wordmark when it
+   has not. That keeps the section honest and shippable before any brand
+   assets are cleared for use. */
+import { TOOLS } from '../data/tools.js';
+
+interface Props { heading?: string; eyebrow?: string; sub?: string; }
+const {
+  eyebrow = 'Tools',
+  heading = 'The tools the work actually runs on',
+  sub = 'Every one of these is used inside a course, on live client work — not listed to pad a syllabus.',
+} = Astro.props;
+
+const files = import.meta.glob('../assets/logos/*.{svg,png}', { eager: true, query: '?url', import: 'default' });
+const logoFor = (slug: string) => {
+  const hit = Object.keys(files).find(p => p.split('/').pop()!.replace(/\.(svg|png)$/, '') === slug);
+  return hit ? (files[hit] as string) : null;
+};
+const items = TOOLS.map(t => ({ ...t, logo: logoFor(t.slug) }));
+const loop = [...items, ...items];   // duplicated so the marquee wraps seamlessly
+---
+<section class="sec slim lw">
+  <div class="wrap rvl">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{heading}</h2>
+    <p class="lede">{sub}</p>
+  </div>
+
+  <div class="lwrail" role="list" aria-label={`${items.length} tools taught across the courses`}>
+    <div class="lwtrack">
+      {loop.map((t, i) => (
+        <div class="lwtile" role={i < items.length ? 'listitem' : 'presentation'} aria-hidden={i >= items.length}>
+          {t.logo
+            ? <img src={t.logo} alt={t.name} width="104" height="30" loading="lazy" decoding="async" />
+            : <span class="lwmark">{t.name}</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

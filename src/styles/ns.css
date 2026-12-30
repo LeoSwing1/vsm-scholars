@@ -763,7 +763,7 @@ div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
 .btn.ro:hover svg{transform:translateY(2px)}
 @media(max-width:480px){.rcta{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#sp::before{animation:none}#sp.done .spin{transition:none}
- .spstack{animation:none;transform:none}#sp.done{transform:none}}
+ .spstack{animation:none;transform:none}#sp.done .spstack{animation:none}}
 
 /* ============================================================
    Course colour. Each course sets --c (accent), --cd (readable
@@ -884,16 +884,23 @@ div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
    holding the visitor to watch a scripted sweep.
    ============================================================= */
 #sp{position:fixed;inset:0;z-index:999;background:#060B08;display:grid;place-items:center;overflow:hidden;
- cursor:pointer;transition:opacity .52s ease,transform .56s cubic-bezier(.6,0,.86,.28)}
+ cursor:pointer;transition:opacity .46s ease .16s}
 #sp::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,130vw);aspect-ratio:1;
  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,rgba(22,201,100,.11),transparent 66%)}
-#sp.done{opacity:0;transform:scale(1.17);pointer-events:none}
+#sp.done{opacity:0;transform:none;pointer-events:none}
 #sp.instant{transition:none;display:none}
 html:not(.js) #sp{display:none}
 .spstack{position:relative;display:grid;place-items:center;width:100%;
- will-change:transform;animation:spZoom 1.85s cubic-bezier(.16,1,.3,1) both}
+ will-change:transform;animation:spZoom 1.6s cubic-bezier(.16,1,.3,1) both}
 @keyframes spZoom{from{transform:scale(.6)}to{transform:scale(1.08)}}
+/* The exit is the point of the thing: the stack accelerates from 1.08 out
+   to 9x with transform-origin at the mark, so the viewer passes through the
+   wordmark into the page rather than watching it dissolve. Measured off the
+   live vsmgrowth.com loader, where the logo fills the viewport before it
+   clears. */
+#sp.done .spstack{animation:spBlast .62s cubic-bezier(.55,0,.9,.35) forwards}
+@keyframes spBlast{from{transform:scale(1.08);opacity:1}to{transform:scale(9);opacity:0}}
 
 .splogo{position:absolute;width:clamp(62px,11vw,88px);aspect-ratio:1;border-radius:50%;opacity:0;
  animation:spLand .44s cubic-bezier(.16,1.1,.3,1) both, spLeave .36s cubic-bezier(.55,0,.9,.35) .54s forwards}
@@ -995,3 +1002,33 @@ html:not(.js) #sp{display:none}
 /* /faq/ alternates sections; .paper was the tinted one and had no rule,
    so every band rendered identically and the rhythm was lost. */
 .sec.paper{background:var(--soft)}
+
+/* ---------- tool wall ----------
+   The tools the curriculum actually teaches, scrolling. Tiles render the
+   tool's name as a wordmark until an official logo file is added to
+   src/assets/logos/, at which point LogoWall swaps it in with no code
+   change. vsmgrowth.com's own brand wall is text for the same reason:
+   a name is a statement of fact, a logo is someone else's trademark. */
+.lw .lede{max-width:62ch}
+.lwrail{margin-top:clamp(26px,3vw,40px);overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lwtrack{display:flex;width:max-content;gap:14px;animation:lwscroll 46s linear infinite;will-change:transform}
+.lwrail:hover .lwtrack,.lwrail:focus-within .lwtrack{animation-play-state:paused}
+.lwtile{flex:0 0 auto;display:grid;place-items:center;height:72px;min-width:168px;padding:0 24px;
+ border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--e1)}
+.lwtile img{max-width:112px;max-height:34px;width:auto;height:auto;object-fit:contain;
+ filter:grayscale(1);opacity:.78;transition:filter .24s ease,opacity .24s ease}
+.lwtile:hover img{filter:none;opacity:1}
+.lwmark{font-family:var(--d);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);
+ white-space:nowrap;opacity:.82;transition:opacity .2s ease,color .2s ease}
+.lwtile:hover .lwmark{opacity:1;color:var(--gd)}
+@keyframes lwscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .lwtile{height:62px;min-width:138px;padding:0 18px}
+ .lwmark{font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lwtrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+ .lwrail{mask-image:none;-webkit-mask-image:none}
+}

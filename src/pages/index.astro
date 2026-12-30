@@ -4,6 +4,7 @@ import LeadForm from '../components/LeadForm.astro';
 import Reviews from '../components/Reviews.astro';
 import ReviewWall from '../components/ReviewWall.astro';
 import CourseRail from '../components/CourseRail.astro';
+import LogoWall from '../components/LogoWall.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
 import { LOCALS } from '../data/locations.js';
@@ -75,6 +76,7 @@ const schema: unknown[] = [
 </div></section>
 
 <section class="sec soft"><div class="wrap rvl"><CourseRail /></div></section>
+<LogoWall />
 
 <section class="sec" id="curriculum"><div class="wrap rvl">
  <p class="eyebrow">Curriculum</p>
