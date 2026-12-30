@@ -161,16 +161,53 @@ h2{font-size:clamp(25px,3.2vw,52px)}
 .pc .btn{margin-top:18px}
 
 /* curriculum */
-.tabs{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
-.tab{font:inherit;font-size:14px;font-weight:600;padding:10px 17px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mods{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.mod{display:flex;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+/* curriculum tabs — a pill that slides between them and carries the
+   chosen course's colour. Each tab sets --c/--cf through courseVars. */
+.tabs{position:relative;display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+.tabind{position:absolute;left:0;top:0;border-radius:999px;background:var(--ink);opacity:0;z-index:0;
+ transition:transform .42s cubic-bezier(.3,.9,.3,1),width .42s cubic-bezier(.3,.9,.3,1),
+            height .42s cubic-bezier(.3,.9,.3,1),background-color .3s ease;
+ box-shadow:0 2px 8px rgba(10,15,12,.14),0 8px 22px rgba(10,15,12,.1)}
+.tab{position:relative;z-index:1;font:inherit;font-size:14px;font-weight:650;padding:10px 17px;
+ border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;
+ transition:color .24s ease,border-color .24s ease,background-color .24s ease}
+.tab:hover{border-color:color-mix(in srgb,var(--c,var(--g)) 50%,var(--line));
+ background:color-mix(in srgb,var(--c,var(--g)) 7%,#fff)}
+.tab[aria-selected=true]{color:var(--cf,#fff);border-color:transparent;background:transparent}
+.tab[aria-selected=true]:hover{background:transparent}
+
+/* module rows — the whole row is the target, with a real button on it */
+.mods{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+ box-shadow:var(--e1)}
+.mod{display:flex;gap:16px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);
+ text-decoration:none;color:inherit;position:relative;
+ transition:background-color .2s ease,padding-left .2s ease}
+.mod::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--g));
+ transform:scaleY(0);transform-origin:50% 50%;transition:transform .22s cubic-bezier(.2,.8,.3,1)}
+.mod:hover{background:color-mix(in srgb,var(--c,var(--g)) 5%,#fff);padding-left:23px}
+.mod:hover::before{transform:scaleY(1)}
 .mod:last-child{border-bottom:0}
-.mod em{font-style:normal;font-family:var(--d);font-size:12.5px;color:var(--g);font-weight:600;width:28px;flex-shrink:0}
-.mod b{font-weight:500;font-size:15px}
-.mod a{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
-.mod a:hover{color:var(--g)}
+.mod em{font-style:normal;font-family:var(--d);font-size:12.5px;color:var(--cd,var(--gd));
+ font-weight:700;width:28px;flex-shrink:0}
+.mod b{font-weight:550;font-size:15px}
+.modb{margin-left:auto;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+ font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;
+ border:1px solid var(--line);background:#fff;color:var(--ink);
+ transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease}
+.modb i{font-style:normal;transition:transform .22s cubic-bezier(.2,.8,.3,1)}
+.mod:hover .modb{background:var(--c,var(--g));border-color:var(--c,var(--g));color:var(--cf,#fff);
+ box-shadow:0 2px 7px color-mix(in srgb,var(--c,var(--g)) 32%,transparent)}
+.mod:hover .modb i{transform:translateX(3px)}
+.mod:focus-visible{background:color-mix(in srgb,var(--c,var(--g)) 7%,#fff)}
+@media(max-width:560px){
+ .mod{gap:11px;padding:13px 15px}
+ .mod b{font-size:14px}
+ .modb{padding:7px 11px;font-size:11.5px}
+ .mod:hover{padding-left:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tabind,.mod,.modb,.modb i,.mod::before{transition:none}
+}
 
 /* why */
 .wg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
@@ -275,42 +312,6 @@ body{padding-bottom:70px}
 }
 
 /* ---------- loading splash ---------- */
-#sp{position:fixed;inset:0;z-index:999;background:var(--ink);display:grid;place-items:center;
- overflow:hidden;transition:transform .66s cubic-bezier(.76,0,.24,1),opacity .4s ease .24s}
-#sp.done{transform:translateY(-100%);opacity:0;pointer-events:none}
-#sp.done .spin{transform:translateY(-22px) scale(.97);opacity:0;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .34s ease}
-#sp::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,92vw);aspect-ratio:1;
- transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:1;
- background:radial-gradient(circle,rgba(22,201,100,.1) 0%,rgba(22,201,100,.04) 38%,transparent 68%);
- animation:spGlow 4.2s ease-in-out infinite}
-@keyframes spGlow{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
-#sp.instant{transition:none;display:none}
-html:not(.js) #sp{display:none}
-.spcv{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
-.spin{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:20px;
- padding:0 24px;text-align:center;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .34s ease}
-.splogo{width:84px;height:84px;border-radius:50%;animation:spPop .8s cubic-bezier(.2,.9,.3,1.3) both}
-@keyframes spPop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
-.spname{font-family:var(--d)}
-.spw{display:flex;gap:.01em;font-size:clamp(15px,2.4vw,19px);letter-spacing:.3em;color:#fff;font-weight:600}
-.spw i{font-style:normal;display:inline-block;opacity:0;transform:translateY(12px);
- animation:spIn .5s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(260ms + var(--d))}
-@keyframes spIn{to{opacity:1;transform:none}}
-.spname em{display:block;font-style:normal;font-size:9px;letter-spacing:.24em;color:#7D8F84;
- margin-top:8px;opacity:0;animation:spIn .5s ease forwards .82s}
-.spbar{width:min(280px,64vw);height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;
- opacity:0;animation:spIn .4s ease forwards .6s}
-.spbar i{display:block;height:100%;width:0;border-radius:2px;
- background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 0 12px rgba(22,201,100,.75);
- transition:width .22s cubic-bezier(.3,.8,.4,1)}
-.sprow{display:flex;align-items:baseline;gap:3px;font-family:var(--d);font-size:12px;color:#7D8F84;
- letter-spacing:.1em;opacity:0;animation:spIn .4s ease forwards .7s}
-.sprow #spp{color:#fff;font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
-.sprow .sppc{color:#fff;margin-right:10px}
-.sprow b{font-weight:400}
-@media(prefers-reduced-motion:reduce){
- .splogo,.spw i,.spname em,.spbar,.sprow{animation:none;opacity:1;transform:none}
- #sp{transition:opacity .25s ease}#sp.done{transform:none;opacity:0}}
 
 /* ---------- top bar while a page loads ---------- */
 .navbar-load{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;pointer-events:none;
@@ -658,24 +659,6 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .cstrip .btn.wa:hover{border-color:#25D366;background:rgba(37,211,102,.1)}
 .cstrip .csnum{margin-bottom:2px}
 
-/* ---------- interactive splash logo ---------- */
-.splogow{position:relative;display:grid;place-items:center;width:112px;height:112px;margin:0 auto}
-.spring{position:absolute;inset:0;border-radius:50%;
- background:conic-gradient(from 0deg,transparent 0deg,rgba(22,201,100,.35) 50deg,#16C964 120deg,#5BF09A 160deg,transparent 215deg,transparent 360deg);
- -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));
- mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));
- animation:spSpin 2.1s linear infinite;filter:drop-shadow(0 0 7px rgba(22,201,100,.55))}
-@keyframes spSpin{to{transform:rotate(360deg)}}
-.splogow::after{content:"";position:absolute;inset:8px;border-radius:50%;
- box-shadow:0 0 0 0 rgba(22,201,100,.3);animation:spHalo 2.6s ease-out infinite}
-@keyframes spHalo{0%{box-shadow:0 0 0 0 rgba(22,201,100,.3)}70%{box-shadow:0 0 0 30px rgba(22,201,100,0)}100%{box-shadow:0 0 0 0 rgba(22,201,100,0)}}
-.spskip{margin:20px 0 0;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:650;
- color:rgba(255,255,255,.68);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
-.spskip.on{opacity:1;transform:none;animation:spNudge 2.4s ease-in-out .6s infinite}
-@keyframes spNudge{0%,100%{opacity:.62}50%{opacity:1}}
-#sp{cursor:pointer}
-#sp:active .splogo{transform:scale(.94)}
-.splogo{transition:transform .18s}
 
 /* ---------- live button ----------
    Sits on the dark hero, so it carries its own outline and glow rather
@@ -695,8 +678,7 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .btn.live:hover svg{transform:translateY(2px)}
 
 @media(prefers-reduced-motion:reduce){
- .spring,.splogow::after,.spskip.on,.btn.live::before,.btn.live::after{animation:none}
- .spring{opacity:.7}
+ .btn.live::before,.btn.live::after{animation:none}
 }
 
 
@@ -820,3 +802,66 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .postend{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .lcm{display:block;font-style:normal;margin-top:9px;font-size:11.5px;letter-spacing:.1em;
  text-transform:uppercase;font-weight:700;color:var(--gd)}
+
+
+/* ======================= loading screen =======================
+   Logo lands, pulls away; the name rises into the middle; the bar
+   runs to 100 and the whole thing clears. The number follows real
+   load milestones, so a fast connection finishes early rather than
+   holding the visitor to watch a scripted sweep.
+   ============================================================= */
+#sp{position:fixed;inset:0;z-index:999;background:#060B08;display:grid;place-items:center;overflow:hidden;
+ cursor:pointer;transition:opacity .42s ease,transform .42s cubic-bezier(.76,0,.24,1)}
+#sp::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,130vw);aspect-ratio:1;
+ transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(22,201,100,.11),transparent 66%)}
+#sp.done{opacity:0;transform:scale(1.04);pointer-events:none}
+#sp.instant{transition:none;display:none}
+html:not(.js) #sp{display:none}
+.spstack{position:relative;display:grid;place-items:center;width:100%}
+
+.splogo{position:absolute;width:clamp(62px,11vw,88px);aspect-ratio:1;border-radius:50%;opacity:0;
+ animation:spLand .44s cubic-bezier(.16,1.1,.3,1) both, spLeave .36s cubic-bezier(.55,0,.9,.35) .54s forwards}
+.splogo img{width:100%;height:100%;display:block;border-radius:50%}
+.sppulse{position:absolute;width:clamp(62px,11vw,88px);aspect-ratio:1;border-radius:50%;
+ border:2px solid var(--g2);opacity:0;animation:spPulse .66s cubic-bezier(.2,.7,.3,1) .18s forwards}
+
+.spname{position:absolute;display:flex;align-items:baseline;gap:.34em;white-space:nowrap;opacity:0;
+ animation:spRise .48s cubic-bezier(.2,.8,.25,1) .64s both}
+.spname span{color:#fff;font-family:var(--d);font-weight:800;text-transform:uppercase;
+ font-size:clamp(17px,3.1vw,30px);letter-spacing:.4em;display:inline-block}
+.spname .spg{color:var(--g2)}
+
+.spprog{position:absolute;width:min(250px,58vw);opacity:0;animation:spBarIn .3s ease .86s both}
+.sptrack{display:block;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+.spfill{display:block;height:100%;width:1%;border-radius:3px;
+ background:linear-gradient(90deg,var(--g),#5BF09A);box-shadow:0 0 10px rgba(22,201,100,.55);
+ transition:width .22s cubic-bezier(.3,.8,.4,1)}
+.sppct{display:flex;justify-content:space-between;margin-top:9px;font-family:var(--d);
+ font-size:10.5px;letter-spacing:.2em;font-weight:800}
+.sppct em{font-style:normal;color:rgba(255,255,255,.5)}
+.sppct b{color:var(--g2);font-variant-numeric:tabular-nums}
+
+.spskip{position:absolute;top:calc(50% + clamp(96px,17vw,150px));left:50%;margin:0;
+ transform:translateX(-50%) translateY(6px);white-space:nowrap;
+ font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;
+ color:rgba(255,255,255,.4);opacity:0;transition:opacity .5s,transform .5s}
+.spskip.on{opacity:1;transform:translateX(-50%)}
+
+@keyframes spLand{
+ 0%{opacity:0;transform:scale(.46) translateY(12px);filter:blur(8px)}
+ 55%{opacity:1;filter:blur(0) drop-shadow(0 0 24px rgba(22,201,100,.55))}
+ 100%{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 14px rgba(22,201,100,.45))}}
+@keyframes spLeave{to{opacity:0;transform:scale(1.5) translateY(-18px);filter:blur(10px)}}
+@keyframes spPulse{from{opacity:.85;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+@keyframes spRise{from{opacity:0;transform:translateY(36px);letter-spacing:.6em;filter:blur(5px)}
+ to{opacity:1;transform:translateY(-16px);letter-spacing:.4em;filter:blur(0)}}
+@keyframes spBarIn{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:translateY(32px)}}
+
+@media(prefers-reduced-motion:reduce){
+ .sppulse{display:none}
+ .splogo{animation:none;opacity:0}
+ .spname{animation:none;opacity:1;transform:translateY(-16px)}
+ .spprog{animation:none;opacity:1;transform:translateY(32px)}
+ #sp{transition:opacity .2s}
+}

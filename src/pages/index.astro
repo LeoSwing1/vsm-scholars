@@ -7,6 +7,7 @@ import CourseRail from '../components/CourseRail.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
 import { LOCALS } from '../data/locations.js';
+import { courseVars } from '../config/course-colors.js';
 
 const title = "VSM Scholars | Digital Skills Institute, Meerut & Noida";
 const description = "Digital Marketing, Graphic Design, Video Editing, Web Development and App Development, taught on live agency projects in Meerut and Noida. Free demo class.";
@@ -77,10 +78,14 @@ const schema: unknown[] = [
 <section class="sec" id="curriculum"><div class="wrap rvl">
  <p class="eyebrow">Curriculum</p>
  <h2 style="margin-top:12px">Every module, in order.</h2>
- <div class="tabs" role="tablist">{COURSES.map((c,i)=><button class="tab" role="tab" data-t={c.slug} aria-selected={i===0?'true':'false'}>{c.name}</button>)}</div>
- {COURSES.map((c,i)=>(<div class="mods" data-pane={c.slug} style={i===0?'':'display:none'}>
-  {c.modules.map((m,j)=>(<div class="mod"><em>{String(j+1).padStart(2,'0')}</em><b>{m.name}</b>
-   <a href={`/courses/${c.slug}/${m.slug}/`}>Read module &rarr;</a></div>))}</div>))}
+ <div class="tabs" role="tablist">
+  <span class="tabind" aria-hidden="true"></span>
+  {COURSES.map((c,i)=><button class="tab" role="tab" data-t={c.slug} style={courseVars(c.slug)} aria-selected={i===0?'true':'false'}>{c.name}</button>)}
+ </div>
+ {COURSES.map((c,i)=>(<div class="mods" data-pane={c.slug} style={`${courseVars(c.slug)}${i===0?'':';display:none'}`}>
+  {c.modules.map((m,j)=>(<a class="mod" href={`/courses/${c.slug}/${m.slug}/`}>
+   <em>{String(j+1).padStart(2,'0')}</em><b>{m.name}</b>
+   <span class="modb">Read module <i>&rarr;</i></span></a>))}</div>))}
 </div></section>
 
 <section class="sec soft"><div class="wrap rvl">

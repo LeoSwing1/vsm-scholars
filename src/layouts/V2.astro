@@ -17,19 +17,14 @@ const path = Astro.url.pathname;
 <body>
 
 <div id="sp" aria-hidden="true">
- <canvas id="spcv" class="spcv"></canvas>
- <div class="spin">
-  <div class="splogow">
-   <span class="spring" aria-hidden="true"></span>
-   <img class="splogo" src="/assets/img/logo-badge.png" alt="" width="84" height="84" />
+ <div class="spstack">
+  <span class="sppulse" aria-hidden="true"></span>
+  <div class="splogo"><img src="/assets/img/logo-badge.png" alt="" width="84" height="84" /></div>
+  <div class="spname"><span>VSM</span><span class="spg">Scholars</span></div>
+  <div class="spprog">
+   <span class="sptrack"><i id="spb" class="spfill"></i></span>
+   <span class="sppct"><em>Loading</em><b id="spp">1%</b></span>
   </div>
-  <div class="spname">
-   <span class="spw">{'VSM SCHOLARS'.split('').map((ch, i) => (
-     <i style={`--d:${i * 36}ms`}>{ch === ' ' ? '\u00A0' : ch}</i>))}</span>
-   <em>THE DIGITAL SCHOOL</em>
-  </div>
-  <div class="spbar"><i id="spb"></i></div>
-  <div class="sprow"><span id="spp">0</span><span class="sppc">%</span><b id="spmsg">Loading</b></div>
   <p class="spskip" id="spskip">Tap anywhere to enter &rarr;</p>
  </div>
 </div>
@@ -272,22 +267,28 @@ const path = Astro.url.pathname;
 
  /* ---- splash ---- */
  var sp=document.getElementById('sp'),b=document.getElementById('spb'),t=document.getElementById('spp'),
-     msg=document.getElementById('spmsg'),p=0,done=false;
+     p=0,done=false;
  function wipe(){ if(sp){sp.classList.add('done'); setTimeout(function(){sp.remove()},700)} }
 
  {
-  var STAGES=[[0,'Loading'],[34,'Fonts'],[58,'Styles'],[78,'Almost there']];
+  /* The number follows what has actually happened: parsing, then fonts,
+     then the window load event. It eases toward whichever milestone has
+     been reached rather than running a fixed sweep, so a fast connection
+     finishes early instead of holding the visitor to watch a bar. */
+  var ceil=18;
   function set(v){
-   p=Math.min(100,v);
+   p=Math.min(100,Math.max(p,v));
    if(b)b.style.width=p+'%';
-   if(t)t.textContent=Math.round(p);
-   if(msg){for(var i=STAGES.length-1;i>=0;i--) if(p>=STAGES[i][0]){msg.textContent=STAGES[i][1];break}}
+   if(t)t.textContent=Math.round(p)+'%';
   }
-  var iv=setInterval(function(){if(p<90)set(p+Math.random()*16+5)},90);
+  if(document.readyState!=='loading') ceil=55;
+  else document.addEventListener('DOMContentLoaded',function(){ceil=55});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ceil=Math.max(ceil,82)});
+  addEventListener('load',function(){ceil=100});
+  var iv=setInterval(function(){ if(p<ceil) set(p+Math.max(1,(ceil-p)*0.16)); },45);
   function finish(){
-   if(done)return; done=true; clearInterval(iv); set(100);
-   if(msg)msg.textContent='Ready';
-   setTimeout(wipe,260);
+   if(done)return; done=true; ceil=100; set(100); clearInterval(iv);
+   setTimeout(wipe,300);
   }
   /* The splash is a moment, not a gate. It used to wait for the load event —
      every image, font and script — which held the hero for 2.8s on a phone
@@ -295,7 +296,7 @@ const path = Astro.url.pathname;
      the document is parsed, with a hard ceiling either way. A tap skips it. */
   var hint=document.getElementById('spskip');
   if(hint) setTimeout(function(){ hint.classList.add('on') }, 420);
-  if(sp) sp.addEventListener('click', function(){ if(msg) msg.textContent='Ready'; set(100); wipe(); });
+  if(sp) sp.addEventListener('click', function(){ ceil=100; set(100); wipe(); });
   /* Timed from navigation start, not from when this script runs. The script
      sits at the end of the body, so on a slow connection a plain setTimeout
      here starts a second late and the ceiling stops meaning anything. */
@@ -306,41 +307,6 @@ const path = Astro.url.pathname;
   addEventListener('pageshow',function(e){if(e.persisted)finish()});
   finishIn(1400);
 
-  /* a small constellation inside the splash, same language as the page */
-  (function(){
-   var cv=document.getElementById('spcv'); if(!cv)return;
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-   var ctx=cv.getContext('2d'); if(!ctx)return;
-   var DPR=innerWidth<760?1:Math.min(devicePixelRatio||1,1.5), W=0,H=0,N=[],stop=false;
-   function build(){
-    W=innerWidth;H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=Math.min(70,Math.round(W*H/16000)); N=[];
-    var pal=['22,201,100','64,160,255','255,70,70'];
-    for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,
-      vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.4+1,
-      c:pal[Math.random()<.62?0:(Math.random()<.65?1:2)]});
-   }
-   function loop(){
-    if(stop)return;
-    ctx.clearRect(0,0,W,H);
-    var i,j,a,bb,dx,dy,d;
-    for(i=0;i<N.length;i++){a=N[i];a.x+=a.vx;a.y+=a.vy;
-     if(a.x<-15)a.x=W+15; if(a.x>W+15)a.x=-15; if(a.y<-15)a.y=H+15; if(a.y>H+15)a.y=-15}
-    for(i=0;i<N.length;i++){a=N[i];
-     for(j=i+1;j<N.length;j++){bb=N[j];dx=a.x-bb.x;dy=a.y-bb.y;
-      if(dx>140||dx<-140||dy>140||dy<-140)continue;
-      d=Math.sqrt(dx*dx+dy*dy); if(d>140)continue;
-      ctx.strokeStyle='rgba('+a.c+','+((1-d/140)*.22).toFixed(3)+')';
-      ctx.lineWidth=(1-d/140); ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(bb.x,bb.y);ctx.stroke()}}
-    for(i=0;i<N.length;i++){a=N[i];ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.2832);
-     ctx.fillStyle='rgba('+a.c+',.6)';ctx.shadowBlur=8;ctx.shadowColor='rgba('+a.c+',.8)';
-     ctx.fill();ctx.shadowBlur=0}
-    requestAnimationFrame(loop);
-   }
-   build(); loop();
-   addEventListener('resize',build,{passive:true});
-   if(sp)sp.addEventListener('transitionend',function(){stop=true});
-  })();
  }
 
  /* ---- mobile menu ---- */
@@ -482,13 +448,37 @@ const path = Astro.url.pathname;
   sync();
  });
 
- /* curriculum tabs, where present */
- var tabs=document.querySelectorAll('.tab');
- tabs.forEach(function(x){x.addEventListener('click',function(){
-  tabs.forEach(function(y){y.setAttribute('aria-selected','false')});
-  x.setAttribute('aria-selected','true');
-  document.querySelectorAll('[data-pane]').forEach(function(pn){
-   pn.style.display = pn.getAttribute('data-pane')===x.getAttribute('data-t') ? '' : 'none'})})});
+ /* curriculum tabs: the pill slides to the chosen one and takes that
+    course's colour with it. Position is measured, not guessed, so it
+    stays right when the tabs wrap onto two rows. */
+ (function(){
+  var wrap=document.querySelector('.tabs'); if(!wrap) return;
+  var ind=wrap.querySelector('.tabind'), tabs=wrap.querySelectorAll('.tab');
+  if(!tabs.length) return;
+  function moveTo(x,animate){
+   if(!ind) return;
+   var a=wrap.getBoundingClientRect(), b=x.getBoundingClientRect();
+   ind.style.transition = animate ? '' : 'none';
+   ind.style.width=b.width+'px'; ind.style.height=b.height+'px';
+   ind.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px)';
+   ind.style.background=getComputedStyle(x).getPropertyValue('--c')||'';
+   ind.style.opacity='1';
+   if(!animate) requestAnimationFrame(function(){ind.style.transition=''});
+  }
+  function select(x,animate){
+   tabs.forEach(function(y){y.setAttribute('aria-selected','false')});
+   x.setAttribute('aria-selected','true');
+   document.querySelectorAll('[data-pane]').forEach(function(pn){
+    pn.style.display = pn.getAttribute('data-pane')===x.getAttribute('data-t') ? '' : 'none'});
+   moveTo(x,animate);
+  }
+  tabs.forEach(function(x){ x.addEventListener('click',function(){select(x,true)}) });
+  var cur=wrap.querySelector('.tab[aria-selected=true]')||tabs[0];
+  moveTo(cur,false);
+  addEventListener('load',function(){moveTo(wrap.querySelector('.tab[aria-selected=true]')||tabs[0],false)});
+  var rt; addEventListener('resize',function(){clearTimeout(rt);
+   rt=setTimeout(function(){moveTo(wrap.querySelector('.tab[aria-selected=true]')||tabs[0],false)},140)},{passive:true});
+ })();
 
  /* lead forms */
  document.querySelectorAll('[data-lead]').forEach(function(f){
