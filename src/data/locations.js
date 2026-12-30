@@ -199,7 +199,7 @@ export const LOCALS = [
       {
         h2: 'How to get our fee structure',
         body: [
-          'WhatsApp us on +91 82795 74755 and ask, or book the free demo class and we will walk you through it in person. There is no cost or obligation for the demo, and nobody will chase you afterwards.',
+          'WhatsApp us on +91 76680 72336 and ask, or book the free demo class and we will walk you through it in person. There is no cost or obligation for the demo, and nobody will chase you afterwards.',
           'You will get the full structure: course fee, what is included, duration, batch options and the payment options available.',
         ],
       },
@@ -334,7 +334,7 @@ export const LOCALS = [
       },
       {
         q: 'Where exactly is the campus?',
-        a: 'Aakansha Tower, 3rd Floor, Mangal Pandey Nagar, Meerut 250001. Monday to Saturday, 10 to 7. Call +91 82795 74755 before coming and we will keep a seat in a running class.',
+        a: 'Aakansha Tower, 3rd Floor, Mangal Pandey Nagar, Meerut 250001. Monday to Saturday, 10 to 7. Call +91 76680 72336 before coming and we will keep a seat in a running class.',
       },
     ],
   },
@@ -439,7 +439,7 @@ export const LOCALS = [
       },
       {
         q: 'Can I get the fee details before travelling?',
-        a: 'Yes. WhatsApp +91 82795 74755 and you will get the full structure in working hours, before you spend anything on the trip.',
+        a: 'Yes. WhatsApp +91 76680 72336 and you will get the full structure in working hours, before you spend anything on the trip.',
       },
     ],
   },
@@ -492,7 +492,7 @@ export const LOCALS = [
       },
       {
         q: 'How do I reach the campus?',
-        a: 'Aakansha Tower, 3rd Floor, Mangal Pandey Nagar, Meerut 250001, open Monday to Saturday 10 to 7. Call +91 82795 74755 before you set out.',
+        a: 'Aakansha Tower, 3rd Floor, Mangal Pandey Nagar, Meerut 250001, open Monday to Saturday 10 to 7. Call +91 76680 72336 before you set out.',
       },
     ],
   },

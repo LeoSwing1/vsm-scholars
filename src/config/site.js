@@ -13,9 +13,9 @@ export const SITE = {
   lang: 'en-IN',
 
   // contact
-  whatsapp: '918279574755',
-  phone: '+918279574755',
-  phoneLabel: '+91 82795 74755',
+  whatsapp: '917668072336',
+  phone: '+917668072336',
+  phoneLabel: '+91 76680 72336',
   email: 'info@vsmgrowth.com',
 
   // address

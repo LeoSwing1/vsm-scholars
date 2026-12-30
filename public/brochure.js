@@ -9,7 +9,7 @@
     return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
   }
   var M = 18, W = 210, H = 297, data = null, lib = null;
-  var WA = 'https://wa.me/918279574755';
+  var WA = 'https://wa.me/917668072336';
 
   function load(src) {
     return new Promise(function (ok, no) {

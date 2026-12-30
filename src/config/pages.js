@@ -36,7 +36,7 @@ const STATIC = {
   },
   "/contact/": {
     "title": "Contact VSM Scholars | Book a Free Demo Class in Meerut",
-    "description": "Contact VSM Scholars, Aakansha Tower, Mangal Pandey Nagar, Meerut. Call or WhatsApp +91 82795 74755 to book a free demo class.",
+    "description": "Contact VSM Scholars, Aakansha Tower, Mangal Pandey Nagar, Meerut. Call or WhatsApp +91 76680 72336 to book a free demo class.",
     "priority": 0.8,
     "changefreq": "monthly"
   },
