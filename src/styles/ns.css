@@ -1022,23 +1022,23 @@ html:not(.js) #sp{display:none}
 .lwrail:hover .lwtrack,.lwrail:focus-within .lwtrack{animation-play-state:paused}
 
 .lwtile{flex:0 0 auto;display:grid;place-items:center;
- height:clamp(62px,6.2vw,84px);min-width:clamp(150px,15vw,218px);padding:0 clamp(16px,1.6vw,26px);
+ height:clamp(78px,7.4vw,112px);min-width:clamp(168px,17vw,252px);padding:0 clamp(18px,1.8vw,30px);
  border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--e1)}
-.lwtile img{height:clamp(30px,3vw,40px);width:auto;max-width:clamp(120px,12vw,168px);object-fit:contain;display:block;
+.lwtile img{height:clamp(38px,3.9vw,54px);width:auto;max-width:clamp(140px,14vw,196px);object-fit:contain;display:block;
  filter:saturate(.94);transition:filter .22s ease,transform .22s ease}
 /* a wall of marks alone sizes each tile to its logo instead of a fixed
    min-width, which left wide wordmarks floating in empty space */
-.lw.marks .lwtile{min-width:clamp(140px,14vw,244px);padding:0 clamp(14px,1.4vw,24px)}
-.lw.marks .lwtile img{height:clamp(34px,3.4vw,46px);max-width:clamp(128px,13vw,180px)}
+.lw.marks .lwtile{min-width:clamp(178px,19vw,342px);padding:0 clamp(16px,1.6vw,26px)}
+.lw.marks .lwtile img{height:clamp(46px,4.9vw,70px);max-width:clamp(168px,18vw,296px)}
 .lwtile:hover img{filter:none;transform:scale(1.05)}
-.lwmark{font-family:var(--d);font-weight:700;font-size:clamp(13.5px,1.25vw,17px);letter-spacing:-.01em;color:var(--ink);
+.lwmark{font-family:var(--d);font-weight:700;font-size:clamp(14px,1.35vw,19px);letter-spacing:-.01em;color:var(--ink);
  white-space:nowrap;opacity:.84}
 .lwtile:hover .lwmark{opacity:1;color:var(--gd)}
 @keyframes lwscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 @media(max-width:760px){
- .lwtile{height:46px;min-width:104px;padding:0 13px}
- .lwtile img{height:21px;max-width:88px}
+ .lwtile{height:62px;min-width:124px;padding:0 14px}
+ .lwtile img{height:30px;max-width:104px}
  .lwmark{font-size:12px}
  .lwrail{gap:7px}
  .lwtrack{gap:7px}
@@ -1060,12 +1060,17 @@ html:not(.js) #sp{display:none}
  .lwrail{mask-image:none;-webkit-mask-image:none}
 }
 
-/* a tile that has a real logo shows the mark beside the name: the name is
-   the part that states a fact, the mark is recognition */
-.lwtile{gap:11px;grid-auto-flow:column;align-items:center}
-.lwtile img{max-width:30px;max-height:30px;width:30px;height:30px;border-radius:7px;
- filter:none;opacity:1;flex:0 0 auto}
-.lwtile:hover img{filter:none;opacity:1}
+/* A tile that has a real logo shows the mark beside the name: the name is
+   the part that states a fact, the mark is recognition.
+
+   This block used to pin every image to a flat 30px, written when the only
+   logos were square app icons. It sits after the sizing rules above, so it
+   silently capped the partner wordmarks too and made three rounds of
+   "bigger" do nothing at all. Square icons are constrained here by WIDTH
+   only; height is left to the rules above. */
+.lwtile{gap:clamp(9px,.9vw,14px);grid-auto-flow:column;align-items:center}
+.lwtile img{flex:0 0 auto;border-radius:8px}
+.lw:not(.marks) .lwtile img{max-width:clamp(34px,3.6vw,50px)}
 
 /* a set too short to marquee is laid out static and centred, so nothing repeats */
 .lwrail.static{mask-image:none;-webkit-mask-image:none;display:block}
