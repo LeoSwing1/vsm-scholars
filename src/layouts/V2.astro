@@ -285,27 +285,44 @@ const path = Astro.url.pathname;
   else document.addEventListener('DOMContentLoaded',function(){ceil=55});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ceil=Math.max(ceil,82)});
   addEventListener('load',function(){ceil=100});
-  var iv=setInterval(function(){ if(p<ceil) set(p+Math.max(1,(ceil-p)*0.16)); },45);
+  /* never let it sit still: it creeps toward the next milestone, and
+     toward 100 as MIN approaches, so the bar is always moving */
+  var iv=setInterval(function(){
+   var floor=Math.min(96, ((since()-T0)/MIN)*96);
+   var want=Math.max(ceil, floor);
+   if(p<want) set(p+Math.max(0.8,(want-p)*0.16));
+  },45);
   function finish(){
    if(done)return; done=true; ceil=100; set(100); clearInterval(iv);
-   setTimeout(wipe,300);
+   setTimeout(wipe,420);          /* 100% is legible before it clears */
   }
-  /* The splash is a moment, not a gate. It used to wait for the load event —
-     every image, font and script — which held the hero for 2.8s on a phone
-     and left the page with no LCP candidate at all. It now clears as soon as
-     the document is parsed, with a hard ceiling either way. A tap skips it. */
+  /* The animation needs about 1.7s to read: the logo lands and leaves, the
+     name rises, then the bar has to visibly reach 100. Clearing as soon as
+     the document was ready cut it off at roughly 1.1s on a fast connection
+     and 0.5s on a slow one, so the bar never finished and it looked like
+     nothing had happened. MIN holds the screen long enough for the whole
+     sequence; CEIL stops it waiting on a slow page. A tap still skips. */
+  /* MIN is counted from here, not from navigation start. The CSS animation
+     only begins once this script and the stylesheet have arrived, so on a
+     slow link navigation-relative timing had already elapsed and cut the
+     sequence off at 0.7s. CEIL is still navigation-relative, so a genuinely
+     slow page shows content rather than a logo. */
+  var T0=(function(){try{return performance.now()}catch(e){return 0}})();
+  var MIN=1750, CEIL=3200;
   var hint=document.getElementById('spskip');
-  if(hint) setTimeout(function(){ hint.classList.add('on') }, 420);
+  if(hint) setTimeout(function(){ hint.classList.add('on') }, 700);
   if(sp) sp.addEventListener('click', function(){ ceil=100; set(100); wipe(); });
   /* Timed from navigation start, not from when this script runs. The script
      sits at the end of the body, so on a slow connection a plain setTimeout
      here starts a second late and the ceiling stops meaning anything. */
   function since(){ try{ return performance.now() }catch(e){ return 0 } }
   function finishIn(ms){ setTimeout(finish, Math.max(0, ms - since())) }
-  if(document.readyState!=='loading') finishIn(900);
-  else document.addEventListener('DOMContentLoaded',function(){ finishIn(900) });
+  /* ready early still waits for MIN, so the sequence always completes */
+  function finishAfterMin(){ setTimeout(finish, Math.max(0, (T0+MIN) - since())) }
+  if(document.readyState!=='loading') finishAfterMin();
+  else document.addEventListener('DOMContentLoaded',finishAfterMin);
   addEventListener('pageshow',function(e){if(e.persisted)finish()});
-  finishIn(1400);
+  finishIn(CEIL);
 
  }
 
