@@ -362,24 +362,49 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 /* Link cards. They were flat panels with no sign they could be clicked:
    no arrow, no button, no lift. Each now carries a symbol, a corner arrow
    that travels on hover, and real elevation. */
-.lc{position:relative;display:block;border:1px solid var(--line);border-radius:16px;
- padding:20px 46px 20px 20px;background:#fff;overflow:hidden;
+/* Cards carry the same red / blue / green the constellation field uses, so
+   the border reads as a continuation of the lines behind it.
+
+   The ring is a single oversized conic-gradient square spun with a transform,
+   not an animated gradient angle. Animating the angle repainted the gradient
+   on every card every frame and cost 11fps on /blog/ with nine cards in view;
+   a transform is composited on the GPU and costs effectively nothing. The
+   white face sits on ::after and carries the arrow as a background image,
+   which is what frees ::before for the spinning layer.
+   ============================================================ */
+.lc{position:relative;display:block;border:0;border-radius:16px;isolation:isolate;
+ padding:22px 48px 22px 22px;overflow:hidden;background:transparent;
  box-shadow:var(--e1);
- transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .24s cubic-bezier(.2,.7,.3,1),
-            border-color .24s ease}
-/* a hairline of brand colour down the leading edge, revealed on hover */
-a.lc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
- background:linear-gradient(180deg,var(--g2),var(--g));
- transform:scaleY(0);transform-origin:50% 50%;transition:transform .26s cubic-bezier(.2,.8,.3,1)}
-/* the affordance that was missing */
-a.lc::after{content:"";position:absolute;right:16px;top:50%;width:26px;height:26px;margin-top:-13px;
- border-radius:50%;background:var(--soft) no-repeat center/13px 13px;
- background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A7B3F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
- transition:transform .26s cubic-bezier(.2,.8,.3,1),background-color .24s ease}
-a.lc:hover,a.lc:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--g) 45%,var(--line));
- box-shadow:var(--e2),0 14px 32px rgba(15,169,88,.13)}
-a.lc:hover::before,a.lc:focus-visible::before{transform:scaleY(1)}
-a.lc:hover::after,a.lc:focus-visible::after{transform:translateX(4px);background-color:#DFF3E7}
+ transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .28s cubic-bezier(.2,.7,.3,1)}
+
+/* the spinning RGB disc; clipped by the card, so only the rim is ever seen */
+.lc::before{content:"";position:absolute;top:50%;left:50%;width:200%;aspect-ratio:1;z-index:0;
+ will-change:transform;
+ background:conic-gradient(
+   rgb(15,169,88),rgb(64,160,255),rgb(255,70,70),
+   rgb(22,201,100),rgb(40,110,200),rgb(200,45,45),rgb(15,169,88));
+ animation:lcspin 11s linear infinite}
+
+/* the white face, inset by the ring width, carrying the arrow */
+.lc::after{content:"";position:absolute;inset:2.5px;z-index:1;border-radius:13.5px;
+ background:#fff;transition:background-color .24s ease}
+a.lc::after{background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23F0F6F2'/%3E%3Cg fill='none' stroke='%230A7B3F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 13h11M14.5 9l4 4-4 4'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 15px center;
+ transition:background-position .26s cubic-bezier(.2,.8,.3,1),background-color .24s ease}
+.lc>*{position:relative;z-index:2}
+
+a.lc:hover,a.lc:focus-visible{transform:translateY(-4px);
+ box-shadow:0 18px 42px rgba(15,169,88,.20),0 8px 20px rgba(40,110,200,.14),var(--e2)}
+a.lc:hover::before,a.lc:focus-visible::before{animation-duration:2.6s}
+a.lc:hover::after,a.lc:focus-visible::after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23D9F0E3'/%3E%3Cg fill='none' stroke='%230A7B3F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 13h11M14.5 9l4 4-4 4'/%3E%3C/g%3E%3C/svg%3E");background-position:right 11px center}
+
+@keyframes lcspin{
+ from{transform:translate(-50%,-50%) rotate(0turn)}
+ to{transform:translate(-50%,-50%) rotate(1turn)}
+}
+@media(prefers-reduced-motion:reduce){
+ .lc::before{animation:none}
+ a.lc:hover,a.lc:focus-visible{transform:none}
+}
 
 /* the symbol */
 .lc .lcic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:13px;
