@@ -294,7 +294,7 @@ const path = Astro.url.pathname;
   },45);
   function finish(){
    if(done)return; done=true; ceil=100; set(100); clearInterval(iv);
-   setTimeout(wipe,420);          /* 100% is legible before it clears */
+   setTimeout(wipe,250);          /* 100% is legible before it clears */
   }
   /* The animation needs about 1.7s to read: the logo lands and leaves, the
      name rises, then the bar has to visibly reach 100. Clearing as soon as
@@ -308,7 +308,7 @@ const path = Astro.url.pathname;
      sequence off at 0.7s. CEIL is still navigation-relative, so a genuinely
      slow page shows content rather than a logo. */
   var T0=(function(){try{return performance.now()}catch(e){return 0}})();
-  var MIN=1750, CEIL=3200;
+  var MIN=1500, CEIL=3000;
   var hint=document.getElementById('spskip');
   if(hint) setTimeout(function(){ hint.classList.add('on') }, 700);
   if(sp) sp.addEventListener('click', function(){ ceil=100; set(100); wipe(); });

@@ -762,7 +762,8 @@ div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
 .btn.ro:hover{border-color:var(--g);color:var(--g);background:#F4FBF7}
 .btn.ro:hover svg{transform:translateY(2px)}
 @media(max-width:480px){.rcta{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#sp::before{animation:none}#sp.done .spin{transition:none}}
+@media(prefers-reduced-motion:reduce){#sp::before{animation:none}#sp.done .spin{transition:none}
+ .spstack{animation:none;transform:none}#sp.done{transform:none}}
 
 /* ============================================================
    Course colour. Each course sets --c (accent), --cd (readable
@@ -883,14 +884,16 @@ div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
    holding the visitor to watch a scripted sweep.
    ============================================================= */
 #sp{position:fixed;inset:0;z-index:999;background:#060B08;display:grid;place-items:center;overflow:hidden;
- cursor:pointer;transition:opacity .42s ease,transform .42s cubic-bezier(.76,0,.24,1)}
+ cursor:pointer;transition:opacity .52s ease,transform .56s cubic-bezier(.6,0,.86,.28)}
 #sp::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,130vw);aspect-ratio:1;
  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,rgba(22,201,100,.11),transparent 66%)}
-#sp.done{opacity:0;transform:scale(1.04);pointer-events:none}
+#sp.done{opacity:0;transform:scale(1.17);pointer-events:none}
 #sp.instant{transition:none;display:none}
 html:not(.js) #sp{display:none}
-.spstack{position:relative;display:grid;place-items:center;width:100%}
+.spstack{position:relative;display:grid;place-items:center;width:100%;
+ will-change:transform;animation:spZoom 1.85s cubic-bezier(.16,1,.3,1) both}
+@keyframes spZoom{from{transform:scale(.6)}to{transform:scale(1.08)}}
 
 .splogo{position:absolute;width:clamp(62px,11vw,88px);aspect-ratio:1;border-radius:50%;opacity:0;
  animation:spLand .44s cubic-bezier(.16,1.1,.3,1) both, spLeave .36s cubic-bezier(.55,0,.9,.35) .54s forwards}
