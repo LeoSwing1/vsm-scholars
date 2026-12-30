@@ -6,20 +6,33 @@
    has not. That keeps the section honest and shippable before any brand
    assets are cleared for use. */
 import { TOOLS } from '../data/tools.js';
+import { CLIENTS } from '../data/clients.js';
 
-interface Props { heading?: string; eyebrow?: string; sub?: string; }
-const {
-  eyebrow = 'Tools',
-  heading = 'The tools the work actually runs on',
-  sub = 'Every one of these is used inside a course, on live client work — not listed to pad a syllabus.',
-} = Astro.props;
+interface Props { set?: 'tools' | 'clients'; heading?: string; eyebrow?: string; sub?: string; }
+const { set = 'tools' } = Astro.props;
+const PRESET = {
+  tools: {
+    eyebrow: 'Tools',
+    heading: 'The tools the work actually runs on',
+    sub: 'Every one of these is used inside a course, on live client work — not listed to pad a syllabus.',
+    source: TOOLS,
+  },
+  clients: {
+    eyebrow: 'Live client work',
+    heading: 'You work on real accounts, not practice briefs',
+    sub: 'VSM Scholars runs inside VSM Marketing. These are the agency’s own clients, and coursework happens on their live accounts under supervision.',
+    source: CLIENTS.map(c => ({ ...c, slug: c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') })),
+  },
+};
+const preset = PRESET[set];
+const { eyebrow = preset.eyebrow, heading = preset.heading, sub = preset.sub } = Astro.props;
 
 const files = import.meta.glob('../assets/logos/*.{svg,png}', { eager: true, query: '?url', import: 'default' });
 const logoFor = (slug: string) => {
   const hit = Object.keys(files).find(p => p.split('/').pop()!.replace(/\.(svg|png)$/, '') === slug);
   return hit ? (files[hit] as string) : null;
 };
-const items = TOOLS.map(t => ({ ...t, logo: logoFor(t.slug) }));
+const items = preset.source.map((t: any) => ({ ...t, logo: logoFor(t.slug) }));
 const loop = [...items, ...items];   // duplicated so the marquee wraps seamlessly
 ---
 <section class="sec slim lw">
@@ -29,7 +42,7 @@ const loop = [...items, ...items];   // duplicated so the marquee wraps seamless
     <p class="lede">{sub}</p>
   </div>
 
-  <div class="lwrail" role="list" aria-label={`${items.length} tools taught across the courses`}>
+  <div class="lwrail" role="list" aria-label={set === 'clients' ? `${items.length} client accounts students work on` : `${items.length} tools taught across the courses`}>
     <div class="lwtrack">
       {loop.map((t, i) => (
         <div class="lwtile" role={i < items.length ? 'listitem' : 'presentation'} aria-hidden={i >= items.length}>
