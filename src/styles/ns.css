@@ -912,3 +912,58 @@ html:not(.js) #sp{display:none}
  .spprog{animation:none;opacity:1;transform:translateY(32px)}
  #sp{transition:opacity .2s}
 }
+
+/* ============================================================
+   Article layout for the five local guide pages. Their markup
+   predates the rebuild, so these classes had no rules at all and
+   the pages fell back to browser defaults. The content on them is
+   substantial and ranks, so they are styled into the current
+   system rather than rewritten.
+   ============================================================ */
+.art{display:flex;flex-direction:column;gap:12px}
+.art h1{margin:0}
+.art .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:13px}
+.art .meta span{display:inline-flex;align-items:center;gap:7px}
+.art .meta span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--line);
+ margin-right:11px;margin-left:-11px}
+
+/* big section heading used through those pages */
+.mega{font-size:clamp(25px,3.1vw,46px);letter-spacing:-.03em;line-height:1.08;margin:0}
+.mega.md{font-size:clamp(22px,2.5vw,36px)}
+.mega.sm{font-size:clamp(20px,2.1vw,30px)}
+
+/* in-article contents list */
+.toc{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--soft);
+ margin:26px 0;box-shadow:var(--e1)}
+.toc::before{content:"In this article";display:block;font-size:11px;letter-spacing:.14em;
+ text-transform:uppercase;font-weight:800;color:var(--gd);margin-bottom:11px}
+.toc a{display:block;padding:7px 0 7px 18px;position:relative;font-size:14.5px;color:var(--ink);
+ text-decoration:none;border-bottom:1px solid transparent}
+.toc a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;
+ border-radius:50%;background:var(--line);transition:background-color .2s ease,transform .2s ease}
+.toc a:hover{color:var(--gd)}
+.toc a:hover::before{background:var(--g);transform:scale(1.35)}
+
+/* pull-aside and callout */
+.side{border-left:3px solid var(--g);background:var(--soft);border-radius:0 14px 14px 0;
+ padding:17px 20px;margin:24px 0;color:var(--ink);font-size:15px;line-height:1.65}
+.side p:last-child{margin-bottom:0}
+.box{border:1px solid var(--line);border-radius:14px;padding:clamp(17px,2vw,24px);background:#fff;
+ margin:24px 0;box-shadow:var(--e1)}
+.box h3{font-size:17px;margin:0 0 9px;letter-spacing:-.015em}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+
+/* utilities those pages use */
+.md{max-width:70ch}
+.sm{font-size:14px}
+.mt2{margin-top:clamp(14px,1.6vw,22px)}
+.sec.tight{padding-top:clamp(20px,2vw,34px)}
+.muted{color:var(--mut)}
+@media(max-width:760px){
+ .side{border-radius:0 11px 11px 0;padding:15px 16px}
+ .toc{padding:16px 17px}
+}
+
+/* /faq/ alternates sections; .paper was the tinted one and had no rule,
+   so every band rendered identically and the rhythm was lost. */
+.sec.paper{background:var(--soft)}

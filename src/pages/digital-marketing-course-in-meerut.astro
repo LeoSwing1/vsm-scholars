@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import LeadForm from '../components/LeadForm.astro';
 import LinkCard from '../components/LinkCard.astro';
 import Reviews from '../components/Reviews.astro';
 import { SITE } from '../config/site.js';
@@ -70,17 +71,16 @@ const schema: unknown[] = [{"@type": "BlogPosting", "headline": "Best Digital Ma
 <nav class="toc" aria-label="In this article"><b>In this article</b><a href="#what-is-digital-marketing-in-simple-words">What is digital marketing, in simple words?</a><a href="#what-should-a-good-digital-marketing-course-cover">What should a good digital marketing course cover?</a><a href="#how-to-choose-the-best-digital-marketing-course-in-meerut">How to choose the best digital marketing course in Meerut</a><a href="#the-vsm-scholars-digital-marketing-course">The VSM Scholars digital marketing course</a><a href="#digital-marketing-certification-course-in-meerut">Digital marketing certification course in Meerut</a><a href="#who-can-join">Who can join?</a><a href="#career-options-after-the-course">Career options after the course</a><a href="#course-fees">Course fees</a></nav></aside></div></section>
 <section class="sec"><div class="wrap rvl faq"><h2 class="mega md" data-split>Quick<br>answers</h2><div><details class="fq"><summary>Which is the best digital marketing course in Meerut?</summary><p>The best course is one that is taught by working practitioners and includes live projects, not just theory. At VSM Scholars, students learn SEO, Google Ads, Meta Ads, social media and analytics on live client campaigns of VSM Marketing, a working agency.</p></details><details class="fq"><summary>Do I get a certificate after the digital marketing course?</summary><p>Yes. You receive a course completion certificate from VSM Scholars, plus a portfolio of real campaign work to show employers.</p></details><details class="fq"><summary>Can I join without any experience?</summary><p>Yes. The course starts from basics. 12th pass students, graduates, working professionals and business owners can all join.</p></details><details class="fq"><summary>Is there a weekend batch?</summary><p>Yes. There is a weekday batch (Monday to Friday) and a weekend batch (Saturday and Sunday) with the same syllabus and projects.</p></details></div></div></section>
 <section class="sec"><div class="wrap"><div class="rvl"><h2 class="mega sm" data-split>Keep reading</h2></div><div class="lgrid"><LinkCard href="/digital-marketing-institute-in-meerut/" title="Best Digital Marketing Institute in Meerut" sub="Eight things to check before you join any digital marketing training institute in Meerut, and how VSM Scholars measures up." meta="Institute Guide" icon="book" /><LinkCard href="/seo-course-in-meerut/" title="SEO Course in Meerut" sub="What you learn in an SEO course, why local SEO matters for Meerut businesses, and how to start an SEO career with live projects." meta="SEO" icon="book" /><LinkCard href="/google-ads-course-in-meerut/" title="Google Ads Course in Meerut" sub="Why Google Ads is a high-paying skill, what the course covers from search campaigns to conversion tracking, and how live campaigns make the difference." meta="Google Ads" icon="book" /></div></div></section>
-<section class="sec" id="demo"><div class="wrap"><div class="formcard" data-r>
-<div><h2>Book a<br>free demo</h2><p class="mt2 muted" style="max-width:420px">Attend one full live class, meet the trainers and see the live projects. Then decide.</p></div>
-<form class="form" data-wa novalidate>
-<div><label for="f-name-11">Name *</label><input id="f-name-11" name="name" autocomplete="name" required></div>
-<div><label for="f-ph-11">WhatsApp number *</label><input id="f-ph-11" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
-<div><label for="f-c-11">Course</label><select id="f-c-11" name="course"><option value="">Select course</option><option>Digital Marketing</option><option>Graphic Design</option><option>Video Editing</option><option>Not sure, need guidance</option></select></div>
-<div><label for="f-b-11">Batch</label><select id="f-b-11" name="batch"><option value="">Select batch</option><option>Weekday</option><option>Weekend</option><option>Flexible</option></select></div>
-<div class="prose"><label for="f-bg-11">I am a</label><select id="f-bg-11" name="bg"><option value="">Select</option><option>Student (12th / college)</option><option>Graduate looking for a job</option><option>Working professional</option><option>Business owner</option></select></div>
-<div class="prose"><button class="btn" type="submit">Book free demo on WhatsApp <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-<small>We reply on WhatsApp within 30 minutes in working hours. The demo class is free.</small>
-</form></div></div></section>
+<section class="sec" id="demo"><div class="wrap rvl">
+ <div class="split">
+  <div class="prose">
+   <p class="eyebrow">Free demo class</p>
+   <h2>Sit in one full class before you decide.</h2>
+   <p>Attend a live session, meet the trainers and see the client work the batch is on. Nothing to pay to book, and nothing owed if you walk away.</p>
+  </div>
+  <div class="sticky"><LeadForm heading="Book a free demo" sub="Pick a course and campus. The office calls back." /></div>
+ </div>
+</div></section>
 <Reviews tone="dark" />
 
 </V2>

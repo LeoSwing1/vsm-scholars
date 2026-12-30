@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import LeadForm from '../components/LeadForm.astro';
 import LinkCard from '../components/LinkCard.astro';
 import Reviews from '../components/Reviews.astro';
 import { SITE } from '../config/site.js';
@@ -50,17 +51,16 @@ const schema: unknown[] = [{"@type": "BlogPosting", "headline": "Video Editing C
 <nav class="toc" aria-label="In this article"><b>In this article</b><a href="#why-learn-video-editing-now">Why learn video editing now?</a><a href="#what-you-learn-in-the-video-editing-course">What you learn in the video editing course</a><a href="#learn-on-real-brand-projects">Learn on real brand projects</a><a href="#career-options-after-a-video-editing-course">Career options after a video editing course</a><a href="#who-can-join">Who can join?</a></nav></aside></div></section>
 <section class="sec"><div class="wrap rvl faq"><h2 class="mega md" data-split>Quick<br>answers</h2><div><details class="fq"><summary>Which software is taught in the video editing course?</summary><p>Adobe Premiere Pro is the main tool, along with After Effects basics for motion and titles.</p></details><details class="fq"><summary>Do I need my own laptop?</summary><p>A laptop helps for practice at home and for freelance work later. Ask about system requirements during your free demo class.</p></details><details class="fq"><summary>Can I earn from video editing while learning?</summary><p>Many students start getting paid work once they have a few real projects in their portfolio. Live brand projects during the course help you build that portfolio quickly.</p></details><details class="fq"><summary>Is the course suitable for beginners?</summary><p>Yes. No prior editing experience is needed.</p></details></div></div></section>
 <section class="sec"><div class="wrap"><div class="rvl"><h2 class="mega sm" data-split>Keep reading</h2></div><div class="lgrid"><LinkCard href="/digital-marketing-course-in-meerut/" title="Best Digital Marketing Course in Meerut" sub="What a good digital marketing course in Meerut should teach, how to compare options, and what you get with certification at VSM Scholars." meta="Course Guide" icon="book" /><LinkCard href="/digital-marketing-institute-in-meerut/" title="Best Digital Marketing Institute in Meerut" sub="Eight things to check before you join any digital marketing training institute in Meerut, and how VSM Scholars measures up." meta="Institute Guide" icon="book" /><LinkCard href="/seo-course-in-meerut/" title="SEO Course in Meerut" sub="What you learn in an SEO course, why local SEO matters for Meerut businesses, and how to start an SEO career with live projects." meta="SEO" icon="book" /></div></div></section>
-<section class="sec" id="demo"><div class="wrap"><div class="formcard" data-r>
-<div><h2>Book a<br>free demo</h2><p class="mt2 muted" style="max-width:420px">Attend one full live class, meet the trainers and see the live projects. Then decide.</p></div>
-<form class="form" data-wa novalidate>
-<div><label for="f-name-15">Name *</label><input id="f-name-15" name="name" autocomplete="name" required></div>
-<div><label for="f-ph-15">WhatsApp number *</label><input id="f-ph-15" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
-<div><label for="f-c-15">Course</label><select id="f-c-15" name="course"><option value="">Select course</option><option>Digital Marketing</option><option>Graphic Design</option><option>Video Editing</option><option>Not sure, need guidance</option></select></div>
-<div><label for="f-b-15">Batch</label><select id="f-b-15" name="batch"><option value="">Select batch</option><option>Weekday</option><option>Weekend</option><option>Flexible</option></select></div>
-<div class="prose"><label for="f-bg-15">I am a</label><select id="f-bg-15" name="bg"><option value="">Select</option><option>Student (12th / college)</option><option>Graduate looking for a job</option><option>Working professional</option><option>Business owner</option></select></div>
-<div class="prose"><button class="btn" type="submit">Book free demo on WhatsApp <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-<small>We reply on WhatsApp within 30 minutes in working hours. The demo class is free.</small>
-</form></div></div></section>
+<section class="sec" id="demo"><div class="wrap rvl">
+ <div class="split">
+  <div class="prose">
+   <p class="eyebrow">Free demo class</p>
+   <h2>Sit in one full class before you decide.</h2>
+   <p>Attend a live session, meet the trainers and see the client work the batch is on. Nothing to pay to book, and nothing owed if you walk away.</p>
+  </div>
+  <div class="sticky"><LeadForm heading="Book a free demo" sub="Pick a course and campus. The office calls back." /></div>
+ </div>
+</div></section>
 <Reviews tone="dark" />
 
 </V2>

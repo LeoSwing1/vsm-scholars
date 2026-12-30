@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import LeadForm from '../components/LeadForm.astro';
 import LinkCard from '../components/LinkCard.astro';
 import Reviews from '../components/Reviews.astro';
 import { SITE } from '../config/site.js';
@@ -49,17 +50,16 @@ const schema: unknown[] = [{"@type": "BlogPosting", "headline": "SEO Course in M
 <nav class="toc" aria-label="In this article"><b>In this article</b><a href="#what-is-seo">What is SEO?</a><a href="#what-you-learn-in-the-seo-course">What you learn in the SEO course</a><a href="#why-local-seo-is-a-big-opportunity-in-meerut">Why local SEO is a big opportunity in Meerut</a><a href="#learn-seo-on-live-websites">Learn SEO on live websites</a><a href="#career-options-after-an-seo-course">Career options after an SEO course</a><a href="#who-can-join">Who can join?</a></nav></aside></div></section>
 <section class="sec"><div class="wrap rvl faq"><h2 class="mega md" data-split>Quick<br>answers</h2><div><details class="fq"><summary>Do I need coding knowledge to learn SEO?</summary><p>No. SEO is taught from the basics. Some technical SEO concepts are covered, but no programming knowledge is required.</p></details><details class="fq"><summary>Will I work on real websites?</summary><p>Yes. VSM Scholars is backed by VSM Marketing, a working agency, so students practise SEO on live client projects.</p></details><details class="fq"><summary>Is local SEO covered?</summary><p>Yes. Google Business Profile, local citations, reviews and ranking in Google Maps and "near me" searches are part of the course.</p></details><details class="fq"><summary>Can I do freelancing after the SEO course?</summary><p>Yes. Many local businesses need SEO help, and the portfolio you build on live projects helps you win your first clients.</p></details></div></div></section>
 <section class="sec"><div class="wrap"><div class="rvl"><h2 class="mega sm" data-split>Keep reading</h2></div><div class="lgrid"><LinkCard href="/digital-marketing-course-in-meerut/" title="Best Digital Marketing Course in Meerut" sub="What a good digital marketing course in Meerut should teach, how to compare options, and what you get with certification at VSM Scholars." meta="Course Guide" icon="book" /><LinkCard href="/digital-marketing-institute-in-meerut/" title="Best Digital Marketing Institute in Meerut" sub="Eight things to check before you join any digital marketing training institute in Meerut, and how VSM Scholars measures up." meta="Institute Guide" icon="book" /><LinkCard href="/google-ads-course-in-meerut/" title="Google Ads Course in Meerut" sub="Why Google Ads is a high-paying skill, what the course covers from search campaigns to conversion tracking, and how live campaigns make the difference." meta="Google Ads" icon="book" /></div></div></section>
-<section class="sec" id="demo"><div class="wrap"><div class="formcard" data-r>
-<div><h2>Book a<br>free demo</h2><p class="mt2 muted" style="max-width:420px">Attend one full live class, meet the trainers and see the live projects. Then decide.</p></div>
-<form class="form" data-wa novalidate>
-<div><label for="f-name-13">Name *</label><input id="f-name-13" name="name" autocomplete="name" required></div>
-<div><label for="f-ph-13">WhatsApp number *</label><input id="f-ph-13" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
-<div><label for="f-c-13">Course</label><select id="f-c-13" name="course"><option value="">Select course</option><option>Digital Marketing</option><option>Graphic Design</option><option>Video Editing</option><option>Not sure, need guidance</option></select></div>
-<div><label for="f-b-13">Batch</label><select id="f-b-13" name="batch"><option value="">Select batch</option><option>Weekday</option><option>Weekend</option><option>Flexible</option></select></div>
-<div class="prose"><label for="f-bg-13">I am a</label><select id="f-bg-13" name="bg"><option value="">Select</option><option>Student (12th / college)</option><option>Graduate looking for a job</option><option>Working professional</option><option>Business owner</option></select></div>
-<div class="prose"><button class="btn" type="submit">Book free demo on WhatsApp <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-<small>We reply on WhatsApp within 30 minutes in working hours. The demo class is free.</small>
-</form></div></div></section>
+<section class="sec" id="demo"><div class="wrap rvl">
+ <div class="split">
+  <div class="prose">
+   <p class="eyebrow">Free demo class</p>
+   <h2>Sit in one full class before you decide.</h2>
+   <p>Attend a live session, meet the trainers and see the client work the batch is on. Nothing to pay to book, and nothing owed if you walk away.</p>
+  </div>
+  <div class="sticky"><LeadForm heading="Book a free demo" sub="Pick a course and campus. The office calls back." /></div>
+ </div>
+</div></section>
 <Reviews tone="dark" />
 
 </V2>
