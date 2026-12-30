@@ -44,26 +44,26 @@ const logoFor = (slug: string) => {
 };
 const items = preset.source.map((t: any) => ({ ...t, logo: logoFor(t.slug) }));
 
-/* Three rows rather than one long strip. A single row forced the section
-   tall and thin, and three of them stacked read as one endless band.
+/* Three rows, each holding a DIFFERENT third of the list.
 
-   Each row carries the WHOLE list, rotated to a different starting point,
-   rather than a third of it. Splitting 28 logos across three rows left
-   nine per row, so every logo came back around inside a single screen and
-   looked like a glitch. A full list per row is wider than any viewport,
-   so nothing visibly repeats; the rotation keeps the rows from marching
-   in lockstep.
+   Two earlier attempts were wrong in opposite ways. Splitting the list
+   three ways left nine logos per row, so each one came round again inside
+   a single screen. Giving every row the whole list fixed that but put the
+   same logo in all three rows at once, which reads as repetition just as
+   plainly, only vertically.
 
-   A short set does not scroll at all -- ten client names would still
-   repeat, so under fourteen items the block lays out static and centred. */
+   What makes a clean split work is tile width: at roughly 210px a row of
+   nine spans about 1900px, wider than any common viewport, so a logo never
+   reappears on screen in its own row and never appears in a second row at
+   all. Each row is doubled so the loop closes seamlessly.
+
+   A short set does not scroll at all -- ten client names would repeat
+   whatever the width -- so under fourteen items it lays out static. */
 const MARQUEE = items.length >= 14;
-const rotate = (arr: any[], n: number) => [...arr.slice(n), ...arr.slice(0, n)];
-const rows = MARQUEE
-  ? [0, 1, 2].map(i => {
-      const r = rotate(items, Math.floor((items.length / 3) * i));
-      return [...r, ...r];            // doubled so the loop is seamless
-    })
-  : [items];
+const ROWS = 3;
+const split: any[][] = Array.from({ length: ROWS }, () => []);
+items.forEach((it, i) => split[i % ROWS].push(it));
+const rows = MARQUEE ? split.map(r => [...r, ...r]) : [items];
 const withName = preset.nameWithLogo !== false;
 ---
 <section class:list={['sec','slim','lw', !withName && 'marks']}>
@@ -77,7 +77,7 @@ const withName = preset.nameWithLogo !== false;
     {rows.map((row, ri) => (
       <div class:list={['lwtrack', MARQUEE && ri % 2 === 1 && 'rev']}>
         {row.map((t: any, i: number) => (
-          <div class="lwtile" role={ri === 0 && i < items.length ? 'listitem' : 'presentation'} aria-hidden={!(ri === 0 && i < items.length)}>
+          <div class="lwtile" role={i < split[ri].length ? 'listitem' : 'presentation'} aria-hidden={i >= split[ri].length}>
             {t.logo && <img src={t.logo} alt={withName ? '' : t.name} height="26" loading="lazy" decoding="async" />}
             {(withName || !t.logo) && <span class="lwmark">{t.name}</span>}
           </div>

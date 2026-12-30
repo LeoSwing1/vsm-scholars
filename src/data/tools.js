@@ -27,15 +27,24 @@ export const TOOLS = [
   { name: 'Meta Ads Manager', slug: 'meta-ads',         courses: ['digital-marketing', 'graphic-design'] },
   { name: 'Meta Business Suite', slug: 'business-suite',courses: ['digital-marketing'] },
 
-  /* AI tools, named in the approved Elite module and the Digital Marketing
-     foundation programme. courses.js predates them. */
-  { name: 'ChatGPT',          slug: 'chatgpt',          courses: ['digital-marketing'] },
-  { name: 'Gemini',           slug: 'gemini',           courses: ['digital-marketing'] },
-  { name: 'Microsoft Copilot',slug: 'copilot',          courses: ['digital-marketing'] },
-  { name: 'Gamma',            slug: 'gamma',            courses: ['digital-marketing'] },
-  { name: 'Ideogram',         slug: 'ideogram',         courses: ['graphic-design'] },
-  { name: 'Picsart',          slug: 'picsart',          courses: ['graphic-design'] },
-  { name: 'ElevenLabs',       slug: 'elevenlabs',       courses: ['video-editing'] },
-  { name: 'Runway',           slug: 'runway',           courses: ['video-editing'] },
-  { name: 'Suno',             slug: 'suno',             courses: ['video-editing'] },
+  /* AI tools, exactly as listed on page 25 of the approved Elite module.
+     An earlier version of this list was read off the icons before the
+     written list arrived and named Ideogram, Picsart and Runway, none of
+     which are taught here. Go by the text, not the artwork. */
+  { name: 'ChatGPT',           slug: 'chatgpt',      courses: ['digital-marketing'] },
+  { name: 'Google Gemini',     slug: 'gemini',       courses: ['digital-marketing'] },
+  { name: 'Google Flow',       slug: 'google-flow',  courses: ['video-editing'] },
+  { name: 'Photopea',          slug: 'photopea',     courses: ['graphic-design'] },
+  { name: 'Perplexity AI',     slug: 'perplexity',   courses: ['digital-marketing'] },
+  { name: 'Gamma AI',          slug: 'gamma',        courses: ['digital-marketing'] },
+  { name: 'Suno AI',           slug: 'suno',         courses: ['video-editing'] },
+  { name: 'ElevenLabs',        slug: 'elevenlabs',   courses: ['video-editing'] },
+  { name: 'Photoroom',         slug: 'photoroom',    courses: ['graphic-design'] },
+  { name: 'Remove.bg',         slug: 'remove-bg',    courses: ['graphic-design'] },
+  { name: 'Microsoft Copilot', slug: 'copilot',      courses: ['digital-marketing'] },
+
+  /* Video editing software from the approved Advanced curriculum */
+  { name: 'DaVinci Resolve',   slug: 'davinci',      courses: ['video-editing'] },
+  { name: 'Blender',           slug: 'blender',      courses: ['video-editing'] },
+  { name: 'Adobe Audition',    slug: 'audition',     courses: ['video-editing'] },
 ];
