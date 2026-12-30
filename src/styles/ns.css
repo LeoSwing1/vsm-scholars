@@ -29,7 +29,12 @@ h2{font-size:clamp(25px,3.2vw,52px)}
    bright one is used explicitly where it sits                      */
 .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gd)}
 .hero .eyebrow,.phead .eyebrow,.cstrip .eyebrow,.band .eyebrow,.ftr .eyebrow,.revs .eyebrow,.wall .eyebrow,.spin .eyebrow{color:var(--g2)}
-.sec{padding:clamp(52px,6.4vw,128px) 0}
+/* Section rhythm. The old single value gave a four-item stat row the same
+   242px of air as a section with 900px of content, which read as empty at
+   wide viewports. Base is tighter, and thin rows get their own. */
+.sec{padding:clamp(44px,4.4vw,84px) 0}
+.sec.slim{padding:clamp(24px,2.3vw,42px) 0}
+.sec.slim .eyebrow{margin-bottom:14px}
 .sec.soft{background:var(--soft)}
 
 /* announcement + header */
