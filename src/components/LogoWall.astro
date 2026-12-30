@@ -53,9 +53,8 @@ const loop = [...items, ...items];   // duplicated so the marquee wraps seamless
     <div class="lwtrack">
       {loop.map((t, i) => (
         <div class="lwtile" role={i < items.length ? 'listitem' : 'presentation'} aria-hidden={i >= items.length}>
-          {t.logo
-            ? <img src={t.logo} alt={t.name} width="104" height="30" loading="lazy" decoding="async" />
-            : <span class="lwmark">{t.name}</span>}
+          {t.logo && <img src={t.logo} alt="" width="30" height="30" loading="lazy" decoding="async" />}
+          <span class="lwmark">{t.name}</span>
         </div>
       ))}
     </div>

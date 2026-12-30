@@ -26,4 +26,16 @@ export const TOOLS = [
   { name: 'Looker Studio',    slug: 'looker-studio',    courses: ['digital-marketing'] },
   { name: 'Meta Ads Manager', slug: 'meta-ads',         courses: ['digital-marketing', 'graphic-design'] },
   { name: 'Meta Business Suite', slug: 'business-suite',courses: ['digital-marketing'] },
+
+  /* AI tools, named in the approved Elite module and the Digital Marketing
+     foundation programme. courses.js predates them. */
+  { name: 'ChatGPT',          slug: 'chatgpt',          courses: ['digital-marketing'] },
+  { name: 'Gemini',           slug: 'gemini',           courses: ['digital-marketing'] },
+  { name: 'Microsoft Copilot',slug: 'copilot',          courses: ['digital-marketing'] },
+  { name: 'Gamma',            slug: 'gamma',            courses: ['digital-marketing'] },
+  { name: 'Ideogram',         slug: 'ideogram',         courses: ['graphic-design'] },
+  { name: 'Picsart',          slug: 'picsart',          courses: ['graphic-design'] },
+  { name: 'ElevenLabs',       slug: 'elevenlabs',       courses: ['video-editing'] },
+  { name: 'Runway',           slug: 'runway',           courses: ['video-editing'] },
+  { name: 'Suno',             slug: 'suno',             courses: ['video-editing'] },
 ];

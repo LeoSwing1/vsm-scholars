@@ -1032,3 +1032,10 @@ html:not(.js) #sp{display:none}
  .lwtrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
  .lwrail{mask-image:none;-webkit-mask-image:none}
 }
+
+/* a tile that has a real logo shows the mark beside the name: the name is
+   the part that states a fact, the mark is recognition */
+.lwtile{gap:11px;grid-auto-flow:column;align-items:center}
+.lwtile img{max-width:30px;max-height:30px;width:30px;height:30px;border-radius:7px;
+ filter:none;opacity:1;flex:0 0 auto}
+.lwtile:hover img{filter:none;opacity:1}
