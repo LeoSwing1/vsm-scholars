@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VSM Scholars">
+  <rect width="64" height="64" rx="14.08" fill="#0A9A4A"/>
+  <path d="M32 16.26 55.04 30.08 32 43.9 8.96 30.08Z" fill="#fff"/>
+  <path d="M19.56 34.69h24.88v13.82L32 54.04 19.56 48.51Z" fill="#fff"/>
+  <path d="M50.43 32.38v15.67" stroke="#E4952C" stroke-width="2.88" stroke-linecap="round"/>
+  <circle cx="50.43" cy="50.93" r="2.88" fill="#E4952C"/>
+</svg>
