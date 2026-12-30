@@ -16,6 +16,12 @@ const STATIC = {
     "priority": 1.0,
     "changefreq": "weekly"
   },
+  "/1-year-advanced-diploma/": {
+    "title": "1 Year Advanced Diploma in Meerut | VSM Scholars",
+    "description": "Digital Marketing, Graphic Design and Video Editing in one year-long programme at VSM Scholars, Meerut. 24 marketing modules, 20+ tools, taught on live client accounts.",
+    "priority": 0.9,
+    "changefreq": "monthly"
+  },
   "/about/": {
     "title": "About VSM Scholars | Digital Skills Institute in Meerut",
     "description": "VSM Scholars is a practical digital skills institute in Meerut, run inside VSM Marketing, a working digital agency. Learn from practitioners on live projects.",

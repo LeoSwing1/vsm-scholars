@@ -38,6 +38,7 @@ const path = Astro.url.pathname;
  <nav class="nav">
   <div><button aria-haspopup="true">Programs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
    <div class="drop">{COURSES.map((c)=>(<a href={`/courses/${c.slug}/`}><b>{c.name}</b><em>{c.modules.length} modules · live client work</em></a>))}
+    <a href="/1-year-advanced-diploma/"><b>1 Year Advanced Diploma</b><em>All three courses · 24 modules</em></a>
     <a href="/courses/"><b>All programs</b><em>Compare all three</em></a></div></div>
   <div><a href="/digital-marketing-institute-in-meerut/" class={path.includes('/institute')?'on':''}>Institute</a></div>
   <div><a href="/placements/" class={path.includes('/outcomes')?'on':''}>Outcomes</a></div>
@@ -61,6 +62,7 @@ const path = Astro.url.pathname;
  <nav class="mmnav">
   <p class="mmlabel">Programs</p>
   {COURSES.map((c)=>(<a href={`/courses/${c.slug}/`}>{c.name}<em>{c.modules.length} modules</em></a>))}
+  <a href="/1-year-advanced-diploma/">1 Year Advanced Diploma<em>All three · 24 modules</em></a>
   <a href="/courses/">All programs<em>Compare all {COURSES.length}</em></a>
   <p class="mmlabel">Institute</p>
   <a href="/digital-marketing-institute-in-meerut/">The institute</a>

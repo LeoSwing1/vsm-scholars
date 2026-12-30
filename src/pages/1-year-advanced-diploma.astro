@@ -1,0 +1,122 @@
+---
+import V2 from '../layouts/V2.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Reviews from '../components/Reviews.astro';
+import { DIPLOMA as D } from '../data/diploma.js';
+import { SITE, breadcrumb, PAGES } from '../config/site.js';
+import { courseVars } from '../config/course-colors.js';
+
+const path = '/1-year-advanced-diploma/';
+const meta = PAGES[path];
+const totalModules = D.phases.reduce((a, p) => a + p.modules.length, 0);
+
+const schema: unknown[] = [
+  breadcrumb(path, [['Programs', '/courses/'], [D.name, path]]),
+  {
+    '@type': 'Course',
+    name: D.name,
+    description: meta.description,
+    url: SITE.url + path,
+    provider: { '@id': SITE.url + '/#org' },
+    educationalLevel: 'Advanced',
+    timeRequired: 'P1Y',
+    teaches: D.tracks.map(t => t.name),
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'onsite',
+      location: { '@id': SITE.url + '/#org' },
+    },
+  },
+];
+---
+<V2 title={meta.title} description={meta.description} schema={schema}>
+
+<section class="phead"><div class="wrap">
+  <p class="eyebrow">Admissions open</p>
+  <h1>{D.name}</h1>
+  <p class="lede">{D.lede}</p>
+  <p class="dipline">{D.tagline}</p>
+  <div class="pheadcta">
+    <a class="btn p" href="/free-demo-class/">Book a free demo class</a>
+    <a class="btn o" href={`tel:${SITE.phone}`}>Call {SITE.phoneLabel}</a>
+  </div>
+</div></section>
+
+<section class="sec slim"><div class="wrap rvl">
+  <div class="dipstat">
+    {D.stats.map(s => (
+      <div class="dipstatc"><b>{s.n}</b><span>{s.l}</span></div>
+    ))}
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap rvl">
+  <p class="eyebrow">Three courses, one programme</p>
+  <h2>What the year covers</h2>
+  <div class="diptrack">
+    {D.tracks.map(t => (
+      <a class="diptc" href={`/courses/${t.slug}/`} style={courseVars(t.slug)}>
+        <i class="dipmeta">{t.meta}</i>
+        <b>{t.name}</b>
+        <span>{t.blurb}</span>
+      </a>
+    ))}
+  </div>
+</div></section>
+
+<section class="sec soft"><div class="wrap rvl">
+  <p class="eyebrow">Why this programme</p>
+  <h2>Six reasons it runs for a year</h2>
+  <ul class="dipwhy">
+    {D.why.map(w => <li>{w}</li>)}
+  </ul>
+</div></section>
+
+<section class="sec" id="modules"><div class="wrap rvl">
+  <p class="eyebrow">Elite Digital Marketing</p>
+  <h2>{totalModules} modules, in the order you learn them</h2>
+  <p class="lede">Four phases, six modules each — from funnels and Canva through to AI production and mock interviews.</p>
+
+  {D.phases.map(ph => (
+    <div class="dipph">
+      <div class="dipphh">
+        <span class="dipphid">{ph.id}</span>
+        <div>
+          <b>{ph.name}</b>
+          <i>{ph.range} · {ph.focus}</i>
+        </div>
+      </div>
+      <ol class="dipmod">
+        {ph.modules.map(([n, title, what]) => (
+          <li><span class="dipn">{n}</span><div><b>{title}</b><span>{what}</span></div></li>
+        ))}
+      </ol>
+    </div>
+  ))}
+
+  <div class="dipalso">
+    <b>Also included</b>
+    <div class="dipchips">{D.alsoIncluded.map(a => <span>{a}</span>)}</div>
+  </div>
+</div></section>
+
+<section class="sec soft"><div class="wrap rvl">
+  <p class="eyebrow">Career support</p>
+  <h2>What happens after the skills</h2>
+  <div class="dipchips big">{D.career.map(c => <span>{c}</span>)}</div>
+</div></section>
+
+<Reviews />
+
+<section class="sec" id="demo"><div class="wrap rvl">
+  <div class="split">
+    <div class="prose">
+      <p class="eyebrow">Free demo class</p>
+      <h2>Sit in one full class before you decide.</h2>
+      <p>Attend a live session, meet the trainers and see the client work the batch is on. Nothing to pay to book.</p>
+    </div>
+    <div class="sticky"><LeadForm heading="Apply for the diploma" sub="Pick a campus. The office calls back." /></div>
+  </div>
+</div></section>
+
+</V2>

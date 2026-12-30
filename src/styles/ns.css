@@ -1086,3 +1086,66 @@ html:not(.js) #sp{display:none}
  .lwrail.static::-webkit-scrollbar{display:none}
  .lwrail.static .lwtrack{flex-wrap:nowrap;width:max-content;justify-content:flex-start;padding-inline:16px}
 }
+
+/* ---------- 1 Year Advanced Diploma ----------
+   The flagship programme. Everything here scales against vw so the page
+   holds from 320px to an ultra-wide monitor without breakpoint jumps. */
+.dipline{margin:14px 0 0;font-weight:700;color:var(--g2);font-size:clamp(14px,1.4vw,17px)}
+.pheadcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,2.4vw,30px)}
+
+.dipstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:clamp(10px,1.2vw,18px)}
+.dipstatc{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--e1);
+ padding:clamp(18px,2vw,28px);text-align:center}
+.dipstatc b{display:block;font-family:var(--d);font-weight:800;letter-spacing:-.03em;
+ font-size:clamp(28px,3.6vw,48px);line-height:1;color:var(--ink)}
+.dipstatc span{display:block;margin-top:8px;font-size:clamp(12px,1.1vw,14px);color:var(--mut)}
+
+.diptrack{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:clamp(12px,1.4vw,20px);margin-top:clamp(20px,2.4vw,32px)}
+.diptc{display:block;position:relative;border:1px solid var(--line);border-radius:18px;background:#fff;
+ padding:clamp(20px,2.2vw,30px);box-shadow:var(--e1);overflow:hidden;
+ transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .26s ease}
+.diptc::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+.diptc:hover,.diptc:focus-visible{transform:translateY(-4px);box-shadow:var(--e2)}
+.dipmeta{display:block;font-style:normal;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+ font-weight:800;color:var(--cd);margin-bottom:10px}
+.diptc b{display:block;font-size:clamp(16px,1.6vw,21px);letter-spacing:-.02em;margin-bottom:8px}
+.diptc span{display:block;font-size:clamp(13.5px,1.25vw,15px);color:var(--mut);line-height:1.6}
+
+.dipwhy{list-style:none;padding:0;margin:clamp(18px,2vw,28px) 0 0;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(10px,1.2vw,16px)}
+.dipwhy li{position:relative;padding-left:32px;font-size:clamp(14px,1.3vw,16px);line-height:1.6}
+.dipwhy li::before{content:"";position:absolute;left:0;top:.42em;width:17px;height:17px;border-radius:50%;
+ background:var(--g) no-repeat center/10px 10px;
+ background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 7'/%3E%3C/svg%3E")}
+
+.dipph{margin-top:clamp(26px,3vw,44px)}
+.dipphh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.dipphid{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;
+ background:var(--g);color:#fff;font-family:var(--d);font-weight:800;font-size:15px;
+ box-shadow:0 8px 20px rgba(15,169,88,.22)}
+.dipphh b{display:block;font-size:clamp(16px,1.7vw,22px);letter-spacing:-.02em}
+.dipphh i{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:3px}
+
+.dipmod{list-style:none;padding:0;margin:0;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(8px,1vw,14px)}
+.dipmod li{display:flex;gap:14px;border:1px solid var(--line);border-radius:14px;background:#fff;
+ padding:clamp(14px,1.5vw,20px);box-shadow:var(--e1)}
+.dipn{flex:0 0 auto;font-family:var(--d);font-weight:800;font-size:13px;color:var(--gd);
+ background:var(--soft);border-radius:8px;padding:5px 9px;height:fit-content}
+.dipmod li b{display:block;font-size:clamp(14.5px,1.35vw,16.5px);line-height:1.35;margin-bottom:5px}
+.dipmod li span{display:block;font-size:clamp(13px,1.2vw,14.5px);color:var(--mut);line-height:1.55}
+
+.dipalso{margin-top:clamp(28px,3vw,44px);border:1px solid var(--line);border-radius:16px;
+ background:var(--soft);padding:clamp(18px,2vw,26px)}
+.dipalso b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--gd);margin-bottom:13px}
+.dipchips{display:flex;flex-wrap:wrap;gap:9px}
+.dipchips span{border:1px solid var(--line);border-radius:999px;background:#fff;
+ padding:8px 15px;font-size:clamp(12.5px,1.15vw,14px);font-weight:600;color:var(--ink)}
+.dipchips.big{margin-top:clamp(18px,2vw,26px)}
+.dipchips.big span{padding:11px 19px;font-size:clamp(13px,1.25vw,15px)}
+
+/* in-page anchors sit under the sticky header without this */
+#modules,#demo{scroll-margin-top:clamp(84px,9vh,112px)}
