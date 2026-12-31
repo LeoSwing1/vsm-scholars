@@ -22,6 +22,12 @@ const STATIC = {
     "priority": 0.9,
     "changefreq": "monthly"
   },
+  "/gallery/": {
+    "title": "Gallery | Inside the VSM Scholars campus, Meerut",
+    "description": "Photographs of the VSM Scholars campus in Meerut — classrooms, the computer lab, the counselling desk and the building. Our own photos, no stock.",
+    "priority": 0.6,
+    "changefreq": "monthly"
+  },
   "/about/": {
     "title": "About VSM Scholars | Digital Skills Institute in Meerut",
     "description": "VSM Scholars is a practical digital skills institute in Meerut, run inside VSM Marketing, a working digital agency. Learn from practitioners on live projects.",

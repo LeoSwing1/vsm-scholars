@@ -1,32 +1,74 @@
 ---
-/* Real photographs of the Meerut classroom. The site had none until now,
-   which for an institute is the single weakest thing it could lack.
+/* Real photographs of the Meerut campus, from the institute's own prospectus.
 
-   Shot from the back of the room, so no student's face is identifiable —
-   worth keeping that framing for anything added later. */
+   The three interior shots are framed from the back of the room, so no
+   student's face is identifiable — worth keeping that framing for anything
+   added later. The certificate-handover photos from the same set are
+   deliberately NOT here: the certificate in each one carries the student's
+   full name at a legible size, and a name on a page is that person's to give,
+   not ours to publish.
+
+   Variety matters more than volume here: the four interior shots that came
+   with the set were all the same room from the same end, so only one is the
+   lead and the rest of the grid goes elsewhere in the building -- the lab,
+   a trainer mid-task, the counselling desk.
+
+   The street shot earns its place more than any interior: an institute that
+   shows its own doorway is making a claim anyone in Meerut can walk up and
+   check. An earlier crop of it framed the neighbouring lender's boards and
+   cut VSM's own sign off the bottom, which is worth remembering — the whole
+   value of the photo is the green board being legible. */
 const files = import.meta.glob('../assets/campus/*.jpg', { eager: true, query: '?url', import: 'default' });
 const pick = (n: string) => Object.entries(files).find(([p]) => p.includes(n))?.[1] as string | undefined;
 
-const shots = [
-  { src: pick('classroom-wide'),  alt: 'A batch in session at the Meerut classroom, watching a live walkthrough on the main screen.', cap: 'Meerut campus \u2014 a batch mid-session' },
-  { src: pick('classroom-room'),  alt: 'Students at their desks during a digital marketing class in Meerut.', cap: 'Morning and evening batches, six days a week' },
-  { src: pick('classroom-close'), alt: 'Trainer walking a batch through work on screen at VSM Scholars, Meerut.', cap: 'Trainers who still ship client work' },
+const lead = {
+  src: pick('classroom-wide'),
+  alt: 'A batch in session at the Meerut campus, watching a live walkthrough on the main screen.',
+  cap: 'Meerut campus — a batch mid-session',
+};
+/* a six-column grid: the lead spans all six, the trio span two each and the
+   pair span three each, so every row fills exactly and nothing is left
+   stranded in a half-empty row */
+const trio = [
+  { src: pick('building'),  alt: 'The VSM Scholars signboard on Aakansha Tower, Mangal Pandey Nagar, Meerut.', cap: 'The campus from the street' },
+  { src: pick('lab-wide'),  alt: 'Students working at desktop machines in the VSM Scholars computer lab.', cap: 'Lab floor, machines in use' },
+  { src: pick('trainer'),   alt: 'A trainer working through a task with students at their laptops.', cap: 'One-to-one, on work that ships' },
 ].filter(s => s.src);
+const pair = [
+  { src: pick('classroom-room'),  alt: 'Students at their desks during a digital marketing class in Meerut.', cap: 'Morning and evening batches, six days a week' },
+  { src: pick('counselling'), alt: 'A counsellor going through a printed course sheet with two prospective students at the Meerut campus.', cap: 'Course counselling, before you enrol' },
+].filter(s => s.src);
+const any = (lead.src ? 1 : 0) + trio.length + pair.length;
 ---
-{shots.length > 0 && (
+{any > 0 && (
 <section class="sec cam">
   <div class="wrap rvl">
     <p class="eyebrow">Our campuses</p>
     <h2>Two campuses. One standard.</h2>
-    <p class="lede">Meerut and Noida run the same curriculum, the same live client accounts and the same trainers’ standard. Below is Meerut, mid-session — not a stock photo of somebody else’s campus.</p>
+    <p class="lede">Meerut and Noida run the same curriculum, the same live client accounts and the same trainers’ standard. Below is Meerut — not a stock photo of somebody else’s campus.</p>
   </div>
   <div class="wrap camgrid rvl">
-    {shots.map((s, i) => (
-      <figure class:list={['camfig', i === 0 && 'lead']}>
+    {lead.src && (
+      <figure class="camfig lead">
+        <img src={lead.src} alt={lead.alt} width="1400" height="1070" loading="lazy" decoding="async" />
+        <figcaption class="camcap">{lead.cap}</figcaption>
+      </figure>
+    )}
+    {trio.map(s => (
+      <figure class="camfig third">
         <img src={s.src} alt={s.alt} width="1400" height="1070" loading="lazy" decoding="async" />
         <figcaption class="camcap">{s.cap}</figcaption>
       </figure>
     ))}
+    {pair.map(s => (
+      <figure class="camfig half">
+        <img src={s.src} alt={s.alt} width="1400" height="1070" loading="lazy" decoding="async" />
+        <figcaption class="camcap">{s.cap}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="wrap camcta rvl">
+    <a class="btn o" href="/gallery/">See the full album</a>
   </div>
 </section>
 )}

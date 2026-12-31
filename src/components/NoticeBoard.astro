@@ -1,0 +1,43 @@
+---
+/* The notice board. Content lives in src/data/notices.js so posting a notice
+   never means touching markup.
+
+   Sorting: pinned first, then dated newest-first, then undated. Undated last
+   is deliberate — the standing notices are the fallback that keeps the board
+   from ever rendering empty, so anything genuinely new outranks them. */
+import { NOTICES } from '../data/notices.js';
+
+const rank = (n: any) => (n.pin ? 2 : n.date ? 1 : 0);
+const items = [...NOTICES].sort((a: any, b: any) => {
+  const r = rank(b) - rank(a);
+  if (r !== 0) return r;
+  if (a.date && b.date) return a.date < b.date ? 1 : -1;
+  return 0;
+});
+const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+{items.length > 0 && (
+<section class="sec ntcsec">
+  <div class="wrap rvl">
+    <p class="eyebrow">Notice board</p>
+    <h2>What’s on right now</h2>
+    <p class="lede">Admissions, batch timings and anything else worth knowing before you walk in.</p>
+  </div>
+  <div class="wrap ntcboard rvl">
+    {items.map((n: any) => {
+      const Tag = n.href ? 'a' : 'div';
+      return (
+        <Tag class:list={['ntc', n.pin && 'pinned']} {...(n.href ? { href: n.href } : {})}>
+          <div class="ntctop">
+            <span class="ntctag">{n.tag}</span>
+            {n.date && <time class="ntcdate" datetime={n.date}>{fmt(n.date)}</time>}
+            {n.pin && <span class="ntcpin" aria-label="Pinned notice">Pinned</span>}
+          </div>
+          <h3>{n.title}</h3>
+          {n.body && <p>{n.body}</p>}
+        </Tag>
+      );
+    })}
+  </div>
+</section>
+)}

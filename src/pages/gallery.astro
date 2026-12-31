@@ -1,0 +1,131 @@
+---
+import V2 from '../layouts/V2.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { PAGES, breadcrumb } from '../config/site.js';
+
+/* The album. Both photo folders feed it, so dropping a .jpg into either one
+   puts it on this page with no code change -- which is the point, since the
+   person adding photos later should not have to edit a component. */
+const camp = import.meta.glob('../assets/campus/*.jpg', { eager: true, query: '?url', import: 'default' });
+const gal  = import.meta.glob('../assets/gallery/*.jpg', { eager: true, query: '?url', import: 'default' });
+
+const CAPTION: Record<string, string> = {
+  'building': 'The Meerut campus from the street',
+  'classroom-wide': 'A batch mid-session',
+  'classroom-room': 'Morning and evening batches, six days a week',
+  'counselling': 'Course counselling, before you enrol',
+  'lab-wide': 'Lab floor, machines in use',
+  'trainer': 'One-to-one, on work that ships',
+  'batch-room': 'A batch at work in the classroom',
+  'class-laptops': 'Students working at their laptops during a session',
+  'desk-work': 'Working through a build at the desk',
+  'edit-station': 'An edit station, mid-project',
+  'lab-corridor': 'The lab, looking down the row of machines',
+  'lab-row': 'Students at the desktop machines',
+  'lab-session': 'A session running in the lab',
+  'students-front': 'Students at their laptops during class',
+};
+/* The street shot leads: it is the one photo a stranger can verify by walking
+   to the address, so it does more for trust than any interior. */
+const ORDER = ['building', 'classroom-wide', 'lab-corridor', 'counselling', 'trainer', 'lab-session',
+               'class-laptops', 'lab-wide', 'batch-room', 'students-front', 'lab-row', 'classroom-room',
+               'desk-work', 'edit-station'];
+
+const all = [...Object.entries(camp), ...Object.entries(gal)].map(([p, src]) => {
+  const slug = p.split('/').pop()!.replace('.jpg', '');
+  return { slug, src: src as string, cap: CAPTION[slug] || 'VSM Scholars campus' };
+});
+const photos = all.sort((a, b) => {
+  const ia = ORDER.indexOf(a.slug), ib = ORDER.indexOf(b.slug);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+
+const path = '/gallery/';
+const meta = PAGES[path];
+const schema: unknown[] = [
+  breadcrumb(path, [['Inside VSM Scholars', path]]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: 'VSM Scholars campus gallery',
+    description: 'Photographs of the VSM Scholars campus in Meerut — classrooms, the computer lab, counselling and the building itself.',
+    url: 'https://vsmscholars.com/gallery/',
+    numberOfItems: photos.length,
+  },
+];
+---
+<V2 title={meta.title} description={meta.description} schema={schema}>
+<section class="phead"><div class="wrap">
+ <p class="eyebrow">Gallery</p>
+ <h1>Inside VSM Scholars</h1>
+ <p class="lede">Photographs of the Meerut campus — the classroom, the lab, the counselling desk and the building itself. Every one of them is ours. None of it is stock.</p>
+ <div class="hcta"><a class="btn p" href="/free-demo-class/">Book a Free Demo</a><a class="btn o" href="/contact/">Visit the campus</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="albgrid rvl">
+  {photos.map((p, i) => (
+   <button class="albcell" type="button" data-alb={i} aria-label={`Open photo ${i + 1} of ${photos.length}: ${p.cap}`}>
+    <img src={p.src} alt={p.cap} width="1200" height="900" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+    <span class="albcap">{p.cap}</span>
+   </button>
+  ))}
+ </div>
+ <p class="albnote">{photos.length} photographs. Taken at the Meerut campus.</p>
+</div></section>
+
+<div class="albbox" id="albbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <button class="albclose" type="button" data-alb-close aria-label="Close viewer">&times;</button>
+ <button class="albnav prev" type="button" data-alb-prev aria-label="Previous photo">&#8249;</button>
+ <figure class="albfig">
+  <!-- no src until a photo is chosen: an empty src makes some browsers
+       re-request the page URL as if it were an image -->
+  <img id="albimg" alt="" />
+  <figcaption><span id="albtxt"></span> <em id="albnum"></em></figcaption>
+ </figure>
+ <button class="albnav next" type="button" data-alb-next aria-label="Next photo">&#8250;</button>
+</div>
+
+<section class="sec"><div class="wrap"><LeadForm heading="Come and see it yourself" sub="Book a free demo class and sit in on a real session." /></div></section>
+
+<script is:inline define:vars={{ PHOTOS: photos.map(p => ({ src: p.src, cap: p.cap })) }}>
+(function(){
+  var box=document.getElementById('albbox'); if(!box) return;
+  var img=document.getElementById('albimg'), txt=document.getElementById('albtxt'), num=document.getElementById('albnum');
+  var i=0, last=null;
+  function show(n){
+    i=(n+PHOTOS.length)%PHOTOS.length;
+    img.src=PHOTOS[i].src; img.alt=PHOTOS[i].cap;
+    txt.textContent=PHOTOS[i].cap; num.textContent=(i+1)+' / '+PHOTOS.length;
+  }
+  function open(n){
+    last=document.activeElement;
+    show(n); box.hidden=false; document.body.style.overflow='hidden';
+    box.querySelector('[data-alb-close]').focus();
+  }
+  function close(){
+    box.hidden=true; document.body.style.overflow='';
+    if(last && last.focus) last.focus();   // send focus back to the tile that opened it
+  }
+  document.querySelectorAll('[data-alb]').forEach(function(b){
+    b.addEventListener('click',function(){ open(+b.getAttribute('data-alb')); });
+  });
+  box.querySelector('[data-alb-close]').addEventListener('click',close);
+  box.querySelector('[data-alb-prev]').addEventListener('click',function(){ show(i-1); });
+  box.querySelector('[data-alb-next]').addEventListener('click',function(){ show(i+1); });
+  box.addEventListener('click',function(e){ if(e.target===box) close(); });
+  document.addEventListener('keydown',function(e){
+    if(box.hidden) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft') show(i-1);
+    else if(e.key==='ArrowRight') show(i+1);
+    else if(e.key==='Tab'){
+      // keep tabbing inside the dialog while it is open
+      var f=box.querySelectorAll('button'); var first=f[0], lastf=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); lastf.focus(); }
+      else if(!e.shiftKey && document.activeElement===lastf){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</V2>

@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import Shot from '../components/Shot.astro';
 import Reviews from '../components/Reviews.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { PAGES, breadcrumb } from '../config/site.js';
@@ -24,6 +25,7 @@ const schema: unknown[] = [breadcrumb(path, [['Free demo class', path]])];
  </div>
  <LeadForm />
 </div></section>
+<Shot name="classroom-wide" alt="A batch in session at the Meerut campus, watching a live walkthrough on the main screen." cap="A demo class is this room, this batch, on an ordinary day" />
 <Reviews />
 
 <section class="sec"><div class="wrap split">

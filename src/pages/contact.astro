@@ -1,5 +1,6 @@
 ---
 import V2 from '../layouts/V2.astro';
+import Shot from '../components/Shot.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { SITE, PAGES, breadcrumb } from '../config/site.js';
 import { LOCATIONS, PROOF } from '../config/proof.js';
@@ -13,6 +14,7 @@ const schema: unknown[] = [breadcrumb(path, [['Contact', path]])];
  <h1>Come and see it before you decide.</h1>
  <p class="lede">Walk in, call, or WhatsApp. Monday to Saturday at both campuses.</p>
 </div></section>
+<Shot name="building" alt="The VSM Scholars signboard on Aakansha Tower, Mangal Pandey Nagar, Meerut." cap="Mangal Pandey Nagar, Meerut — look for the green board" wide />
 
 <section class="sec soft"><div class="wrap rvl prose">
  <h2>Finding us</h2>

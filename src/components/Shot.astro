@@ -1,0 +1,25 @@
+---
+/* One captioned photograph, dropped into a page. Both photo folders are
+   searched, so a page can name any image in either without caring which.
+
+   Pages carry a photo for the same reason the home page does: an institute
+   that shows its own rooms is making a claim a visitor can check. Each one is
+   lazy and carries fixed dimensions, so adding photographs across the site
+   costs no layout shift. */
+interface Props { name: string; cap?: string; alt: string; wide?: boolean; }
+const { name, cap, alt, wide = false } = Astro.props;
+const camp = import.meta.glob('../assets/campus/*.jpg', { eager: true, query: '?url', import: 'default' });
+const gal  = import.meta.glob('../assets/gallery/*.jpg', { eager: true, query: '?url', import: 'default' });
+const hit = Object.entries({ ...camp, ...gal })
+  .find(([p]) => p.split('/').pop() === `${name}.jpg`)?.[1] as string | undefined;
+---
+{hit && (
+<section class="sec shotsec">
+  <div class="wrap rvl">
+    <figure class:list={['shot', wide && 'wide']}>
+      <img src={hit} alt={alt} width="1200" height="900" loading="lazy" decoding="async" />
+      {cap && <figcaption>{cap}</figcaption>}
+    </figure>
+  </div>
+</section>
+)}
