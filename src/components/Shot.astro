@@ -8,16 +8,22 @@
    costs no layout shift. */
 interface Props { name: string; cap?: string; alt: string; wide?: boolean; }
 const { name, cap, alt, wide = false } = Astro.props;
-const camp = import.meta.glob('../assets/campus/*.jpg', { eager: true, query: '?url', import: 'default' });
-const gal  = import.meta.glob('../assets/gallery/*.jpg', { eager: true, query: '?url', import: 'default' });
+/* No ?url: the default import carries the intrinsic size as well as the src,
+   which is what lets the cap below work. */
+const camp = import.meta.glob('../assets/campus/*.jpg', { eager: true, import: 'default' });
+const gal  = import.meta.glob('../assets/gallery/*.jpg', { eager: true, import: 'default' });
 const hit = Object.entries({ ...camp, ...gal })
-  .find(([p]) => p.split('/').pop() === `${name}.jpg`)?.[1] as string | undefined;
+  .find(([p]) => p.split('/').pop() === `${name}.jpg`)?.[1] as any;
 ---
 {hit && (
 <section class="sec shotsec">
   <div class="wrap rvl">
-    <figure class:list={['shot', wide && 'wide']}>
-      <img src={hit} alt={alt} width="1200" height="900" loading="lazy" decoding="async" />
+    {/* Capped at the file's own width. The street photograph is 675px wide --
+        all the source frame holds -- and stretching it across a 1400px column
+        asks the browser to invent the rest, which is what made it look soft.
+        Below its native width it fills the column as before. */}
+    <figure class:list={['shot', wide && 'wide']} style={`--iw:${hit.width}px`}>
+      <img src={hit.src} alt={alt} width={hit.width} height={hit.height} loading="lazy" decoding="async" />
       {cap && <figcaption>{cap}</figcaption>}
     </figure>
   </div>

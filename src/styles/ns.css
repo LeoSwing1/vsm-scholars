@@ -1343,7 +1343,8 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
 
 /* ---- A single page photograph ------------------------------------------- */
 .shotsec{padding-top:0}
-.shot{margin:0;border-radius:18px;overflow:hidden;position:relative;background:var(--soft);box-shadow:var(--e1)}
+.shot{margin:0 auto;border-radius:18px;overflow:hidden;position:relative;background:var(--soft);
+ box-shadow:var(--e1);max-width:min(100%,var(--iw,100%))}
 .shot img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:16/9}
 .shot.wide img{aspect-ratio:21/9}
 .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;
