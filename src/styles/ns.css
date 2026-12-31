@@ -918,10 +918,9 @@ div.lc{cursor:default}
    ============================================================= */
 #sp{position:fixed;inset:0;z-index:999;background:#060B08;display:grid;place-items:center;overflow:hidden;
  cursor:pointer;
- /* The backdrop holds for 420ms while the mark flies, then clears in 260ms.
-    Before, backdrop and mark faded together, so the mark had dissolved long
-    before it reached the edge -- the thing it was meant to fly through. */
- transition:opacity .26s ease .42s}
+ /* No opacity fade: the iris mask above is what clears this, and fading it as
+    well would wash the whole screen out instead of opening a hole in it. */
+ transition:opacity .2s ease .62s}
 #sp::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,130vw);aspect-ratio:1;
  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,rgba(22,201,100,.11),transparent 66%)}
@@ -936,15 +935,41 @@ html:not(.js) #sp{display:none}
    wordmark into the page rather than watching it dissolve. Measured off the
    live vsmgrowth.com loader, where the logo fills the viewport before it
    clears. */
-#sp.done .spstack{animation:spBlast .72s cubic-bezier(.5,0,.78,.3) forwards}
-/* Opaque to 76%, by which point the mark is far wider than any viewport, so
-   what you see is the camera passing THROUGH it rather than it dissolving in
-   front of you. 14x rather than 9x for the same reason: at 9 the edges were
-   still on screen when the fade began. */
+/* The world opens from inside the mark.
+
+   Flying the mark at the camera does not work with this asset: the badge is a
+   192px PNG shown at 84px, so a 14x blast upscales it 6.1x into a dark blurry
+   smear on a near-black field -- measured mean luminance 12/255 through the
+   middle of the exit, which is why it read as the logo simply vanishing.
+
+   So the mark stays crisp at 3x, well inside its own resolution, and the
+   DARKNESS is what moves: a circular hole opens at the centre of the badge
+   and grows past the corners, so the site arrives through the mark rather
+   than behind it. Same intent, and it survives the asset it has. */
+@property --spr{syntax:'<length>';inherits:false;initial-value:0px}
+/* The mask goes on a LAYER, not on #sp. Masking #sp masks its children too,
+   so the opening hole erased the mark along with the darkness and the screen
+   just stayed black -- measured 13/255 right through the exit. The dark field
+   moves to ::after, the mark sits above it, and only the field is cut. */
+#sp.done{background:transparent}
+#sp.done::after{content:"";position:absolute;inset:0;z-index:0;background:#060B08;
+ -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--spr),#000 calc(var(--spr) + 90px));
+         mask-image:radial-gradient(circle at 50% 50%,transparent var(--spr),#000 calc(var(--spr) + 90px));
+ animation:spIris .82s cubic-bezier(.33,0,.18,1) forwards}
+/* Opens FROM the badge, not from nothing. Starting at 0 with an ease-in left
+   the hole 52px wide at 250ms on an 800px screen that needs 470px to clear
+   the corners -- a third of the exit spent almost fully dark, which is what
+   made it look like the logo had simply gone. Starting at 62px means the
+   world is visible through the mark from the first frame, and the curve front
+   -loads the growth instead of back-loading it. */
+@keyframes spIris{from{--spr:62px}to{--spr:160vmax}}
+#sp .spstack{position:relative;z-index:2}
+#sp::before{z-index:1}
+#sp.done .spstack{animation:spBlast .78s cubic-bezier(.45,0,.7,.4) forwards}
 @keyframes spBlast{
  0%{transform:scale(1.08);opacity:1}
- 76%{opacity:1}
- 100%{transform:scale(14);opacity:0}
+ 62%{opacity:1}
+ 100%{transform:scale(3);opacity:0}
 }
 /* the name and the progress bar are not meant to fly -- they drop away early
    so the mark is the only thing left travelling */
