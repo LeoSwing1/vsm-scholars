@@ -573,7 +573,7 @@ div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
 .railnav button:disabled{opacity:.3;cursor:default}
 .railnav svg{width:18px;height:18px}
 .railtrack{display:flex;gap:16px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;
- scroll-behavior:smooth;padding:4px 0 14px;scrollbar-width:none;-ms-overflow-style:none}
+ padding:4px 0 14px;scrollbar-width:none;-ms-overflow-style:none}
 .railtrack::-webkit-scrollbar{display:none}
 .railtrack:focus-visible{outline:2px solid var(--g);outline-offset:4px;border-radius:14px}
 .rcard{flex:0 0 min(360px,82vw);scroll-snap-align:start;background:#fff;border:1px solid var(--line);

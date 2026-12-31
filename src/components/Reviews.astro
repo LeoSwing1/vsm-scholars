@@ -20,7 +20,12 @@ const loop = REVIEWS.length ? [...REVIEWS, ...REVIEWS] : [];
 
 {loop.length > 0 && (
 <div class="revrail" data-rail>
- <div class="revtrack">
+ <!-- data-rail-track is required by the shared rail script in V2.astro: it
+      does rail.querySelector('[data-rail-track]').children with no null guard.
+      This block only renders when REVIEWS has entries, which is why the
+      missing attribute has never thrown -- the moment a real review is added
+      it would have, on every page carrying this section. -->
+ <div class="revtrack" data-rail-track>
   {loop.map((r) => (
    <figure class="revcard">
     <div class="rstars" aria-label={`${r.stars} out of 5`}>{'★'.repeat(r.stars)}<em>{'★'.repeat(5 - r.stars)}</em></div>

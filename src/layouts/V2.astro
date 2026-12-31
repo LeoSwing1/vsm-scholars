@@ -431,9 +431,27 @@ const path = Astro.url.pathname;
   function step(){ return cards.length>1 ? cards[1].offsetLeft-cards[0].offsetLeft : track.clientWidth }
   function current(){ var s=track.scrollLeft, st=step();
    return Math.max(0,Math.min(cards.length-1,Math.round(s/st))) }
+  /* The slide used to be scrollTo({behavior:'smooth'}), whose duration the
+     browser owns -- around half a second in Chrome, with a long slow tail that
+     reads as sluggish on a carousel. Animating it here puts the duration under
+     our control: 300ms on an ease-out, so it starts quickly and settles rather
+     than drifting. Reduced motion still jumps straight there. */
+  var anim=0;
   function goTo(i,smooth){
    i=Math.max(0,Math.min(cards.length-1,i));
-   track.scrollTo({left:i*step(),behavior:smooth===false?'auto':'smooth'});
+   var to=i*step();
+   cancelAnimationFrame(anim);
+   if(smooth===false||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    track.scrollLeft=to; sync(); return;
+   }
+   var from=track.scrollLeft, d=to-from, t0=0, DUR=300;
+   if(!d) return;
+   anim=requestAnimationFrame(function run(t){
+    if(!t0)t0=t;
+    var k=Math.min(1,(t-t0)/DUR);
+    track.scrollLeft=from+d*(1-Math.pow(1-k,3));   // ease-out cubic
+    if(k<1) anim=requestAnimationFrame(run); else sync();
+   });
   }
   function sync(){
    var i=current();
@@ -458,7 +476,7 @@ const path = Astro.url.pathname;
     if(document.hidden)return;
     var i=current();
     goTo(i>=cards.length-1 ? 0 : i+1);
-   },4800);
+   },3600);
   }
   if('IntersectionObserver'in window){
    new IntersectionObserver(function(es){es.forEach(function(e){
