@@ -2,6 +2,12 @@
 import { COURSES } from '../data/courses.js';
 import { PROOF } from '../config/proof.js';
 import { courseVars } from '../config/course-colors.js';
+
+/* Each course has a banner built from its own accent and the marks of the
+   tools it teaches, so a card is identifiable before its title is read. */
+const banners = import.meta.glob('../assets/banners/*.jpg', { eager: true, import: 'default' });
+const bannerFor = (slug: string) =>
+  Object.entries(banners).find(([p]) => p.split('/').pop() === `${slug}.jpg`)?.[1] as any;
 ---
 <div class="rail" data-rail>
  <div class="railhead">
@@ -20,6 +26,12 @@ import { courseVars } from '../config/course-colors.js';
  <div class="railtrack" data-rail-track tabindex="0" role="region" aria-label="Courses, scroll sideways">
   {COURSES.map((c, i) => (
    <article class="rcard" data-i={i} style={courseVars(c.slug)}>
+    {bannerFor(c.slug) && (
+     <span class="rbn">
+      <img src={bannerFor(c.slug).src} alt="" width={bannerFor(c.slug).width} height={bannerFor(c.slug).height}
+           loading="lazy" decoding="async" />
+     </span>
+    )}
     <div class="rtop">
      <span class="rnum">{String(i + 1).padStart(2, '0')}</span>
      <span class="rrate"><b>{PROOF.googleRating}</b><i>★</i></span>

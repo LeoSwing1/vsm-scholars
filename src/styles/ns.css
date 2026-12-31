@@ -396,79 +396,41 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
    white face sits on ::after and carries the arrow as a background image,
    which is what frees ::before for the spinning layer.
    ============================================================ */
-.lc{position:relative;display:block;border:0;border-radius:16px;isolation:isolate;
- padding:22px 48px 22px 22px;overflow:hidden;background:transparent;
- box-shadow:var(--e1);
- transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .28s cubic-bezier(.2,.7,.3,1)}
-
-/* the spinning RGB disc; clipped by the card, so only the rim is ever seen */
-.lc::before{content:"";position:absolute;top:50%;left:50%;width:200%;aspect-ratio:1;z-index:0;
- will-change:transform;
- background:conic-gradient(
-   rgb(15,169,88),rgb(64,160,255),rgb(255,70,70),
-   rgb(22,201,100),rgb(40,110,200),rgb(200,45,45),rgb(15,169,88));
- animation:lcspin 11s linear infinite}
-
-/* the white face, inset by the ring width, carrying the arrow */
-.lc::after{content:"";position:absolute;inset:2.5px;z-index:1;border-radius:13.5px;
- background:#fff;transition:background-color .24s ease}
-a.lc::after{background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23F0F6F2'/%3E%3Cg fill='none' stroke='%230A7B3F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 13h11M14.5 9l4 4-4 4'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 15px center;
- transition:background-position .26s cubic-bezier(.2,.8,.3,1),background-color .24s ease}
-.lc>*{position:relative;z-index:2}
-
+/* ---- Link card: banner, category, title, meta, arrow --------------------
+   The previous version was an animated RGB ring around an otherwise empty
+   white box. The ring was the only design in it, so every card looked the
+   same, and the arrow floated mid-right where it collided with any title that
+   wrapped to two lines. The banner carries the colour now and says what the
+   card is about before a word of it is read, which is what the ring never
+   did. */
+.lc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);
+ border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--e1);
+ text-decoration:none;color:inherit;
+ transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .28s cubic-bezier(.2,.7,.3,1),
+  border-color .24s ease}
+.lcbn{display:block;position:relative;overflow:hidden;background:var(--soft);flex:0 0 auto}
+.lcbn img{display:block;width:100%;height:auto;aspect-ratio:880/300;object-fit:cover;
+ transition:transform .4s cubic-bezier(.2,.7,.3,1)}
+.lcbd{display:flex;flex-direction:column;flex:1;padding:16px 18px 15px}
+.lc .lcm{display:block;font-style:normal;font-family:var(--d);font-size:10.5px;letter-spacing:.11em;
+ text-transform:uppercase;font-weight:800;color:var(--gd);margin-bottom:7px}
+.lc b{display:block;font-family:var(--d);font-size:16px;line-height:1.28;letter-spacing:-.012em}
+.lcft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:13px}
+.lcsub{font-size:12.5px;color:var(--mut);line-height:1.45}
+.lcar{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;
+ display:grid;place-items:center;flex:0 0 auto;color:var(--ink);
+ transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .22s ease}
+.lcar svg{width:13px;height:13px}
 a.lc:hover,a.lc:focus-visible{transform:translateY(-4px);
- box-shadow:0 18px 42px rgba(15,169,88,.20),0 8px 20px rgba(40,110,200,.14),var(--e2)}
-a.lc:hover::before,a.lc:focus-visible::before{animation-duration:2.6s}
-a.lc:hover::after,a.lc:focus-visible::after{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23D9F0E3'/%3E%3Cg fill='none' stroke='%230A7B3F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 13h11M14.5 9l4 4-4 4'/%3E%3C/g%3E%3C/svg%3E");background-position:right 11px center}
-
-@keyframes lcspin{
- from{transform:translate(-50%,-50%) rotate(0turn)}
- to{transform:translate(-50%,-50%) rotate(1turn)}
-}
-
-/* Direction alternates card to card, so the light runs left-to-right on one
-   and right-to-left on its neighbour instead of the whole grid turning as one
-   piece. The columns are threes, so alternating on an even/odd count never
-   lines up the same way twice in a row -- it reads as weaving across the grid
-   rather than as a stripe.
-
-   The periods are deliberately not multiples of each other. At a shared 11s
-   every card returns to its start together and the wall pulses in step, which
-   is the thing that makes an effect look cheap; co-prime-ish durations drift
-   apart and never visibly resync. Hover still overrides duration (higher
-   specificity) so a hovered card speeds up and keeps its own direction. */
-.lc:nth-child(even)::before{animation-direction:reverse}
-.lc:nth-child(3n+1)::before{animation-duration:11s}
-.lc:nth-child(3n+2)::before{animation-duration:13s}
-.lc:nth-child(3n+3)::before{animation-duration:9s}
+ border-color:color-mix(in srgb,var(--g) 36%,var(--line));
+ box-shadow:0 18px 40px rgba(10,30,20,.14),var(--e2)}
+a.lc:hover .lcbn img,a.lc:focus-visible .lcbn img{transform:scale(1.06)}
+a.lc:hover .lcar,a.lc:focus-visible .lcar{background:var(--g);border-color:var(--g);color:#fff;transform:translateX(3px)}
+a.lc:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+div.lc{cursor:default}
 @media(prefers-reduced-motion:reduce){
- .lc::before{animation:none}
- a.lc:hover,a.lc:focus-visible{transform:none}
-}
-
-/* the symbol */
-.lc .lcic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:13px;
- background:var(--soft);border:1px solid var(--line);color:var(--gd);
- transition:background-color .24s ease,border-color .24s ease,color .24s ease}
-.lc .lcic svg{width:17px;height:17px}
-a.lc:hover .lcic{background:#DFF3E7;border-color:color-mix(in srgb,var(--g) 40%,var(--line));color:var(--g)}
-/* The card is a column with the sub-line pushed to the bottom, so a title
-   that wraps to two lines grows upward into its own card instead of shoving
-   its sub-line down past the sub-lines beside it. Across a row every sub now
-   sits on one baseline whatever the titles do. */
-.lc{display:flex;flex-direction:column}
-.lc .lcic{flex:0 0 auto}
-.lc b{display:block;font-size:15.5px;line-height:1.3}
-/* :not(.lcic) matters -- the icon is a span too, and without it the icon
-   itself was taking the auto margin */
-.lc>span:not(.lcic){margin-top:auto;padding-top:5px}
-.lc span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.5}
-.lc .lcm{display:block;font-style:normal;margin-top:10px;font-size:11px;letter-spacing:.1em;
- text-transform:uppercase;font-weight:800;color:var(--gd)}
-div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
-@media(prefers-reduced-motion:reduce){
- .lc,a.lc::before,a.lc::after,.lc .lcic{transition:none}
- a.lc:hover{transform:none}
+ .lc,.lcbn img,.lcar{transition:none}
+ a.lc:hover,a.lc:hover .lcbn img,a.lc:hover .lcar{transform:none}
 }
 
 .ghint{margin-top:10px;font-size:12.5px;color:var(--mut);background:var(--soft);
@@ -618,7 +580,19 @@ div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
 .railtrack:focus-visible{outline:2px solid var(--g);outline-offset:4px;border-radius:14px}
 .rcard{flex:0 0 min(360px,82vw);scroll-snap-align:start;background:#fff;border:1px solid var(--line);
  border-radius:18px;padding:24px;display:flex;flex-direction:column;transition:.18s}
-.rcard:hover{border-color:var(--g);box-shadow:0 14px 38px rgba(15,169,88,.1)}
+
+
+/* The course banner sits above the card's own padding, full bleed to the
+   rounded corners. The card has a coloured top rule already; the banner
+   replaces it rather than stacking a second colour band on top of it. */
+/* -24px pulls the banner out through the card's own 24px padding so it meets
+   the border on three sides; the 4px colour rule sits directly above it. */
+.rbn{display:block;margin:-24px -24px 18px;overflow:hidden;background:var(--soft);
+ border-radius:17px 17px 0 0}
+.rbn img{display:block;width:100%;height:auto;aspect-ratio:880/300;object-fit:cover;
+ transition:transform .4s cubic-bezier(.2,.7,.3,1)}
+.rcard:hover .rbn img{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){.rbn img,.rcard:hover .rbn img{transition:none;transform:none}}.rcard:hover{border-color:var(--g);box-shadow:0 14px 38px rgba(15,169,88,.1)}
 .rtop{display:flex;align-items:center;justify-content:space-between}
 .rnum{font-family:var(--d);font-size:12px;letter-spacing:.14em;color:var(--g);font-weight:700}
 .rrate{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mut)}
@@ -1409,29 +1383,21 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
 }
 
 
-/* ---- Compact link cards on phones ---------------------------------------
-   This block is at the END of the file deliberately. Written higher up it
-   lost every property to the unqualified .lc rules further down: media
-   queries add no specificity, so a later rule at equal specificity wins
-   whatever the viewport. The symptom was a computed 15.5px title and 22px
-   padding on a 390px screen while the stylesheet plainly asked for 13px and
-   15px. The same trap swallowed three rounds of "make the logos bigger".
-
-   Two columns alone was not enough either: at desktop type a 39-character
-   title in a 170px column wraps to five lines, and because the rows are
-   equal height by design, the single longest title was setting the height of
-   all eleven cards. Hence the smaller type AND the three-line clamp. The
-   full title stays in the DOM for search engines and screen readers. */
+/* ---- Link cards on phones ----------------------------------------------
+   At the END of the file deliberately: media queries add no specificity, so a
+   later unqualified .lc rule wins whatever the viewport. Written higher up,
+   this computed 16px type on a 390px screen while plainly asking for 13.5px. */
 @media(max-width:620px){
  .lgrid{gap:10px}
- .lc{padding:15px 36px 15px 15px;border-radius:14px}
- .lc::after{inset:2px;border-radius:12px}
- a.lc::after{background-position:right 10px center;background-size:20px 20px}
- .lc .lcic{width:26px;height:26px;border-radius:8px;margin-bottom:9px}
- .lc .lcic svg{width:14px;height:14px}
- .lc b{font-size:13px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:3;
+ .lcbd{padding:12px 13px 12px}
+ .lc b{font-size:13.5px;line-height:1.27;display:-webkit-box;-webkit-line-clamp:3;
   -webkit-box-orient:vertical;overflow:hidden}
- .lc span:not(.lcic){font-size:11.5px;margin-top:4px;line-height:1.42}
+ .lcsub{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+ .lcft{padding-top:10px;gap:8px}
+ .lcar{width:24px;height:24px}
+ .lcar svg{width:11px;height:11px}
+ .lc .lcm{font-size:9.5px;margin-bottom:5px}
 }
 @media(max-width:339px){
  .lgrid{grid-template-columns:1fr}
