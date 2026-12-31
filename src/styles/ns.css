@@ -1316,3 +1316,16 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
  .shot img,.shot.wide img{aspect-ratio:4/3}
  .shot figcaption{font-size:12.5px;padding:28px 13px 11px}
 }
+
+/* ---- A single-line logo marquee ----------------------------------------- */
+/* One row carries the whole set, so each mark can be larger than it could be
+   in a stack of three and still keep the section short. No names: the row is
+   read as a texture of recognisable marks, not as a list to be parsed. */
+.lw.oneline .lwtile{min-width:auto;height:clamp(56px,5.6vw,84px);padding:0 clamp(18px,2.4vw,42px)}
+.lw.oneline .lwtile img{height:clamp(34px,3.6vw,52px);max-width:clamp(100px,11vw,160px);
+ mix-blend-mode:normal;filter:saturate(.96)}
+.lw.oneline .lwtile:hover img{filter:none}
+@media(max-width:760px){
+ .lw.oneline .lwtile{height:52px;padding:0 15px}
+ .lw.oneline .lwtile img{height:30px;max-width:92px}
+}

@@ -17,7 +17,9 @@ const PRESET = {
     heading: 'The tools the work actually runs on',
     sub: 'Every one of these is used inside a course, on live client work — not listed to pad a syllabus.',
     source: TOOLS,
-    nameWithLogo: true,
+    nameWithLogo: false,
+    rows: 1,
+    logosOnly: true,
   },
   clients: {
     eyebrow: 'Live client work',
@@ -63,21 +65,25 @@ const items = preset.source.map((t: any) => ({ ...t, logo: logoFor(t.slug) }));
 
    A short set does not scroll at all -- ten client names would repeat
    whatever the width -- so under fourteen items it lays out static. */
-const MARQUEE = items.length >= 14;
-const ROWS = 3;
+/* A logos-only wall drops anything without a mark rather than falling back to
+   the name. Two tool names in a row of pictures read as gaps, not as entries. */
+const shown = preset.logosOnly ? items.filter((t: any) => t.logo) : items;
+
+const MARQUEE = shown.length >= 14;
+const ROWS = preset.rows ?? 3;
 const split: any[][] = Array.from({ length: ROWS }, () => []);
-items.forEach((it, i) => split[i % ROWS].push(it));
-const rows = MARQUEE ? split.map(r => [...r, ...r]) : [items];
+shown.forEach((it, i) => split[i % ROWS].push(it));
+const rows = MARQUEE ? split.map(r => [...r, ...r]) : [shown];
 const withName = preset.nameWithLogo !== false;
 ---
-<section class:list={['sec','slim','lw', !withName && 'marks']}>
+<section class:list={['sec','slim','lw', !withName && 'marks', ROWS === 1 && 'oneline']}>
   <div class="wrap rvl lwhead">
     <p class="eyebrow">{eyebrow}</p>
     <h2>{heading}</h2>
     <p>{sub}</p>
   </div>
 
-  <div class:list={['lwrail', !MARQUEE && 'static']} role="list" aria-label={set === 'partners' ? `${items.length} placement partners` : set === 'clients' ? `${items.length} client accounts students work on` : `${items.length} tools taught across the courses`}>
+  <div class:list={['lwrail', !MARQUEE && 'static']} role="list" aria-label={set === 'partners' ? `${items.length} placement partners` : set === 'clients' ? `${items.length} client accounts students work on` : `${shown.length} tools taught across the courses`}>
     {rows.map((row, ri) => (
       <div class:list={['lwtrack', MARQUEE && ri % 2 === 1 && 'rev']}>
         {row.map((t: any, i: number) => (
