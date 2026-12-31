@@ -401,6 +401,22 @@ a.lc:hover::after,a.lc:focus-visible::after{background-image:url("data:image/svg
  from{transform:translate(-50%,-50%) rotate(0turn)}
  to{transform:translate(-50%,-50%) rotate(1turn)}
 }
+
+/* Direction alternates card to card, so the light runs left-to-right on one
+   and right-to-left on its neighbour instead of the whole grid turning as one
+   piece. The columns are threes, so alternating on an even/odd count never
+   lines up the same way twice in a row -- it reads as weaving across the grid
+   rather than as a stripe.
+
+   The periods are deliberately not multiples of each other. At a shared 11s
+   every card returns to its start together and the wall pulses in step, which
+   is the thing that makes an effect look cheap; co-prime-ish durations drift
+   apart and never visibly resync. Hover still overrides duration (higher
+   specificity) so a hovered card speeds up and keeps its own direction. */
+.lc:nth-child(even)::before{animation-direction:reverse}
+.lc:nth-child(3n+1)::before{animation-duration:11s}
+.lc:nth-child(3n+2)::before{animation-duration:13s}
+.lc:nth-child(3n+3)::before{animation-duration:9s}
 @media(prefers-reduced-motion:reduce){
  .lc::before{animation:none}
  a.lc:hover,a.lc:focus-visible{transform:none}
@@ -1034,7 +1050,7 @@ html:not(.js) #sp{display:none}
  mix-blend-mode:multiply}
 .lwtile:hover img{filter:none;transform:scale(1.05)}
 .lwmark{font-family:var(--d);font-weight:700;font-size:clamp(14px,1.35vw,19px);letter-spacing:-.01em;color:var(--ink);
- white-space:nowrap;opacity:.84}
+ white-space:nowrap;opacity:.84;transition:opacity .2s ease,color .2s ease}
 .lwtile:hover .lwmark{opacity:1;color:var(--gd)}
 @keyframes lwscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -1049,17 +1065,24 @@ html:not(.js) #sp{display:none}
  .lwtrack{animation:none}
  .lwrail{mask-image:none;-webkit-mask-image:none;overflow-x:auto}
 }
-.lwmark{font-family:var(--d);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);
- white-space:nowrap;opacity:.82;transition:opacity .2s ease,color .2s ease}
-.lwtile:hover .lwmark{opacity:1;color:var(--gd)}
-@keyframes lwscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* The partner wall carries NO logos, by design. The marks exist only as
+   photographs of the institute's printed banner -- shot on cloth, tilted,
+   each with its own white balance and some with the panel behind them.
+   Rescaled to a web tile they read as scans, not as logos, and the smallest
+   of them (OMEGAPROGRAMMER at 17px of ink) had its letterforms merged in the
+   photograph itself, so no amount of sharpening could recover them. None of
+   the 28 exists in any vector icon set either.
+
+   So the names are set as type instead. A partner's actual mark needs their
+   sign-off before it goes on a page making a hiring claim, which is the rule
+   this file started with. Set properly, a wordmark wall also reads as a
+   deliberate choice; a wall of scans just reads as a cheap site. */
+.lw.marks .lwtile{min-width:clamp(172px,17vw,268px);height:clamp(54px,5vw,74px)}
+.lw.marks .lwmark{font-size:clamp(17px,1.9vw,27px);font-weight:650;letter-spacing:-.02em;
+ opacity:.9;color:var(--ink)}
 @media(max-width:760px){
- .lwtile{height:62px;min-width:138px;padding:0 18px}
- .lwmark{font-size:13.5px}
-}
-@media(prefers-reduced-motion:reduce){
- .lwtrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
- .lwrail{mask-image:none;-webkit-mask-image:none}
+ .lw.marks .lwmark{font-size:16px}
+ .lw.marks .lwtile{padding:0 14px}
 }
 
 /* A tile that has a real logo shows the mark beside the name: the name is
