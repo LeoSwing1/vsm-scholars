@@ -277,7 +277,15 @@ const path = Astro.url.pathname;
  /* ---- splash ---- */
  var sp=document.getElementById('sp'),b=document.getElementById('spb'),t=document.getElementById('spp'),
      p=0,done=false;
- function wipe(){ if(sp){sp.classList.add('done'); setTimeout(function(){sp.remove()},820)} }
+ function wipe(){
+  if(!sp) return;
+  sp.classList.add('done');
+  /* the page's own settle starts with the flight, not after it, so the two
+     are one move rather than two */
+  document.documentElement.classList.add('spin-land');
+  setTimeout(function(){ document.documentElement.classList.remove('spin-land'); }, 700);
+  setTimeout(function(){ sp.remove(); }, 1000);   /* 720ms flight + 260ms clear */
+ }
 
  {
   /* The number follows what has actually happened: parsing, then fonts,
