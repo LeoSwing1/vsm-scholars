@@ -41,3 +41,14 @@ const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN',
   </div>
 </section>
 )}
+
+<script is:inline>
+(function(){
+  document.querySelectorAll('a.ntc').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.VSM&&window.VSM.track)
+        window.VSM.track('notice_click',{notice:(a.querySelector('h3')||{}).textContent||''});
+    });
+  });
+})();
+</script>

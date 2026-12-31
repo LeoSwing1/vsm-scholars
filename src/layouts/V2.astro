@@ -3,6 +3,7 @@ import '../styles/ns.css';
 import Head from '../components/Head.astro';
 import { SITE } from '../config/site.js';
 import ToolStrip from '../components/ToolStrip.astro';
+import Popup from '../components/Popup.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF, LOCATIONS } from '../config/proof.js';
 const { title, description, schema = [], noindex = false } = Astro.props;
@@ -84,6 +85,8 @@ const path = Astro.url.pathname;
 </div>
 
 <main><slot /></main>
+
+<Popup />
 
 
 <section class="cstrip">
@@ -421,6 +424,44 @@ const path = Astro.url.pathname;
  addEventListener('hashchange',function(){setTimeout(catchUp,60)});
  catchUp();
  setTimeout(function(){rv.forEach(function(e){e.classList.add('in')})},2600);
+
+ /* ---- cards tilt toward the pointer ----
+    One listener on the grid rather than one per card, and the write is
+    deferred to the next frame: a pointermove can fire well above 60Hz, and
+    setting a transform on every one of them is work thrown away before it
+    paints. Skipped entirely where there is no hover or motion is reduced. */
+ (function(){
+  if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var MAX=7, pending=null;
+  document.querySelectorAll('.lgrid').forEach(function(grid){
+   grid.addEventListener('pointermove',function(e){
+    var card=e.target.closest('.lc'); if(!card||!grid.contains(card))return;
+    if(pending)return;
+    pending=requestAnimationFrame(function(){
+     pending=null;
+     var b=card.getBoundingClientRect();
+     var px=(e.clientX-b.left)/b.width-0.5, py=(e.clientY-b.top)/b.height-0.5;
+     card.style.setProperty('--ry',(px*MAX).toFixed(2)+'deg');
+     card.style.setProperty('--rx',(-py*MAX).toFixed(2)+'deg');
+     card.classList.add('tilting');
+    });
+   },{passive:true});
+   grid.addEventListener('pointerleave',function(){
+    grid.querySelectorAll('.lc').forEach(function(c){
+     c.style.setProperty('--ry','0deg'); c.style.setProperty('--rx','0deg');
+     c.classList.remove('tilting');
+    });
+   },{passive:true});
+   /* leaving one card for another must reset the one being left, or it keeps
+      whatever angle it had when the pointer crossed the gap */
+   grid.addEventListener('pointerout',function(e){
+    var from=e.target.closest('.lc');
+    if(from&&!from.contains(e.relatedTarget)){
+     from.style.setProperty('--ry','0deg'); from.style.setProperty('--rx','0deg');
+    }
+   },{passive:true});
+  });
+ })();
 
  /* ---- course rail: arrows, dots, auto-advance ---- */
  document.querySelectorAll('[data-rail]').forEach(function(rail){

@@ -101,6 +101,7 @@ const schema: unknown[] = [
   function open(n){
     last=document.activeElement;
     show(n); box.hidden=false; document.body.style.overflow='hidden';
+    if(window.VSM&&window.VSM.track) window.VSM.track('gallery_open',{photo:PHOTOS[i].cap});
     box.querySelector('[data-alb-close]').focus();
   }
   function close(){

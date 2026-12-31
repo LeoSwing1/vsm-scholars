@@ -1,0 +1,96 @@
+---
+/* A single lead popup, shown at most once per visitor per session.
+
+   Popups earn their reputation by firing instantly, repeatedly, and on people
+   who were already converting. The rules here are the opposite of that:
+
+     - never before 25 seconds, so it cannot interrupt someone still reading
+     - never on /free-demo-class/, /contact/ or /admissions/ -- a popup asking
+       you to book a demo on the page where you are already booking one is an
+       obstacle, not an offer
+     - never for someone who has already sent a lead from this browser
+     - once per session, dismissed is dismissed
+     - exit intent on desktop only; on a phone the pointer never leaves the
+       window, so the trigger there is dwell plus scroll depth instead
+
+   Anyone who closes it gets a quieter route to the same thing: the call and
+   WhatsApp bar is always on the page. */
+import { PROOF } from '../config/proof.js';
+const wa = (PROOF.phone || '+917668072336').replace(/[^0-9]/g, '');
+---
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popt">
+  <div class="popcard">
+    <button class="popx" type="button" data-pop-close aria-label="Close">&times;</button>
+    <p class="eyebrow">Free demo class</p>
+    <h3 id="popt">Sit in a real class before you decide.</h3>
+    <p class="popsub">No fee and no commitment — you watch a live session with a running batch, ask the trainer whatever you want, and leave.</p>
+    <div class="popcta">
+      <a class="btn p" href="/free-demo-class/" data-pop-go>Book a free demo</a>
+      <a class="btn o" href={`https://wa.me/${wa}`} target="_blank" rel="noopener" data-pop-wa>WhatsApp us</a>
+    </div>
+    <button class="poplater" type="button" data-pop-close>Not right now</button>
+  </div>
+</div>
+
+<script is:inline>
+(function(){
+  var el=document.getElementById('pop'); if(!el) return;
+  var path=location.pathname;
+  /* pages where the popup would be in the way of the thing it asks for */
+  if(/^\/(free-demo-class|contact|admissions)\//.test(path)) return;
+  try{
+    if(sessionStorage.getItem('pop.seen')) return;
+    if(localStorage.getItem('lead.sent')) return;      // already a lead, leave them alone
+  }catch(e){}
+
+  var shown=false, armed=false, maxScroll=0, last=null;
+  setTimeout(function(){ armed=true; }, 25000);        // nothing can fire before this
+
+  function show(why){
+    if(shown||!armed) return;
+    shown=true;
+    try{ sessionStorage.setItem('pop.seen','1'); }catch(e){}
+    last=document.activeElement;
+    el.hidden=false; document.body.style.overflow='hidden';
+    el.querySelector('[data-pop-close]').focus();
+    if(window.VSM&&window.VSM.track) window.VSM.track('popup_shown',{trigger:why});
+  }
+  function hide(){
+    el.hidden=true; document.body.style.overflow='';
+    if(last&&last.focus) last.focus();
+  }
+
+  /* desktop: the pointer leaving through the top of the window */
+  document.addEventListener('mouseout',function(e){
+    if(e.relatedTarget||e.clientY>6) return;
+    if(matchMedia('(hover:none)').matches) return;
+    show('exit');
+  });
+  /* phone: dwell plus having read most of the page */
+  addEventListener('scroll',function(){
+    var h=document.documentElement;
+    var p=(h.scrollTop+innerHeight)/Math.max(h.scrollHeight,1);
+    if(p>maxScroll) maxScroll=p;
+    if(maxScroll>0.62) show('scroll');
+  },{passive:true});
+
+  el.addEventListener('click',function(e){
+    if(e.target===el||e.target.closest('[data-pop-close]')) hide();
+  });
+  document.addEventListener('keydown',function(e){
+    if(el.hidden) return;
+    if(e.key==='Escape') hide();
+    else if(e.key==='Tab'){
+      var f=el.querySelectorAll('button,a[href]'), a=f[0], z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+    }
+  });
+  el.querySelector('[data-pop-go]').addEventListener('click',function(){
+    if(window.VSM&&window.VSM.track) window.VSM.track('popup_cta',{to:'demo'});
+  });
+  el.querySelector('[data-pop-wa]').addEventListener('click',function(){
+    if(window.VSM&&window.VSM.track) window.VSM.track('popup_cta',{to:'whatsapp'});
+  });
+})();
+</script>

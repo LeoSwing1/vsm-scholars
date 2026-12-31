@@ -259,6 +259,8 @@ function send(f,t0){
  }catch(e){}}
  /* 2. open WhatsApp inside the same gesture, so no popup blocker can eat it */
  var opened=null;try{opened=w.open(waLink(text),'_blank','noopener');}catch(e){}
+ /* remembered so the lead popup never asks again on this browser */
+ try{localStorage.setItem('lead.sent','1');}catch(e){}
  track('generate_lead',{course:course||'not set',batch:batch||'not set',page:location.pathname});
  note(f,'Thanks '+name.split(' ')[0]+'. '+(opened?'WhatsApp is open with your details, just hit send.':'Tap the WhatsApp button to confirm your slot.'),'ok');
  if(!opened){var b=qs('.fmsg',f);var link=d.createElement('a');link.className='btn sm';link.href=waLink(text);link.target='_blank';link.rel='noopener';link.textContent='Open WhatsApp';if(b)b.appendChild(link);}
@@ -331,6 +333,26 @@ d.addEventListener('astro:page-load',function(){
  d.documentElement.classList.add('ready');
  w.dispatchEvent(new Event('vsm:route'));
  track('page_view',{page_path:location.pathname,page_title:d.title,page_location:location.href});
+
+ /* Scroll depth. Without it every page looks equally successful in GA: a
+    bounce and a full read are both one page_view. Quarters are enough to
+    tell 'nobody got past the hero' from 'they read it and still did not
+    enquire', which are different problems with different fixes. */
+ (function(){
+  var marks=[25,50,75,90], hit={}, pending=false;
+  addEventListener('scroll',function(){
+   if(pending)return; pending=true;
+   requestAnimationFrame(function(){
+    pending=false;
+    var h=d.documentElement;
+    var p=Math.round(((h.scrollTop+innerHeight)/Math.max(h.scrollHeight,1))*100);
+    for(var k=0;k<marks.length;k++){
+     var m=marks[k];
+     if(p>=m&&!hit[m]){hit[m]=1;track('scroll_depth',{percent:m,page:location.pathname});}
+    }
+   });
+  },{passive:true});
+ })();
 });
 d.addEventListener('astro:before-swap',function(){
  var menu=d.querySelector('.menu');
