@@ -18,7 +18,7 @@ const STATIC = {
   },
   "/1-year-advanced-diploma/": {
     "title": "1 Year Advanced Diploma in Meerut | VSM Scholars",
-    "description": "Digital Marketing, Graphic Design and Video Editing in one year-long programme at VSM Scholars, Meerut. 24 marketing modules, 20+ tools, taught on live client accounts.",
+    "description": "Digital Marketing, Graphic Design and Video Editing in one year-long programme at VSM Scholars, Meerut. 24 modules, 20+ tools, on live client accounts.",
     "priority": 0.9,
     "changefreq": "monthly"
   },
@@ -89,7 +89,7 @@ const STATIC = {
     "changefreq": "monthly"
   },
   "/video-editing-course-in-meerut/": {
-    "title": "Video Editing Classes in Meerut: Start Earning | VSM Scholars",
+    "title": "Video Editing Course in Meerut | VSM Scholars",
     "description": "Thinking about video editing as a career in Meerut? What editors are actually hired for, what to charge, and how to build a reel that gets you the work.",
     "priority": 0.8,
     "changefreq": "monthly"
@@ -126,6 +126,18 @@ const STATIC = {
   }
 };
 
+
+/* Google truncates a title around 60 characters, so a brand suffix that pushes
+   past it costs more than it earns -- the brand is the first thing cut, and it
+   takes part of the real title with it. These titles are composed from data
+   (post titles, course names, module titles), so the length is not known when
+   the entry is written. Rather than hand-trimming the eight that are long
+   today and letting the next one through, the suffix is appended only when it
+   fits. Anything still over 60 on its own is a data problem and is reported by
+   the audit. */
+const SUFFIX = ' | VSM Scholars';
+export const withBrand = (title) => (title.length + SUFFIX.length <= 60 ? title + SUFFIX : title);
+
 const MODULES = Object.fromEntries(
   COURSES.flatMap((course) =>
     course.modules.map((mod) => [
@@ -139,7 +151,7 @@ const COURSE_PAGES = Object.fromEntries(
   COURSES.map((course) => [
     `/courses/${course.slug}/`,
     {
-      title: `${course.name} Course in Meerut & Noida | VSM Scholars`,
+      title: withBrand(`${course.name} Course in Meerut & Noida`),
       description: course.blurb,
       priority: 0.9,
       changefreq: 'weekly',
@@ -163,7 +175,7 @@ const POST_PAGES = Object.fromEntries(
   POSTS.map((post) => [
     `/blog/${post.slug}/`,
     {
-      title: `${post.title} | VSM Scholars`,
+      title: withBrand(post.title),
       description: post.description,
       priority: 0.7,
       changefreq: 'monthly',

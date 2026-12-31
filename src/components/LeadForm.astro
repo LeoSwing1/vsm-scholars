@@ -1,10 +1,16 @@
 ---
 import { COURSES } from '../data/courses.js';
 import { LOCATIONS } from '../config/proof.js';
-const { preselect = '', heading = 'Book a free demo class', sub = 'Sit in a real class before you pay anything.' } = Astro.props;
+/* `uid` suffixes every id on this form. A page may carry more than one copy
+   (free-demo-class has two), and without it both sets of ids collide -- which
+   is not cosmetic: a label's for= then points at whichever input the browser
+   finds first, so tapping a label in the second form focuses a field in the
+   first. The default is empty so the first copy keeps the id "apply", which four
+   other pages link to with href="#apply". */
+const { preselect = '', uid = '', heading = 'Book a free demo class', sub = 'Sit in a real class before you pay anything.' } = Astro.props;
 ---
-<form class="form" id="apply" data-lead>
- <h3>{heading}</h3>
+<form class="form" id={`apply${uid}`} data-lead>
+ <h2>{heading}</h2>
  <p class="sub">{sub}</p>
  <button class="gbtn" type="button" data-google>
   <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -15,17 +21,17 @@ const { preselect = '', heading = 'Book a free demo class', sub = 'Sit in a real
   </svg> Continue with Google</button>
  <p class="ghint" data-ghint hidden>Google sign-in is being set up. Please use the form below — it takes a few seconds.</p>
  <div class="or"><span>or fill the form</span></div>
- <div class="fld"><label for="n">Name *</label><input id="n" name="name" required placeholder="Your full name" /></div>
- <div class="fld"><label for="p">Phone number *</label><input id="p" name="phone" type="tel" required placeholder="+91" /></div>
- <div class="fld"><label for="e">Email</label><input id="e" name="email" type="email" placeholder="you@example.com" /></div>
- <div class="fld"><label for="c">Course of interest *</label>
-  <select id="c" name="course" required>
+ <div class="fld"><label for={`n${uid}`}>Name *</label><input id={`n${uid}`} name="name" required placeholder="Your full name" /></div>
+ <div class="fld"><label for={`p${uid}`}>Phone number *</label><input id={`p${uid}`} name="phone" type="tel" required placeholder="+91" /></div>
+ <div class="fld"><label for={`e${uid}`}>Email</label><input id={`e${uid}`} name="email" type="email" placeholder="you@example.com" /></div>
+ <div class="fld"><label for={`c${uid}`}>Course of interest *</label>
+  <select id={`c${uid}`} name="course" required>
    <option value="">Select a course</option>
    {COURSES.map((c)=><option value={c.slug} selected={preselect===c.slug}>{c.name}</option>)}
    <option value="unsure">Not sure yet</option>
   </select></div>
- <div class="fld"><label for="l">Campus</label>
-  <select id="l" name="campus">{LOCATIONS.map((l)=><option>{l.city}</option>)}<option>Online</option></select></div>
+ <div class="fld"><label for={`l${uid}`}>Campus</label>
+  <select id={`l${uid}`} name="campus">{LOCATIONS.map((l)=><option>{l.city}</option>)}<option>Online</option></select></div>
  <label class="chk"><input type="checkbox" name="wa" checked /> Send me batch dates and updates on WhatsApp</label>
  <button class="btn p" type="submit">Book my demo class</button>
  <p class="fnote">Nothing to pay to book. The office will call you with batch timings.</p>

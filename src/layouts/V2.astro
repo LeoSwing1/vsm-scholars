@@ -114,9 +114,9 @@ const path = Astro.url.pathname;
    <a class="brand" href="/" style="margin-bottom:14px"><img src="/assets/img/logo-badge.png" alt="" width="40" height="40" /><b style="color:#fff">VSM SCHOLARS<span style="color:#7D8F84">The Digital School</span></b></a>
    {LOCATIONS.map((l)=>(<p style="font-size:13px;margin-top:10px"><b style="color:#fff">{l.city}</b><br />{l.line}<br />{l.hours}</p>))}
   </div>
-  <div><h6>Programs</h6>{COURSES.map((c)=><a href={`/courses/${c.slug}/`}>{c.name}</a>)}<a href="/courses/">All courses</a></div>
-  <div><h6>Institute</h6><a href="/about/">About us</a><a href="/digital-marketing-institute-in-meerut/">The institute</a><a href="/gallery/">Gallery</a><a href="/placements/">Outcomes</a><a href="/admissions/">Admissions</a><a href="/free-demo-class/">Free demo class</a></div>
-  <div><h6>Help</h6><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="/blog/">Guides</a><a href="/refund-policy/">Fees &amp; refunds</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
+  <div><h2>Programs</h2>{COURSES.map((c)=><a href={`/courses/${c.slug}/`}>{c.name}</a>)}<a href="/courses/">All courses</a></div>
+  <div><h2>Institute</h2><a href="/about/">About us</a><a href="/digital-marketing-institute-in-meerut/">The institute</a><a href="/gallery/">Gallery</a><a href="/placements/">Outcomes</a><a href="/admissions/">Admissions</a><a href="/free-demo-class/">Free demo class</a></div>
+  <div><h2>Help</h2><a href="/contact/">Contact</a><a href="/faq/">FAQ</a><a href="/blog/">Guides</a><a href="/refund-policy/">Fees &amp; refunds</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href={PROOF.instagramUrl} target="_blank" rel="noopener">Instagram</a></div>
  </div>
  <div class="fbot"><span>© 2026 VSM Scholars — a VSM Marketing company</span><span>{SITE.phoneLabel} · {SITE.email}</span></div>
 </div></footer>

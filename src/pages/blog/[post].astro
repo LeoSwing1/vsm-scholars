@@ -4,6 +4,7 @@ import LeadForm from '../../components/LeadForm.astro';
 import Reviews from '../../components/Reviews.astro';
 import { POSTS } from '../../data/posts.js';
 import { SITE, breadcrumb } from '../../config/site.js';
+import { withBrand } from '../../config/pages.js';
 import LinkCard from '../../components/LinkCard.astro';
 
 export function getStaticPaths() {
@@ -27,7 +28,7 @@ const schema: unknown[] = [
   },
 ];
 ---
-<V2 title={`${post.title} | VSM Scholars`} description={post.description} schema={schema}>
+<V2 title={withBrand(post.seoTitle || post.title)} description={post.description} schema={schema}>
 <section class="phead"><div class="wrap">
  <p class="crumb"><a href="/">Home</a> › <a href="/blog/">Guides</a> › {post.title}</p>
  <p class="eyebrow">{post.read} min read</p>

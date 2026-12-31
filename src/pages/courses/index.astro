@@ -24,7 +24,7 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
 </div></section>
 <section class="sec"><div class="wrap rvl">
  <div class="pg" style="margin-top:0">{COURSES.map((c)=>(
-  <div class="pc crs" style={courseVars(c.slug)}><h3>{c.name}</h3><p class="bl">{c.blurb}</p>
+  <div class="pc crs" style={courseVars(c.slug)}><h2>{c.name}</h2><p class="bl">{c.blurb}</p>
    <div class="meta"><div><b>{c.modules.length}</b><span>modules</span></div>
     <div><b>Live</b><span>client work</span></div>
     <div><b>Offline<br />+ online</b><span>batches</span></div></div>

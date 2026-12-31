@@ -4,9 +4,41 @@
 export const MODULE_NOTES = {
 
 /* ---------------- DIGITAL MARKETING ---------------- */
-'digital-marketing/foundations': {
-  stuck: 'Almost everyone arrives thinking marketing is content. The week where that breaks is uncomfortable: you are asked who the customer is, what they are deciding between, and what would make them pick this shop, and "good reels" stops being an answer. People who push through this module find the rest of the course easy. People who rush it are the ones whose ads do not work in module four and cannot say why.',
-  checkpoint: 'You can take any Meerut business and write, in four lines, who buys from it, what they compare it against, what would make them choose it, and which channel reaches them. No jargon allowed in the four lines.'
+'digital-marketing/advanced-ai-tools': {
+  stuck: 'Students arrive able to get an answer out of a model and leave having to judge one. The hard week is the one where a confident, well-written, completely wrong output goes into a draft and nobody catches it until review. Prompting is learned in a day; verifying is the module.',
+  checkpoint: 'You can produce a full client asset set with these tools and then defend every factual claim in it, having found at least one thing the model invented.'
+},
+'digital-marketing/website-design': {
+  stuck: 'The build is not what stalls people — the structure is. Students want to start placing sections before deciding what the page is for, and then cannot say why anything is where it is. The second sticking point is the phone: a layout that looks right on a laptop and falls apart at 360px.',
+  checkpoint: 'You can take a brief, write the page plan before opening the builder, and ship a site that loads fast and takes an enquiry on a mid-range phone.'
+},
+'digital-marketing/ecommerce': {
+  stuck: 'Setting up a store is clicking. Understanding unit economics is not, and that is where students stall: working out what an order actually costs once the gateway fee, the shipping and the returns are counted, and realising a product they liked cannot make money.',
+  checkpoint: 'You can set up a store with live payments in test mode and state what one order costs you and what it earns.'
+},
+'digital-marketing/advanced-canva': {
+  stuck: 'Students make good one-off designs and never make a system. The week that matters is the one where somebody else has to use your templates without asking you anything — that is when sloppy naming and unlocked brand kits show up.',
+  checkpoint: 'Another student can produce a week of on-brand assets from your templates with no help from you.'
+},
+'digital-marketing/affiliate-marketing': {
+  stuck: 'The honest timeline is what people struggle with. Affiliate work pays nothing for months, and students who came for quick income drift away in week three. The ones who stay treat it as SEO with a commission attached, which is what it is.',
+  checkpoint: 'You have a live affiliate page with tracking in place and can say which content on it earned, rather than how much traffic it had.'
+},
+'digital-marketing/email-marketing': {
+  stuck: 'Deliverability. Everyone can write a campaign; far fewer can work out why it landed in spam. SPF, DKIM and DMARC are the part students skip and the part that decides whether any of the rest mattered.',
+  checkpoint: 'You can set up sending on a fresh domain, prove it authenticates, and build a sequence that runs without you touching it.'
+},
+'digital-marketing/google-business-profile': {
+  stuck: 'This one is easy to learn and easy to do badly. Students fill in the obvious fields, skip categories and services, and then wonder why a competitor with worse photos ranks above them. Review handling is the other half nobody practises until a bad one arrives.',
+  checkpoint: 'You can audit a live profile against every ranking signal in your control and show movement in calls or direction requests.'
+},
+'digital-marketing/local-seo': {
+  stuck: 'Citations are tedious and students rush them, which is exactly where the damage is — one wrong phone number across directories undoes the rest. The other trap is building location pages by find-and-replace, which Google treats as the thin content it is.',
+  checkpoint: 'You can run a full local audit on a Meerut business, fix NAP consistency across directories, and report on calls rather than positions.'
+},
+'digital-marketing/result-oriented-campaigns': {
+  stuck: 'Tracking is the module. Students want to launch and then add conversion tracking afterwards, and lose the data that would have told them anything. The harder week is the one where a campaign fails and they have to say so to a client in plain words rather than hiding behind impressions.',
+  checkpoint: 'You can run a live campaign to a stated cost per lead, and present a report that says honestly what worked, what did not, and what you would change.'
 },
 'digital-marketing/seo': {
   stuck: 'Keyword research feels productive and is where students hide. Pulling a list of 400 keywords is easy; deciding which twelve a small shop can realistically rank for, and admitting the rest are not worth writing, is the actual skill. The other sticking point is patience — SEO shows nothing for weeks, which is hard after the instant feedback of ads.',
@@ -19,18 +51,6 @@ export const MODULE_NOTES = {
 'digital-marketing/meta-ads': {
   stuck: 'Students want to blame targeting. Nine times out of ten it is the creative, and proving that to yourself takes a few rounds of changing the audience, seeing nothing move, then changing the hook and watching it move. Attribution is the other hard part — understanding why the platform claims more sales than the shop actually got.',
   checkpoint: 'You can read a campaign and separate creative problems from targeting problems from offer problems, and say which one you would fix first with the budget available.'
-},
-'digital-marketing/social-media-marketing': {
-  stuck: 'Writing a thirty-day calendar is the easy half. Keeping it alive in week three, when the client has not sent photos and the shop is busy, is where it falls apart. That is a planning problem, not a creative one, and it is worth learning here rather than on your first job.',
-  checkpoint: 'You can plan a month for a real business, shoot or source everything it needs, and schedule it — and have a workable answer for the week the client goes quiet.'
-},
-'digital-marketing/analytics': {
-  stuck: 'Reading a dashboard is not the hard bit; most students pick that up quickly. The hard bit is saying what happened and what to do next, in a client\'s language, without hiding behind screenshots. A report that explains nothing is worse than no report, because it burns a meeting.',
-  checkpoint: 'You can send a monthly report a shop owner understands without a call: what we spent, what came back, what we changed, what we are changing next.'
-},
-'digital-marketing/live-projects': {
-  stuck: 'Working on somebody\'s real budget is a different kind of attention than coursework. The first rejected campaign stings, and the useful reaction is to ask what the client is actually worried about rather than defending the work.',
-  checkpoint: 'You have run a live campaign end to end — brief, build, spend, report — and can walk somebody through what you decided and why.'
 },
 
 /* ---------------- GRAPHIC DESIGN ---------------- */

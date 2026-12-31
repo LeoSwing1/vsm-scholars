@@ -37,10 +37,14 @@ const PRESET = {
 const preset = PRESET[set];
 const { eyebrow = preset.eyebrow, heading = preset.heading, sub = preset.sub } = Astro.props;
 
-const files = import.meta.glob('../assets/logos/*.{svg,png}', { eager: true, query: '?url', import: 'default' });
+/* No ?url here: the default import carries width and height as well as src,
+   which lets each tile reserve its box before the image arrives. With height
+   alone the browser cannot know the width of a wordmark, so every logo row
+   reflowed on load. */
+const files = import.meta.glob('../assets/logos/*.{svg,png}', { eager: true, import: 'default' });
 const logoFor = (slug: string) => {
   const hit = Object.keys(files).find(p => p.split('/').pop()!.replace(/\.(svg|png)$/, '') === slug);
-  return hit ? (files[hit] as string) : null;
+  return hit ? (files[hit] as any) : null;
 };
 const items = preset.source.map((t: any) => ({ ...t, logo: logoFor(t.slug) }));
 
@@ -78,7 +82,7 @@ const withName = preset.nameWithLogo !== false;
       <div class:list={['lwtrack', MARQUEE && ri % 2 === 1 && 'rev']}>
         {row.map((t: any, i: number) => (
           <div class="lwtile" role={i < split[ri].length ? 'listitem' : 'presentation'} aria-hidden={i >= split[ri].length}>
-            {t.logo && <img src={t.logo} alt={withName ? '' : t.name} height="26" loading="lazy" decoding="async" />}
+            {t.logo && <img src={t.logo.src} alt={withName ? '' : t.name} width={t.logo.width} height={t.logo.height} loading="lazy" decoding="async" />}
             {(withName || !t.logo) && <span class="lwmark">{t.name}</span>}
           </div>
         ))}

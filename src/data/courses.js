@@ -15,78 +15,68 @@ export const COURSES = [
     name: 'Digital Marketing',
     short: 'Digital Marketing',
     blurb:
-      'SEO, Google Ads, Meta Ads, social media and analytics, learned on live client campaigns of a working agency.',
+      'AI tools, Meta and Google Ads, SEO, local SEO, e-commerce, email and affiliate marketing — twelve modules, learned on live client campaigns of a working agency.',
     modules: [
       {
-        slug: 'foundations',
-        name: 'Digital marketing foundations',
-        title: 'Digital Marketing Basics Class in Meerut | VSM Scholars',
+        slug: 'advanced-ai-tools',
+        name: 'Advanced AI Tools',
+        title: 'AI Tools for Marketing | Course in Meerut',
         description:
-          'The first module of the Digital Marketing course in Meerut: how brands find customers online, and how a funnel turns a click into a paying lead.',
-        lead:
-          'Before any tool, you need to see how money actually moves online. This module gives you that map, so every later module has somewhere to sit.',
+          'Learn the AI tools a marketing team actually uses in Meerut: ChatGPT, Gemini, Gamma, Photoroom, ElevenLabs and Suno, used on live client work.',
+        lead: 'Every institute now lists AI on a syllabus. Very few can tell you which tool they reach for on a Tuesday afternoon with a client waiting. This module is the second thing: the tools in the agency\u2019s own workflow, used the way they are used there.',
         learn: [
-          'How a customer goes from never hearing of a brand to paying it, and what marketing does at each step',
-          'The difference between traffic, leads and sales, and why a page full of visitors can still earn nothing',
-          'Funnels in plain language, drawn for a real Meerut business rather than a textbook example',
-          'How to pick a channel: when SEO is the right answer, when it is Google Ads, when it is just a better Instagram page',
-          'The vocabulary a client or a boss will use in a meeting, so you are not guessing on day one',
+          'Writing a brief for a model the way you would brief a junior: context, audience, constraints, and an example of good',
+          'Where AI genuinely saves hours \u2014 first drafts, variations, resizing, transcripts, captions \u2014 and where it quietly costs you them',
+          'Generating and editing product images and brand graphics from prompts, then fixing what comes back wrong',
+          'Voice and audio for video: narration, dubbing and background tracks you are allowed to publish',
+          'Building a deck or a landing page from a prompt and then making it defensible',
+          'Checking output before a client sees it: invented facts, wrong numbers, and the house style it keeps drifting out of',
         ],
-        practice:
-          'You take a real local business, map its customer journey, and argue which channel deserves its first rupee. Trainers push back the way a client would.',
+        practice: 'You take a real client brief and produce the whole set \u2014 copy, images, a short video and a deck \u2014 using these tools, then defend every claim in it. Anything the model made up has to be caught by you, not by the client.',
         forWho: [
-          'Students starting from zero with no marketing background',
-          'Shop and business owners who want to understand what their agency is doing',
-          'Anyone who has watched free videos and still cannot connect them into one picture',
+          'Anyone who can already do the work and wants to do it faster',
+          'Freelancers competing against people who charge less',
+          'Students who have used ChatGPT for homework and never for a deliverable',
         ],
-        tools: ['Google Trends', 'Google Business Profile', 'Pen and paper funnels'],
+        tools: ['ChatGPT', 'Google Gemini', 'Gamma', 'Photopea', 'Photoroom', 'ElevenLabs', 'Suno', 'Microsoft Copilot'],
         faq: [
-          {
-            q: 'Do I need any marketing knowledge before this module?',
-            a: 'No. This is the starting point of the course and it assumes nothing. If you can use a smartphone and read English, you can follow it.',
-          },
-          {
-            q: 'Is this module just theory?',
-            a: 'The ideas are simple and we do not spend long on them. Most of the time goes into applying them to a real business, which is where they start to make sense.',
-          },
+          { q: 'Will AI replace the job I am training for?', a: 'It has not so far, and the people losing work are mostly those who only did the part a model does well. The module is built around the opposite skill: judging output, which is what a client is actually paying for.' },
+          { q: 'Do I need paid subscriptions?', a: 'Not to learn. We teach on free tiers where they exist and show you what the paid tier adds, so you can decide when it is worth it.' },
+          { q: 'Can I use AI images for a client commercially?', a: 'It depends on the tool and its licence, and that is covered directly \u2014 including which tools to avoid for paid work.' },
         ],
       },
       {
-        slug: 'seo',
-        name: 'SEO',
-        title: 'SEO Module | Digital Marketing Course in Meerut | VSM Scholars',
+        slug: 'meta-ads',
+        name: 'Meta Ads',
+        title: 'Meta Ads Module | Facebook & Instagram Ads, Meerut',
         description:
-          'Learn SEO in Meerut: keyword research, on-page and technical SEO, local SEO and Google Business Profile, and link building that does not get a site penalised.',
+          'Facebook and Instagram ads training in Meerut: campaign objectives, audiences and retargeting, creatives that stop the scroll, lead forms and the pixel.',
         lead:
-          'SEO is the slowest channel to start and the cheapest to keep. This module teaches the version that still works, not the tricks that stopped working years ago.',
+          'On Meta the creative does most of the work. This module splits the job into the part the platform handles and the part you have to be good at.',
         learn: [
-          'Keyword research that separates what people search from what you assume they search',
-          'On-page SEO: titles, descriptions, headings and internal links, and why they are written for a person first',
-          'Technical SEO you will actually meet: crawling, indexing, sitemaps, robots.txt, page speed, mobile layout',
-          'Local SEO and Google Business Profile, which for most Meerut businesses matters more than anything else',
-          'Link building done the right way, and the shortcuts that get a site punished instead',
-          'Reading Search Console so you can tell a client what changed and why',
+          'Objectives and what each one actually optimises for, so you stop paying for the wrong result',
+          'Audiences: interests, lookalikes, custom audiences, and when broad beats clever targeting',
+          'Retargeting that does not annoy, and the pixel and events setup behind it',
+          'Creative that stops a scroll: hooks, first three seconds, static versus reel',
+          'Lead forms, and the follow-up speed that decides whether those leads turn into anything',
+          'Reading the numbers that matter and ignoring the ones that only look good in a screenshot',
         ],
         practice:
-          'You run an audit on a live client site from the agency, fix what you find, and watch Search Console over the following weeks. Slow channels need patient students, and this is where that habit starts.',
+          'You write, brief and launch creatives for a live client page, then watch which hook wins. Losing creatives are discussed as openly as winning ones.',
         forWho: [
-          'Anyone who wants a skill that keeps paying after the ad budget stops',
-          'Business owners whose competitors keep showing up above them on Google',
-          'Writers and designers who want a skill that pairs with what they already do',
+          'Students who want to run ads for local businesses and D2C brands',
+          'Creators and designers who want their work to be judged on results',
+          'Owners whose boosted posts get likes but no enquiries',
         ],
-        tools: ['Google Search Console', 'Google Business Profile', 'Google Keyword Planner', 'PageSpeed Insights'],
+        tools: ['Meta Ads Manager', 'Meta Pixel', 'Meta Business Suite', 'Canva'],
         faq: [
           {
-            q: 'How long does SEO take to show results?',
-            a: 'On a new site, months rather than weeks. Local SEO on Google Maps can move faster. We say this plainly in class because students who expect overnight rankings quit early.',
+            q: 'Is boosting a post the same as running a Meta ad?',
+            a: 'No, and the difference is most of this module. Boosting is a shortcut with almost no control. Ads Manager gives you objectives, audiences, placements and tracking.',
           },
           {
-            q: 'Will I learn technical SEO without coding?',
-            a: 'Yes. You will read and understand what needs fixing, and make the common fixes yourself in WordPress. Deep development work is handed to a developer, and you will know what to ask for.',
-          },
-          {
-            q: 'Is SEO still worth learning with AI answers everywhere?',
-            a: 'The search box changed, the need did not. Businesses still want to be the answer people find. What matters more now is genuinely useful pages, which is what we teach.',
+            q: 'My ad account keeps getting restricted. Is that covered?',
+            a: 'Yes. We cover the policy mistakes that cause it, how business verification works, and how to appeal, because this is a real part of the job.',
           },
         ],
       },
@@ -113,7 +103,7 @@ export const COURSES = [
           'Owners who have boosted and burned money without knowing why',
           'Anyone aiming for a performance marketing job rather than a content role',
         ],
-        tools: ['Google Ads', 'Google Analytics', 'Google Tag Manager basics', 'Keyword Planner'],
+        tools: ['Google Ads', 'Google Analytics', 'Google Tag Manager', 'Google Keyword Planner'],
         faq: [
           {
             q: 'Do I need to spend my own money on ads to learn?',
@@ -126,141 +116,257 @@ export const COURSES = [
         ],
       },
       {
-        slug: 'meta-ads',
-        name: 'Meta Ads',
-        title: 'Meta Ads Module | Facebook & Instagram Ads, Meerut',
-        description:
-          'Facebook and Instagram ads training in Meerut: campaign objectives, audiences and retargeting, creatives that stop the scroll, lead forms and the pixel.',
-        lead:
-          'On Meta the creative does most of the work. This module splits the job into the part the platform handles and the part you have to be good at.',
+        slug: 'website-design',
+        name: 'Website Design',
+        title: 'Website Design Module | Meerut Course',
+        description: 'Build and launch a business website in Meerut: structure, pages that convert, WordPress and Elementor, domains, SSL and a site that loads fast on a phone.',
+        lead: 'Most small businesses do not need a developer. They need one person who can put up a site that loads, says the right thing and takes an enquiry. That person is employable everywhere, and this module makes you one.',
         learn: [
-          'Objectives and what each one actually optimises for, so you stop paying for the wrong result',
-          'Audiences: interests, lookalikes, custom audiences, and when broad beats clever targeting',
-          'Retargeting that does not annoy, and the pixel and events setup behind it',
-          'Creative that stops a scroll: hooks, first three seconds, static versus reel',
-          'Lead forms, and the follow-up speed that decides whether those leads turn into anything',
-          'Reading the numbers that matter and ignoring the ones that only look good in a screenshot',
+          'Planning a site before building it: what each page is for and what the visitor is meant to do next',
+          'Building in WordPress with Elementor, and when a page builder is the wrong answer',
+          'Writing a home page that survives the five seconds a visitor gives it',
+          'Mobile first for real \u2014 most of your visitors in Meerut arrive on a phone on a patchy connection',
+          'Domains, hosting and SSL: connecting them yourself instead of paying someone to click three buttons',
+          'Forms, WhatsApp buttons and call tracking, so an enquiry actually reaches the owner',
+          'Page speed and the handful of things that cause almost all of it: images, fonts and plugins',
+        ],
+        practice: 'You build a complete site for a real business \u2014 structure, copy, build, domain, SSL, enquiry form \u2014 and hand it over live. It goes in your portfolio with a URL anyone can open.',
+        forWho: [
+          'Anyone who wants a skill they can sell on day one',
+          'Business owners tired of waiting a week for a text change',
+          'Designers who can make it look right but have never put one online',
+        ],
+        tools: ['WordPress', 'Elementor', 'Google PageSpeed Insights', 'Google Search Console'],
+        faq: [
+          { q: 'Do I need to know how to code?', a: 'No. This module builds on WordPress and Elementor. The Web Development course is the one that teaches code.' },
+          { q: 'Who pays for the domain and hosting in class?', a: 'Practice work runs on a staging setup at no cost to you. For a live client site the client buys the domain and hosting, and you will know how to set both up.' },
+        ],
+      },
+      {
+        slug: 'ecommerce',
+        name: 'E-Commerce',
+        title: 'E-Commerce Module | Course in Meerut',
+        description:
+          'Run an online store from Meerut: WooCommerce setup, payment gateways, Meesho, Amazon and Flipkart listings, and the numbers that decide whether it earns.',
+        lead: 'Selling online is mostly unglamorous: listings that match what people search, photographs that answer an objection, and a checkout that does not lose people at the last step. All of it is learnable, and most sellers never bother.',
+        learn: [
+          'Setting up a store end to end: products, variants, stock, shipping rules and tax',
+          'Payment gateways in India \u2014 what they cost, what they hold, and how settlement actually works',
+          'Listing on marketplaces: Meesho, Amazon and Flipkart, and how each one ranks what it shows',
+          'Product photography and copy that answer the question stopping the purchase',
+          'The numbers that matter: conversion rate, average order value, return rate and cost per acquisition',
+          'Abandoned carts, reviews and repeat purchase \u2014 where the margin on a store usually hides',
+        ],
+        practice: 'You set up a working store with live payments in test mode, list the same products on a marketplace, and compare what each channel costs you per order.',
+        forWho: [
+          'Anyone with a product, or a family business that only sells offline',
+          'Marketers who want to work with sellers rather than service businesses',
+          'Students aiming at the e-commerce teams every brand now runs',
+        ],
+        tools: ['WooCommerce', 'Razorpay', 'Meta Pixel', 'Google Analytics'],
+        faq: [
+          { q: 'Do I need my own products to learn this?', a: 'No. You work on a store set up for the course, and on agency client stores where one is running.' },
+          { q: 'Is Shopify covered?', a: 'The concepts are identical and transfer directly. The build work is taught on WooCommerce because it is what most Meerut businesses can afford to run.' },
+        ],
+      },
+      {
+        slug: 'advanced-canva',
+        name: 'Advanced Canva',
+        title: 'Advanced Canva Module | Meerut Course',
+        description:
+          'Advanced Canva for marketing work in Meerut: brand kits, reusable templates, ad creatives, carousels and client decks produced at agency speed.',
+        lead: 'Canva is treated as the beginner tool, which is exactly why most people never get good at it. Used properly it is how a small team ships fifty on-brand assets in a day without a designer.',
+        learn: [
+          'Brand kits: locking colour, type and logo so everything produced stays on brand',
+          'Building a template system instead of a pile of one-off files',
+          'Ad creatives that survive being seen for half a second on a phone',
+          'Carousels, Stories and Reel covers sized correctly for every placement',
+          'Client decks and proposals that look like somebody was paid to make them',
+          'Working with a team: folders, permissions, comments and version discipline',
+          'Where Canva stops and Photoshop or Illustrator has to start',
+        ],
+        practice: 'You take one client brand and build its kit plus a full month of templated assets, then hand the templates to someone else and see whether they can use them without asking you anything.',
+        forWho: [
+          'Marketers who need creative and have no designer',
+          'Designers who want to produce ten times faster for social',
+          'Business owners who want their team posting on brand without supervision',
+        ],
+        tools: ['Canva', 'Photoroom', 'Remove.bg'],
+        faq: [
+          { q: 'Is Canva enough to get a design job?', a: 'For social and marketing roles it is a real part of the job. For a studio design role you need Photoshop and Illustrator too, which is what the Graphic Design course covers.' },
+          { q: 'Do I need Canva Pro?', a: 'Brand kits and some template features need Pro. You will learn what the free tier can and cannot do before deciding to pay.' },
+        ],
+      },
+      {
+        slug: 'affiliate-marketing',
+        name: 'Affiliate Marketing',
+        title: 'Affiliate Marketing Module | Meerut Course',
+        description:
+          'Learn affiliate marketing in Meerut: choosing programmes, content that ranks and converts, tracking links, and the disclosure rules that protect an account.',
+        lead: 'Affiliate income is the one skill on this course that can earn without a client, which also makes it the one most often taught dishonestly. The honest version is slow, compounding, and built on content somebody actually wanted to read.',
+        learn: [
+          'Choosing a niche by search demand and commission, not by what sounds interesting',
+          'Amazon Associates and Indian programmes: approval, payout thresholds and what gets you removed',
+          'Content that converts: comparisons, buying guides and reviews of things you have used',
+          'Tracking links, sub-IDs and attribution, so you know which page earned what',
+          'Disclosure \u2014 legally required, and the thing most affiliate sites get wrong',
+          'Why most affiliate sites earn nothing, and the small number of decisions that separate them',
+        ],
+        practice: 'You build an affiliate page end to end on a real niche, with tracking in place, and report on what it did over the weeks that follow rather than what you hoped it would do.',
+        forWho: [
+          'Anyone who wants income that does not depend on finding clients',
+          'Writers and SEO students with a channel already running',
+          'Students who want something earning in the background while they job-hunt',
+        ],
+        tools: ['Amazon Associates', 'Google Search Console', 'Google Analytics', 'Google Keyword Planner'],
+        faq: [
+          { q: 'How much can I earn from this?', a: 'We will not give you a number. It depends on your niche, your traffic and how long you keep at it, and any institute quoting a figure is selling you something.' },
+          { q: 'How long before it earns anything?', a: 'Months, usually. It is built on SEO, and SEO is slow. If you need money this month, the client work in this course pays faster.' },
+        ],
+      },
+      {
+        slug: 'email-marketing',
+        name: 'Email Marketing',
+        title: 'Email Marketing Module | Course in Meerut',
+        description:
+          'Learn email marketing in Meerut: consent-based lists, deliverability and inbox setup, automated sequences, segmentation and the metrics that matter.',
+        lead: 'Email is the only channel you own. Instagram can change its algorithm tomorrow and an ad account can be suspended overnight, but a list you built with permission is still yours.',
+        learn: [
+          'Building a list with consent, and why a bought list damages the sender rather than the seller',
+          'Deliverability: SPF, DKIM and DMARC, warming a domain, and why good mail lands in spam',
+          'Automated sequences that run without you: welcome, abandoned cart, re-engagement',
+          'Segmentation \u2014 the difference between a newsletter and a message to one kind of person',
+          'Subject lines and preview text, tested rather than guessed',
+          'The metrics worth watching, and why open rate stopped being one of them',
+        ],
+        practice: 'You set up a domain for sending properly, build a working automated sequence for a real business, and watch what it does to replies rather than to opens.',
+        forWho: [
+          'Marketers who want a channel that does not need a daily budget',
+          'E-commerce sellers losing carts they could recover',
+          'Anyone building an audience they want to keep',
+        ],
+        tools: ['Google Analytics', 'Microsoft Copilot', 'ChatGPT'],
+        faq: [
+          { q: 'Is email dead?', a: 'It outperforms most social channels on return per rupee for businesses that have a list. What died is unsolicited bulk email, which is a different thing.' },
+          { q: 'Which platform do you teach?', a: 'The mechanics transfer across all of them, so we teach on whatever the live client account uses and explain what changes elsewhere.' },
+        ],
+      },
+      {
+        slug: 'google-business-profile',
+        name: 'Google Business Profile',
+        title: 'Google Business Profile Module | Meerut',
+        description: 'Set up and rank a Google Business Profile in Meerut: verification, categories, photos, posts, reviews and the signals that decide who appears in the local map pack.',
+        lead: 'For a shop, a clinic or a service business in Meerut, the Google Business Profile is worth more than the website. It is also free, which is why the competition is decided by whoever bothers to maintain it.',
+        learn: [
+          'Claiming and verifying a profile, and fixing one somebody else set up badly',
+          'Categories, services and attributes \u2014 the fields that quietly decide what you rank for',
+          'Photos and posts, and how often they need refreshing to keep mattering',
+          'Reviews: asking without breaking the rules, and replying to a bad one in public',
+          'Reading profile insights: calls, direction requests and searches that found you',
+          'Why a profile gets suspended, and what to do when one does',
+        ],
+        practice: 'You take a real business profile, audit it against everything above, fix it, and track calls and direction requests over the following weeks.',
+        forWho: [
+          'Anyone who wants to work with local businesses',
+          'Shop and clinic owners whose competitors appear above them on Maps',
+          'Freelancers looking for a service that is easy to sell and quick to show results on',
+        ],
+        tools: ['Google Business Profile', 'Google Search Console', 'Google Analytics'],
+        faq: [
+          { q: 'How long does ranking on Maps take?', a: 'Faster than website SEO \u2014 often weeks. Competition in your category and how close you are to the searcher both matter more than anything you can change.' },
+          { q: 'Can you guarantee the top spot?', a: 'No, and nobody can. What we can teach is every signal that is in your control.' },
+        ],
+      },
+      {
+        slug: 'local-seo',
+        name: 'Local SEO',
+        title: 'Local SEO Module | Course in Meerut',
+        description: 'Local SEO for Meerut businesses: map pack ranking, citations and NAP consistency, location pages, local keywords and reviews as a ranking signal.',
+        lead: 'Local SEO is where a small business can still beat a national brand, because proximity and relevance count for more than budget. It is also the service most Meerut businesses will pay for once they see the first month of calls.',
+        learn: [
+          'How local ranking differs from national: proximity, prominence and relevance',
+          'Citations and NAP consistency \u2014 why one wrong phone number across directories costs rankings',
+          'Location pages that are genuinely different from each other rather than one page find-and-replaced',
+          'Local keyword research, including the searches people make on a phone while standing outside',
+          'Reviews as a ranking signal, not just social proof',
+          'Measuring it honestly: calls and direction requests, not vanity positions',
+        ],
+        practice: 'You run a full local audit on a real Meerut business, fix the citations, build the location pages and report on calls rather than rankings.',
+        forWho: [
+          'Anyone who wants a service local businesses will pay a retainer for',
+          'Business owners losing walk-ins to a competitor two streets away',
+          'SEO students who want results in weeks rather than months',
+        ],
+        tools: ['Google Business Profile', 'Google Search Console', 'Google Keyword Planner', 'Google Analytics'],
+        faq: [
+          { q: 'How is this different from the SEO module?', a: 'The SEO module covers ranking a site generally. This one is about appearing in the map pack and in searches with a place attached, which runs on different signals.' },
+          { q: 'Does this work for a business with no shop?', a: 'Partly. Service-area businesses can rank without a storefront, but the rules are stricter and they are covered directly.' },
+        ],
+      },
+      {
+        slug: 'seo',
+        name: 'SEO',
+        title: 'SEO Module | Digital Marketing Course in Meerut',
+        description:
+          'Learn SEO in Meerut: keyword research, on-page and technical SEO, local SEO and Google Business Profile, and link building that does not get a site penalised.',
+        lead:
+          'SEO is the slowest channel to start and the cheapest to keep. This module teaches the version that still works, not the tricks that stopped working years ago.',
+        learn: [
+          'Keyword research that separates what people search from what you assume they search',
+          'On-page SEO: titles, descriptions, headings and internal links, and why they are written for a person first',
+          'Technical SEO you will actually meet: crawling, indexing, sitemaps, robots.txt, page speed, mobile layout',
+          'Local SEO and Google Business Profile, which for most Meerut businesses matters more than anything else',
+          'Link building done the right way, and the shortcuts that get a site punished instead',
+          'Reading Search Console so you can tell a client what changed and why',
         ],
         practice:
-          'You write, brief and launch creatives for a live client page, then watch which hook wins. Losing creatives are discussed as openly as winning ones.',
+          'You run an audit on a live client site from the agency, fix what you find, and watch Search Console over the following weeks. Slow channels need patient students, and this is where that habit starts.',
         forWho: [
-          'Students who want to run ads for local businesses and D2C brands',
-          'Creators and designers who want their work to be judged on results',
-          'Owners whose boosted posts get likes but no enquiries',
+          'Anyone who wants a skill that keeps paying after the ad budget stops',
+          'Business owners whose competitors keep showing up above them on Google',
+          'Writers and designers who want a skill that pairs with what they already do',
         ],
-        tools: ['Meta Ads Manager', 'Meta Pixel and events', 'Meta Business Suite', 'Canva'],
+        tools: ['Google Search Console', 'Google Business Profile', 'Google Keyword Planner', 'Google PageSpeed Insights'],
         faq: [
           {
-            q: 'Is boosting a post the same as running a Meta ad?',
-            a: 'No, and the difference is most of this module. Boosting is a shortcut with almost no control. Ads Manager gives you objectives, audiences, placements and tracking.',
+            q: 'How long does SEO take to show results?',
+            a: 'On a new site, months rather than weeks. Local SEO on Google Maps can move faster. We say this plainly in class because students who expect overnight rankings quit early.',
           },
           {
-            q: 'My ad account keeps getting restricted. Is that covered?',
-            a: 'Yes. We cover the policy mistakes that cause it, how business verification works, and how to appeal, because this is a real part of the job.',
+            q: 'Will I learn technical SEO without coding?',
+            a: 'Yes. You will read and understand what needs fixing, and make the common fixes yourself in WordPress. Deep development work is handed to a developer, and you will know what to ask for.',
+          },
+          {
+            q: 'Is SEO still worth learning with AI answers everywhere?',
+            a: 'The search box changed, the need did not. Businesses still want to be the answer people find. What matters more now is genuinely useful pages, which is what we teach.',
           },
         ],
       },
       {
-        slug: 'social-media-marketing',
-        name: 'Social media marketing',
-        title: 'Social Media Marketing Module | VSM Scholars, Meerut',
+        slug: 'result-oriented-campaigns',
+        name: 'Result-Oriented Campaign Running',
+        title: 'Running Campaigns on Results | Meerut',
         description:
-          'Social media marketing training in Meerut: content planning and calendars, reels strategy, page growth and community management for real brands.',
-        lead:
-          'Posting daily is not a strategy. This module is about deciding what a brand should say, how often, and what it expects back.',
+          'Run campaigns on outcomes in Meerut: setting a real objective, building tracking before launch, optimising mid-flight and reporting honestly to a client.',
+        lead: 'This is the module that turns everything else into a job. Anyone can launch a campaign. Running one to a number, knowing when to stop it, and telling a client the truth about it is what gets you hired again.',
         learn: [
-          'Content pillars: deciding what a brand talks about before deciding what it posts',
-          'Building a monthly calendar a small team can actually keep up with',
-          'Reels strategy: hooks, formats, and why most brand reels lose people in two seconds',
-          'Growing a page without buying followers, and why bought followers damage reach',
-          'Community management: comments, DMs and the enquiries hiding in them',
-          'Reporting that shows a client what the month achieved beyond likes',
+          'Setting an objective a client can check: leads at a cost, not impressions',
+          'Building tracking before launch \u2014 conversions, events and attribution, because retrofitting it loses the data',
+          'Budget and bidding decisions, and what you can honestly conclude from three days of data',
+          'Reading a campaign mid-flight: what to change, what to leave, and what is just noise',
+          'Writing a report a client understands, including the month it did not work',
+          'Handling the conversation when results are bad, which is the skill that keeps accounts',
         ],
-        practice:
-          'You plan and schedule a real month for an agency client page, then run the comments and DMs for it with a trainer watching.',
+        practice: 'You own a live client campaign end to end \u2014 objective, tracking, launch, optimisation and the report \u2014 under supervision. The numbers are real, and so is the client meeting.',
         forWho: [
-          'Students aiming for social media executive roles',
-          'Freelancers who want to handle pages for local brands',
-          'Business owners handling their own page with no plan',
+          'Anyone who has learned the channels and now needs to own an outcome',
+          'Freelancers who keep losing clients after month two',
+          'Students heading into an agency, where this is the actual job',
         ],
-        tools: ['Meta Business Suite', 'Canva', 'Instagram Insights', 'Content calendars'],
+        tools: ['Google Analytics', 'Google Ads', 'Meta Ads Manager', 'Google Tag Manager', 'Looker Studio'],
         faq: [
-          {
-            q: 'Do I need to show my face on camera?',
-            a: 'No. Plenty of brand pages are run entirely with design, screen content and voiceover. If you do want to be on camera, we help with that too.',
-          },
-          {
-            q: 'How is this different from the video editing course?',
-            a: 'This module is strategy and planning: what to post and why. The video editing course is craft: how to cut and finish the video itself. Many students do both.',
-          },
-        ],
-      },
-      {
-        slug: 'analytics',
-        name: 'Analytics and reporting',
-        title: 'Analytics & Reporting Module | Digital Marketing, Meerut',
-        description:
-          'Google Analytics and reporting training in Meerut: what to measure, how to read a report, and how to prove results to a client or a boss.',
-        lead:
-          'The module that decides whether you keep a client. Anyone can run a campaign; being able to explain it is rarer.',
-        learn: [
-          'Google Analytics 4 without the fear: the handful of reports that answer real questions',
-          'Events and conversions, and why a form fill and a page view are not the same achievement',
-          'Traffic sources: knowing which channel brought the enquiry, and what UTM tags are for',
-          'Reading Search Console and Ads data next to each other instead of in isolation',
-          'Building a monthly report a non-marketer can understand in two minutes',
-          'Saying what did not work, in a way that keeps the client instead of losing them',
-        ],
-        practice:
-          'You build the real monthly report for a live client account, present it to the trainer, and get questioned on it the way a client would question you.',
-        forWho: [
-          'Students who want to move past executing and into owning accounts',
-          'Freelancers who lose clients despite doing decent work',
-          'Owners who are paying an agency and cannot tell if it is working',
-        ],
-        tools: ['Google Analytics 4', 'Google Search Console', 'Google Sheets', 'Looker Studio basics'],
-        faq: [
-          {
-            q: 'Is analytics very mathematical?',
-            a: 'No. It is mostly careful reading and honest comparison. If you can read a shop ledger, you can read these reports.',
-          },
-          {
-            q: 'Will I learn Looker Studio dashboards?',
-            a: 'You will learn enough to build a clean client dashboard. Deep data work is a different field and we say so rather than pretending otherwise.',
-          },
-        ],
-      },
-      {
-        slug: 'live-projects',
-        name: 'Live projects and portfolio',
-        title: 'Live Agency Projects | Digital Marketing Course, Meerut',
-        description:
-          'The final module: work on real VSM Marketing client campaigns, with deadlines and feedback, and leave with case studies you can show in an interview.',
-        lead:
-          'This is the part a recorded course cannot give you. Real brief, real deadline, real client who notices.',
-        learn: [
-          'Taking a brief from a real business and asking the questions that stop a project going wrong',
-          'Working to an agency deadline, with revisions, and without disappearing halfway',
-          'Turning the work into a case study: the problem, what you did, what changed',
-          'Presenting that work in an interview or a client meeting without overclaiming',
-          'How an agency actually runs day to day, so your first job is not a shock',
-        ],
-        practice:
-          'Everything in this module is the practice. You are given live work from VSM Marketing, guided by trainers who do the same work for paying clients.',
-        forWho: [
-          'Every student on the course, in the final stretch',
-          'Anyone who has certificates but nothing to show for them',
-        ],
-        tools: ['Whatever the brief needs', 'Agency project trackers', 'Client calls and reviews'],
-        faq: [
-          {
-            q: 'Will my name be on the client work?',
-            a: 'The client relationship stays with VSM Marketing, but the work is yours to explain and show as a case study, and we confirm what you may share.',
-          },
-          {
-            q: 'Does this guarantee a job?',
-            a: 'No, and we will not say otherwise. It gives you work to show and people who can vouch for how you work, which is what hiring usually turns on.',
-          },
+          { q: 'Do I really run a live campaign with real money?', a: 'Yes, under supervision, on an agency client account. That is the point of an institute inside a working agency.' },
+          { q: 'What if my campaign fails?', a: 'Some will. Explaining why, and what you would change, is a large part of what is being taught \u2014 and it is what an interviewer will ask you about.' },
         ],
       },
     ],
@@ -874,7 +980,7 @@ export const COURSES = [
       {
         slug: 'hosting-and-deployment',
         name: 'Domains, hosting and deployment',
-        title: 'Website Hosting and Deployment Class in Meerut | VSM Scholars',
+        title: 'Website Hosting & Deployment Class in Meerut',
         description:
           'Take a site from your laptop to a live domain: hosting, DNS, SSL, file uploads and the checks to run before you tell a client it is live.',
         lead:
@@ -1069,7 +1175,7 @@ export const COURSES = [
       {
         slug: 'testing-and-publishing',
         name: 'Testing and publishing to the Play Store',
-        title: 'Publish an App to Google Play \u2014 Class in Meerut | VSM Scholars',
+        title: 'Publish an App to Google Play \u2014 Meerut Class',
         description:
           'Take an app from your laptop to the Play Store: testing on real devices, signing, store listing, and what gets a submission rejected.',
         lead:

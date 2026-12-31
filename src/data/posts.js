@@ -4,6 +4,9 @@ export const POSTS = [
 {
   slug: 'which-course-should-you-take',
   title: 'Which course should you take? A straight comparison of all five',
+    /* the headline above reads well on the page but runs past what Google
+       shows in a result, so the tab and search title are set separately */
+    seoTitle: 'Which Course Should You Take? A Comparison',
   description: 'Digital Marketing, Graphic Design, Video Editing, Web Development or App Development — what each one is actually like, who it suits, and how to tell which is yours.',
   date: '2026-12-29',
   read: 7,
