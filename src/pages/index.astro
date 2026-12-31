@@ -145,15 +145,7 @@ const schema: unknown[] = [
 </div></section>
 
 <section class="sec"><div class="wrap rvl">
- <p class="eyebrow">Near you</p>
- <h2 style="margin-top:12px">Students travel in from across the district.</h2>
- <p style="font-size:15px;color:var(--mut);margin-top:12px;max-width:62ch">Batch timings are set so students from outside Meerut city can make a round trip the same day. Here is what that looks like from where you are.</p>
- <div class="lgrid" style="margin-top:28px">
-  {LOCALS.filter((l)=>l.kind==='area').map((l)=>(
-   <LinkCard href={`/${l.slug}/`} title={l.h1} sub={l.eyebrow} icon="pin" />))}
- </div>
-
- <p class="eyebrow" style="margin-top:46px">Course guides</p>
+ <p class="eyebrow">Course guides</p>
  <div class="lgrid" style="margin-top:16px">
   {LOCALS.filter((l)=>l.kind!=='area').map((l)=>(
    <LinkCard href={`/${l.slug}/`} title={l.h1} sub={l.eyebrow} icon="book" />))}

@@ -375,10 +375,13 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .lgrid>*{grid-column:span 2}
 .lgrid>.lc:last-child:nth-child(3n+1){grid-column:3 / span 2}
 .lgrid>.lc:nth-last-child(2):nth-child(3n+1){grid-column:2 / span 2}
+/* Two up on a phone, not one. Eleven cards in a single column is a list of
+   boxes you scroll past rather than a set you look at. */
 @media(max-width:900px){
- .lgrid{grid-template-columns:1fr}
+ .lgrid{grid-template-columns:repeat(2,1fr)}
  .lgrid>*,.lgrid>.lc:last-child:nth-child(3n+1),
  .lgrid>.lc:nth-last-child(2):nth-child(3n+1){grid-column:auto}
+ .lgrid>.lc:last-child:nth-child(2n+1){grid-column:1 / -1;max-width:calc(50% - 7px);justify-self:center}
 }
 /* Link cards. They were flat panels with no sign they could be clicked:
    no arrow, no button, no lift. Each now carries a symbol, a corner arrow
@@ -1403,4 +1406,34 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
 @media(prefers-reduced-motion:reduce){
  .tstrack{animation:none;overflow-x:auto}
  .tstile:hover img{transform:none}
+}
+
+
+/* ---- Compact link cards on phones ---------------------------------------
+   This block is at the END of the file deliberately. Written higher up it
+   lost every property to the unqualified .lc rules further down: media
+   queries add no specificity, so a later rule at equal specificity wins
+   whatever the viewport. The symptom was a computed 15.5px title and 22px
+   padding on a 390px screen while the stylesheet plainly asked for 13px and
+   15px. The same trap swallowed three rounds of "make the logos bigger".
+
+   Two columns alone was not enough either: at desktop type a 39-character
+   title in a 170px column wraps to five lines, and because the rows are
+   equal height by design, the single longest title was setting the height of
+   all eleven cards. Hence the smaller type AND the three-line clamp. The
+   full title stays in the DOM for search engines and screen readers. */
+@media(max-width:620px){
+ .lgrid{gap:10px}
+ .lc{padding:15px 36px 15px 15px;border-radius:14px}
+ .lc::after{inset:2px;border-radius:12px}
+ a.lc::after{background-position:right 10px center;background-size:20px 20px}
+ .lc .lcic{width:26px;height:26px;border-radius:8px;margin-bottom:9px}
+ .lc .lcic svg{width:14px;height:14px}
+ .lc b{font-size:13px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden}
+ .lc span:not(.lcic){font-size:11.5px;margin-top:4px;line-height:1.42}
+}
+@media(max-width:339px){
+ .lgrid{grid-template-columns:1fr}
+ .lgrid>.lc:last-child:nth-child(2n+1){grid-column:auto;max-width:none}
 }
