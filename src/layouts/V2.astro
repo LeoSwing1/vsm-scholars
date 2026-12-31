@@ -429,7 +429,14 @@ const path = Astro.url.pathname;
   var timer=0, held=false;
 
   function step(){ return cards.length>1 ? cards[1].offsetLeft-cards[0].offsetLeft : track.clientWidth }
-  function current(){ var s=track.scrollLeft, st=step();
+  function current(){
+   /* At maximum scroll the last cards are on screen but can never reach the
+      left edge, so round(scrollLeft/step) tops out below the final index and
+      the last dots never light up -- on a 1440px viewport showing three of
+      five cards, dots 4 and 5 were unreachable. At the end, the last card is
+      the current one by definition. */
+   if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4) return cards.length-1;
+   var s=track.scrollLeft, st=step();
    return Math.max(0,Math.min(cards.length-1,Math.round(s/st))) }
   /* The slide used to be scrollTo({behavior:'smooth'}), whose duration the
      browser owns -- around half a second in Chrome, with a long slow tail that
@@ -441,16 +448,26 @@ const path = Astro.url.pathname;
    i=Math.max(0,Math.min(cards.length-1,i));
    var to=i*step();
    cancelAnimationFrame(anim);
+   track.style.scrollSnapType='';
    if(smooth===false||matchMedia('(prefers-reduced-motion: reduce)').matches){
     track.scrollLeft=to; sync(); return;
    }
-   var from=track.scrollLeft, d=to-from, t0=0, DUR=300;
+   var from=track.scrollLeft, d=to-from, t0=0, DUR=420;
    if(!d) return;
+   /* Snap has to come off for the duration. The track is scroll-snap-type:
+      x mandatory, and the browser re-snaps the moment scrollLeft is written,
+      so the first frame of the animation was being teleported to the next
+      card and the tween ended there -- a 376px jump in a single frame, which
+      is what made this read as a cut rather than a slide. Snap goes back on
+      at the end, over a position that is already exactly on a snap point, so
+      it has nothing left to correct. */
+   track.style.scrollSnapType='none';
+   function done(){ track.style.scrollSnapType=''; sync(); }
    anim=requestAnimationFrame(function run(t){
     if(!t0)t0=t;
     var k=Math.min(1,(t-t0)/DUR);
     track.scrollLeft=from+d*(1-Math.pow(1-k,3));   // ease-out cubic
-    if(k<1) anim=requestAnimationFrame(run); else sync();
+    if(k<1) anim=requestAnimationFrame(run); else { track.scrollLeft=to; done(); }
    });
   }
   function sync(){
