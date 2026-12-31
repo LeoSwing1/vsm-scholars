@@ -357,8 +357,29 @@ html.js .rvl.in{opacity:1;transform:none;transition:opacity .6s ease,transform .
 .prose p{font-size:15.5px;color:#3A453E;margin-top:14px;max-width:70ch}
 .prose h3{font-size:20px;margin-top:30px}
 .sticky{position:sticky;top:92px}
-.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-@media(max-width:900px){.lgrid{grid-template-columns:1fr}}
+/* Six columns, cards spanning two, rather than three columns of one.
+
+   That buys the half-column needed to centre a short last row. With three
+   columns, eleven cards land 3/3/3/2 and the odd pair sits hard left with a
+   card-sized hole beside it; four cards land 3/1 and the orphan sits alone in
+   the first column. Both read as something gone wrong rather than a deliberate
+   layout. On a six-column grid a two-card tail starts at column 2 and a single
+   orphan at column 3, so either one is centred under the rows above.
+
+   grid-auto-rows:1fr is the other half. Rows were sizing to their own tallest
+   card, so one title wrapping to two lines made that whole band 163px against
+   143px for the rest -- a step in the middle of the grid. Equal rows mean a
+   long title changes nothing outside its own card. */
+.lgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:30px;
+ grid-auto-rows:1fr}
+.lgrid>*{grid-column:span 2}
+.lgrid>.lc:last-child:nth-child(3n+1){grid-column:3 / span 2}
+.lgrid>.lc:nth-last-child(2):nth-child(3n+1){grid-column:2 / span 2}
+@media(max-width:900px){
+ .lgrid{grid-template-columns:1fr}
+ .lgrid>*,.lgrid>.lc:last-child:nth-child(3n+1),
+ .lgrid>.lc:nth-last-child(2):nth-child(3n+1){grid-column:auto}
+}
 /* Link cards. They were flat panels with no sign they could be clicked:
    no arrow, no button, no lift. Each now carries a symbol, a corner arrow
    that travels on hover, and real elevation. */
@@ -428,7 +449,16 @@ a.lc:hover::after,a.lc:focus-visible::after{background-image:url("data:image/svg
  transition:background-color .24s ease,border-color .24s ease,color .24s ease}
 .lc .lcic svg{width:17px;height:17px}
 a.lc:hover .lcic{background:#DFF3E7;border-color:color-mix(in srgb,var(--g) 40%,var(--line));color:var(--g)}
+/* The card is a column with the sub-line pushed to the bottom, so a title
+   that wraps to two lines grows upward into its own card instead of shoving
+   its sub-line down past the sub-lines beside it. Across a row every sub now
+   sits on one baseline whatever the titles do. */
+.lc{display:flex;flex-direction:column}
+.lc .lcic{flex:0 0 auto}
 .lc b{display:block;font-size:15.5px;line-height:1.3}
+/* :not(.lcic) matters -- the icon is a span too, and without it the icon
+   itself was taking the auto margin */
+.lc>span:not(.lcic){margin-top:auto;padding-top:5px}
 .lc span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.5}
 .lc .lcm{display:block;font-style:normal;margin-top:10px;font-size:11px;letter-spacing:.1em;
  text-transform:uppercase;font-weight:800;color:var(--gd)}
@@ -554,7 +584,14 @@ div.lc{padding-right:20px}          /* no arrow, so no room reserved for one */
 
 /* ---------- tablets: two up rather than one long column ---------- */
 @media(min-width:620px) and (max-width:940px){
- .pg,.wg,.hl,.tg,.lgrid{grid-template-columns:repeat(2,1fr)}
+ .pg,.wg,.hl,.tg{grid-template-columns:repeat(2,1fr)}
+ /* four columns, cards spanning two: a single trailing card centres the same
+    way it does on the wide layout */
+ .lgrid{grid-template-columns:repeat(4,1fr)}
+ .lgrid>*{grid-column:span 2}
+ .lgrid>.lc:last-child:nth-child(3n+1),
+ .lgrid>.lc:nth-last-child(2):nth-child(3n+1){grid-column:span 2}
+ .lgrid>.lc:last-child:nth-child(2n+1){grid-column:2 / span 2}
  .qg{grid-template-columns:repeat(2,1fr)}
 }
 @media(min-width:620px) and (max-width:940px){
