@@ -1,0 +1,37 @@
+---
+/* A thin single line of tool marks directly under the header.
+
+   Logos only, no names: at this height a row of marks is read as texture --
+   "these are the tools" -- in the half second before someone starts on the
+   headline. Names would turn it into a list demanding to be parsed, which is
+   the opposite of what a strip this size is for.
+
+   This is separate from the full Tools section further down the page, which
+   keeps its names and its explanation. The strip is recognition; that section
+   is the claim. */
+import { TOOLS } from '../data/tools.js';
+
+const files = import.meta.glob('../assets/logos/*.{svg,png}', { eager: true, import: 'default' });
+const logoFor = (slug: string) => {
+  const hit = Object.keys(files).find(p => p.split('/').pop()!.replace(/\.(svg|png)$/, '') === slug);
+  return hit ? (files[hit] as any) : null;
+};
+/* anything without a mark is dropped rather than shown as text, which would
+   read as a gap in a row of pictures */
+const marks = TOOLS.map((t: any) => ({ ...t, logo: logoFor(t.slug) })).filter((t: any) => t.logo);
+/* doubled so the loop closes seamlessly; the set is wider than any viewport,
+   so no mark is ever on screen twice */
+const loop = [...marks, ...marks];
+---
+{marks.length > 0 && (
+<div class="tstrip" role="region" aria-label={`${marks.length} tools taught across the courses`}>
+  <div class="tstrack">
+    {loop.map((t: any, i: number) => (
+      <div class="tstile" aria-hidden={i >= marks.length ? 'true' : 'false'}>
+        <img src={t.logo.src} alt={i < marks.length ? t.name : ''} width={t.logo.width} height={t.logo.height}
+             loading="lazy" decoding="async" />
+      </div>
+    ))}
+  </div>
+</div>
+)}

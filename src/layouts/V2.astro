@@ -2,6 +2,7 @@
 import '../styles/ns.css';
 import Head from '../components/Head.astro';
 import { SITE } from '../config/site.js';
+import ToolStrip from '../components/ToolStrip.astro';
 import { COURSES } from '../data/courses.js';
 import { PROOF, LOCATIONS } from '../config/proof.js';
 const { title, description, schema = [], noindex = false } = Astro.props;
@@ -52,6 +53,8 @@ const path = Astro.url.pathname;
   </button>
  </div>
 </div></header>
+
+<ToolStrip />
 
 <div class="mmenu" id="mmenu" hidden>
  <div class="mmhead">
