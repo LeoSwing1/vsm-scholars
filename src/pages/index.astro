@@ -1,5 +1,7 @@
 ---
 import V2 from '../layouts/V2.astro';
+import HeroShader from '../components/HeroShader.astro';
+import Campus from '../components/Campus.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Reviews from '../components/Reviews.astro';
 import ReviewWall from '../components/ReviewWall.astro';
@@ -37,7 +39,7 @@ const schema: unknown[] = [
 <V2 title={title} description={description} schema={schema}>
 
 
-<section class="hero"><div class="wrap hgrid">
+<section class="hero"><HeroShader /><div class="wrap hgrid">
  <div>
   <div class="rot">
    <button class="ra" type="button" data-rot="-1" aria-label="Previous">&lsaquo;</button>
@@ -77,8 +79,8 @@ const schema: unknown[] = [
 
 <section class="sec soft"><div class="wrap rvl"><CourseRail /></div></section>
 <LogoWall />
-<LogoWall set="clients" />
 <LogoWall set="partners" />
+<Campus />
 
 <section class="sec" id="curriculum"><div class="wrap rvl">
  <p class="eyebrow">Curriculum</p>

@@ -1,0 +1,123 @@
+---
+/* Aurora: slow bands of brand light, drawn as a single full-screen fragment
+   shader. One triangle, no geometry, no per-frame CPU work beyond a uniform
+   update — the GPU does the rest, which is why vsmgrowth.com's equivalent
+   holds 139fps where this site's CPU canvas sits at 60.
+
+   Falls back to the flat hero background when WebGL2 is unavailable or the
+   visitor prefers reduced motion, and stops drawing entirely when scrolled
+   out of view. */
+---
+<div class="aur" aria-hidden="true"><canvas data-aur></canvas></div>
+
+<script>
+(function(){
+  const host = document.querySelector('.aur');
+  const cv = host && host.querySelector('canvas');
+  if (!cv) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const gl = cv.getContext('webgl2', { antialias:false, alpha:false, depth:false, powerPreference:'low-power' });
+  if (!gl) return;
+
+  const VS = `#version 300 es
+  in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+
+  /* Heightfield: terrain ridges running to a horizon. The contour lines are
+     derived from fbm, so the ridge spacing carries the noise rather than
+     being drawn as geometry.
+
+     Two things keep the copy readable, both learned the hard way on the
+     aurora version: the whole field is tone-mapped so no animation phase can
+     clip to flat colour, and the left side — where the headline sits — is
+     held well below the ridge peaks. */
+  const FS = `#version 300 es
+  precision highp float;
+  uniform vec2 R; uniform float T; out vec4 o;
+  #define G vec3(0.071,0.788,0.392)
+  #define B vec3(0.251,0.627,1.000)
+  #define D vec3(0.784,0.176,0.176)
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+  void main(){
+   vec2 u=(gl_FragCoord.xy-.5*R)/R.y;
+   vec3 col=vec3(0.012,0.024,0.018);
+   float horizon=.07;
+   if(u.y<horizon){
+    float z=1.0/(horizon-u.y+.035);
+    vec2 p=vec2(u.x*z*.55, z*.42 - T*.30);
+    float hgt=fbm(p*1.25)*1.0 + fbm(p*3.1)*.22;
+    float line=abs(fract(hgt*13.0 - T*.12)-.5);
+    float w=fwidth(hgt*13.0)*1.1+.012;
+    float g=smoothstep(w,0.,line-.028);
+    float fade=exp(-z*.085);
+    vec3 c=mix(G,B,clamp(hgt*.8,0.,1.));
+    c=mix(c,D,smoothstep(.72,1.05,hgt)*.5);
+    col+=c*g*fade*.92;
+    col+=c*.028*fade;
+   }
+   col+=G*.040*pow(max(0.,1.-abs(u.y-horizon)*4.2),3.);
+   float guard=smoothstep(-0.95,-0.05,u.x);
+   col*=mix(0.40,1.0,guard);
+   col=col/(1.0+col);
+   o=vec4(pow(col,vec3(.90)),1.);
+  }`;
+
+  function sh(t, src){ const s=gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uR = gl.getUniformLocation(pr,'R'), uT = gl.getUniformLocation(pr,'T');
+
+  /* Half resolution. These are soft gradients with no fine detail, so the
+     extra pixels of a full-DPR buffer buy nothing and cost real milliseconds
+     on a phone. */
+  function size(){
+    const r = host.getBoundingClientRect();
+    const s = Math.min(window.devicePixelRatio || 1, 1.5) * 0.5;
+    cv.width  = Math.max(2, Math.round(r.width  * s));
+    cv.height = Math.max(2, Math.round(r.height * s));
+  }
+  size();
+  let ro; try { ro = new ResizeObserver(size); ro.observe(host); } catch(e){ addEventListener('resize', size); }
+
+  let vis = true, raf = 0;
+  try {
+    new IntersectionObserver(es => {
+      vis = es[0].isIntersecting;
+      if (vis && !raf) raf = requestAnimationFrame(tick);
+    }, { rootMargin:'120px' }).observe(host);
+  } catch(e){}
+
+  const t0 = performance.now();
+  function tick(){
+    raf = 0;
+    if (!vis) return;
+    gl.viewport(0,0,cv.width,cv.height);
+    gl.uniform2f(uR, cv.width, cv.height);
+    gl.uniform1f(uT, (performance.now()-t0)/1000);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    raf = requestAnimationFrame(tick);
+  }
+  host.classList.add('on');
+  /* the hero's radial green wash was lighting a flat background; with the
+     shader behind it, it stacks on top and greys out the first headline
+     line. Retire it only once the shader is actually drawing. */
+  const hero = host.closest('.hero');
+  if (hero) hero.classList.add('has-aur');
+  raf = requestAnimationFrame(tick);
+})();
+</script>

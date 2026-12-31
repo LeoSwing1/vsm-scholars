@@ -1,0 +1,32 @@
+---
+/* Real photographs of the Meerut classroom. The site had none until now,
+   which for an institute is the single weakest thing it could lack.
+
+   Shot from the back of the room, so no student's face is identifiable —
+   worth keeping that framing for anything added later. */
+const files = import.meta.glob('../assets/campus/*.jpg', { eager: true, query: '?url', import: 'default' });
+const pick = (n: string) => Object.entries(files).find(([p]) => p.includes(n))?.[1] as string | undefined;
+
+const shots = [
+  { src: pick('classroom-wide'),  alt: 'A batch in session at the Meerut classroom, watching a live walkthrough on the main screen.', cap: 'Meerut campus \u2014 a batch mid-session' },
+  { src: pick('classroom-room'),  alt: 'Students at their desks during a digital marketing class in Meerut.', cap: 'Morning and evening batches, six days a week' },
+  { src: pick('classroom-close'), alt: 'Trainer walking a batch through work on screen at VSM Scholars, Meerut.', cap: 'Trainers who still ship client work' },
+].filter(s => s.src);
+---
+{shots.length > 0 && (
+<section class="sec cam">
+  <div class="wrap rvl">
+    <p class="eyebrow">Our campuses</p>
+    <h2>Two campuses. One standard.</h2>
+    <p class="lede">Meerut and Noida run the same curriculum, the same live client accounts and the same trainers’ standard. Below is Meerut, mid-session — not a stock photo of somebody else’s campus.</p>
+  </div>
+  <div class="wrap camgrid rvl">
+    {shots.map((s, i) => (
+      <figure class:list={['camfig', i === 0 && 'lead']}>
+        <img src={s.src} alt={s.alt} width="1400" height="1070" loading="lazy" decoding="async" />
+        <figcaption class="camcap">{s.cap}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+)}

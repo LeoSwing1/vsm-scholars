@@ -1022,14 +1022,16 @@ html:not(.js) #sp{display:none}
 .lwrail:hover .lwtrack,.lwrail:focus-within .lwtrack{animation-play-state:paused}
 
 .lwtile{flex:0 0 auto;display:grid;place-items:center;
- height:clamp(78px,7.4vw,112px);min-width:clamp(168px,17vw,252px);padding:0 clamp(18px,1.8vw,30px);
- border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--e1)}
-.lwtile img{height:clamp(38px,3.9vw,54px);width:auto;max-width:clamp(140px,14vw,196px);object-fit:contain;display:block;
+ height:clamp(78px,7.4vw,112px);min-width:clamp(150px,15vw,224px);
+ padding:0 clamp(20px,2.2vw,38px);
+ border:0;background:none;box-shadow:none}
+.lwtile img{height:clamp(40px,4.1vw,58px);width:auto;max-width:clamp(146px,15vw,204px);object-fit:contain;display:block;
  filter:saturate(.94);transition:filter .22s ease,transform .22s ease}
 /* a wall of marks alone sizes each tile to its logo instead of a fixed
    min-width, which left wide wordmarks floating in empty space */
-.lw.marks .lwtile{min-width:clamp(178px,19vw,342px);padding:0 clamp(16px,1.6vw,26px)}
-.lw.marks .lwtile img{height:clamp(46px,4.9vw,70px);max-width:clamp(168px,18vw,296px)}
+.lw.marks .lwtile{min-width:clamp(160px,17vw,300px);padding:0 clamp(20px,2.4vw,42px)}
+.lw.marks .lwtile img{height:clamp(50px,5.4vw,78px);max-width:clamp(176px,19vw,312px);
+ mix-blend-mode:multiply}
 .lwtile:hover img{filter:none;transform:scale(1.05)}
 .lwmark{font-family:var(--d);font-weight:700;font-size:clamp(14px,1.35vw,19px);letter-spacing:-.01em;color:var(--ink);
  white-space:nowrap;opacity:.84}
@@ -1037,8 +1039,8 @@ html:not(.js) #sp{display:none}
 @keyframes lwscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 @media(max-width:760px){
- .lwtile{height:62px;min-width:124px;padding:0 14px}
- .lwtile img{height:30px;max-width:104px}
+ .lwtile{height:64px;min-width:112px;padding:0 16px}
+ .lwtile img{height:34px;max-width:112px}
  .lwmark{font-size:12px}
  .lwrail{gap:7px}
  .lwtrack{gap:7px}
@@ -1149,3 +1151,38 @@ html:not(.js) #sp{display:none}
 
 /* in-page anchors sit under the sticky header without this */
 #modules,#demo{scroll-margin-top:clamp(84px,9vh,112px)}
+
+/* the hero's WebGL aurora; fades in only once it is actually drawing */
+.aur{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+ opacity:0;transition:opacity .9s ease}
+.aur.on{opacity:1}
+.aur canvas{width:100%;height:100%;display:block}
+.hero>*:not(.aur){position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.aur{display:none}}
+
+/* `.hero>*:not(.constel)` above sets every hero child to position:relative,
+   which caught .aur too and collapsed the shader into a 720px block in the
+   flow instead of a backdrop behind the whole 1600px hero. Same specificity,
+   declared later, so this wins. Same trap as the 30px logo cap. */
+.hero>.aur{position:absolute;inset:0;z-index:0}
+.hero.has-aur::before{opacity:0}
+
+/* ---------- classroom photographs ---------- */
+.cam .lede{max-width:56ch}
+.camgrid{margin-top:clamp(20px,2.4vw,34px);display:grid;gap:clamp(10px,1.2vw,18px);
+ grid-template-columns:repeat(2,1fr)}
+.camfig{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--soft);
+ box-shadow:var(--e1)}
+.camfig.lead{grid-column:1 / -1}
+.camfig img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1400/1070;
+ transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.camfig.lead img{aspect-ratio:21/9}
+.camfig:hover img{transform:scale(1.025)}
+.camcap{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 14px;
+ font-size:clamp(12.5px,1.15vw,14.5px);font-weight:600;color:#fff;
+ background:linear-gradient(transparent,rgba(5,10,7,.76))}
+@media(max-width:700px){
+ .camgrid{grid-template-columns:1fr}
+ .camfig.lead img{aspect-ratio:16/10}
+}
+@media(prefers-reduced-motion:reduce){.camfig:hover img{transform:none}}
