@@ -974,13 +974,40 @@ html:not(.js) #sp{display:none}
 #sp.done .spdoors i:nth-child(4){--dx:100%;--dy:100%}
 @keyframes spOpen{to{transform:translate(var(--dx),var(--dy))}}
 #sp .spstack{position:relative;z-index:2}
+/* The glow has to leave with the panels. #sp.done makes the splash background
+   transparent, so anything left painting inside it -- this radial wash
+   included -- sits on top of the revealed page. It was rendering as a large
+   soft green disc over the hero. */
 #sp::before{z-index:1}
-#sp.done .spstack{animation:spBlast .78s cubic-bezier(.45,0,.7,.4) forwards}
-@keyframes spBlast{
- 0%{transform:scale(1.08);opacity:1}
- 62%{opacity:1}
- 100%{transform:scale(3);opacity:0}
+#sp.done::before{animation:spDrop .22s ease forwards}
+/* The badge comes BACK and does the zooming.
+
+   It could not zoom before because it was not there: .splogo runs spLeave at
+   540ms and holds opacity 0, so by the time the exit fires the stack was
+   scaling an invisible element. That is the whole reason the zoom could not
+   be seen -- the wordmark was the only thing left on screen.
+
+   So the zoom moves off the stack and onto the badge. #sp.done replaces
+   .splogo's animation outright, which cancels the spLeave that was holding
+   it hidden: it snaps back in over the first 15% and then rushes the camera
+   while the quadrants open behind it.
+
+   4.5x is set by the asset rather than by taste -- the badge is 384px drawn
+   at 84px, so 4.57x is where it starts inventing pixels. The old 192px file
+   capped this at 2.3x, which is why earlier attempts at a big zoom looked
+   soft. Opaque to 72% so it reads as a zoom and not a fade. */
+#sp.done .splogo{animation:spRush .76s cubic-bezier(.4,0,.6,.55) forwards}
+@keyframes spRush{
+ 0%{opacity:0;transform:scale(.72)}
+ 15%{opacity:1;transform:scale(1)}
+ 72%{opacity:1}
+ 100%{opacity:0;transform:scale(4.5)}
 }
+/* the stack itself barely moves now; it only carries the badge */
+#sp.done .spstack{animation:spBlast .76s ease-out forwards}
+@keyframes spBlast{from{transform:scale(1.08)}to{transform:scale(1.25)}}
+/* the ring would become a huge green disc at any real zoom, so it goes early */
+#sp.done .sppulse{animation:spDrop .18s ease forwards}
 /* the name and the progress bar are not meant to fly -- they drop away early
    so the mark is the only thing left travelling */
 #sp.done .spname,#sp.done .spprog,#sp.done .spskip{animation:spDrop .2s ease forwards}

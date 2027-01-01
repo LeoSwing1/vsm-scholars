@@ -26,7 +26,14 @@ const path = Astro.url.pathname;
  <div class="spdoors" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div class="spstack">
   <span class="sppulse" aria-hidden="true"></span>
-  <div class="splogo"><img src="/assets/img/logo-badge.png" alt="" width="84" height="84" /></div>
+  <!-- A separate, larger file for the splash only: it is the one place the
+       badge is scaled (4.5x on exit, so 378px at peak), while everywhere else
+       it renders at 34-40px where the 192px file is already more than enough.
+       This copy is flattened onto #060B08 rather than kept transparent -- the
+       alpha channel and the baked drop shadow were most of its weight, and it
+       only ever sits on that exact colour. If the splash background changes,
+       this file has to be regenerated or a dark square will show. -->
+  <div class="splogo"><img src="/assets/img/logo-splash.webp" alt="" width="84" height="84" fetchpriority="high" /></div>
   <div class="spname"><span>VSM</span><span class="spg">Scholars</span></div>
   <div class="spprog">
    <span class="sptrack"><i id="spb" class="spfill"></i></span>
