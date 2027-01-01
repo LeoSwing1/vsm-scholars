@@ -43,7 +43,12 @@ h2{font-size:clamp(25px,3.2vw,52px)}
 /* announcement + header */
 .ann{background:var(--ink);color:#CFE8DA;font-size:12.5px;padding:9px 0;text-align:center}
 .ann b{color:var(--g2);font-weight:600}
-.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* The header casts a shadow as well as drawing its rule. Everything here is
+   white on white -- white header, white page, transparent strip -- so space
+   alone could not separate them and the tool marks kept reading as part of
+   the navigation. A hairline is a join; a shadow is a layer above. */
+.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--line);box-shadow:0 6px 16px rgba(10,15,12,.055)}
 .hdin{display:flex;align-items:center;gap:26px;height:68px}
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
 .brand img{width:40px;height:40px;border-radius:50%}
@@ -1464,7 +1469,7 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
    hairline between, and no way to tell where the navigation ended. The
    padding is the gap, since there is no longer a border to do that job. */
 .tstrip{position:relative;overflow:hidden;background:transparent;
- padding:clamp(16px,2.2vw,30px) 0 clamp(6px,1vw,14px);
+ padding:clamp(11px,1.4vw,17px) 0 clamp(9px,1.2vw,15px);
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 /* The spacing is doing real work: a mark and its twin in the duplicated half
@@ -1473,7 +1478,7 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
    half came to 2688px against a 2560px viewport -- 128px of margin, less than
    one tile, so a mark and its twin were both partly visible at the two edges. */
 .tstrack{display:flex;align-items:center;gap:clamp(68px,7.6vw,150px);width:max-content;
- padding:clamp(17px,1.9vw,25px) 0;will-change:transform;
+ padding:0;will-change:transform;
  animation:tsroll 62s linear infinite}
 .tstile{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
  height:clamp(22px,2.1vw,30px)}
