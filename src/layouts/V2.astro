@@ -16,7 +16,17 @@ const path = Astro.url.pathname;
 <Head title={title} description={description} schema={schema} noindex={noindex} />
 <script is:inline>/* Decided here, in the head, because it has to be settled before the first
    paint -- a class added later would flash the splash and then hide it. */
-(function(){var c='js';try{if(sessionStorage.getItem('sp.seen'))c+=' spseen'}catch(e){}
+(function(){var c='js';
+try{
+ /* A reload is someone deliberately asking for the page again, so it counts
+    as an arrival and the splash plays. Only following a link within the site
+    skips it. Without this the splash was unreachable for the rest of the
+    tab's life, which is wrong for anyone checking their own site. */
+ var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||null;
+ var reload = n ? n.type==='reload'
+                : (performance.navigation && performance.navigation.type===1);
+ if(!reload && sessionStorage.getItem('sp.seen')) c+=' spseen';
+}catch(e){}
 document.documentElement.className=c})()</script>
 </head>
 <body>

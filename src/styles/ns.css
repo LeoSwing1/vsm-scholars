@@ -499,7 +499,10 @@ div.lc{cursor:default}
 .revrail{margin-top:clamp(32px,4vw,52px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .revtrack{display:flex;gap:16px;width:max-content;animation:revscroll 58s linear infinite}
-.revrail:hover .revtrack,.revrail:focus-within .revtrack{animation-play-state:paused}
+/* Pointer no longer stops these. Keyboard focus still does: someone tabbing
+   into a moving row has to be able to read it, and that is a different
+   situation from a pointer happening to rest on one. */
+.revrail:focus-within .revtrack{animation-play-state:paused}
 @keyframes revscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.revtrack{animation:none;overflow-x:auto;width:auto}
  .revrail{mask-image:none;-webkit-mask-image:none}}
@@ -656,7 +659,7 @@ div.lc{cursor:default}
  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .walltrack{display:flex;gap:14px;width:max-content;animation:wallscroll var(--dur,56s) linear infinite}
 .wallrow.rev .walltrack{animation-direction:reverse}
-.wallrow:hover .walltrack,.wallrow:focus-within .walltrack{animation-play-state:paused}
+.wallrow:focus-within .walltrack{animation-play-state:paused}
 @keyframes wallscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){
  .walltrack{animation:none}
@@ -1149,7 +1152,7 @@ html.spseen #sp{display:none}
 .lwtrack{display:flex;width:max-content;gap:clamp(9px,.9vw,14px);will-change:transform;
  animation:lwscroll 96s linear infinite}
 .lwtrack.rev{animation-direction:reverse;animation-duration:112s}
-.lwrail:hover .lwtrack,.lwrail:focus-within .lwtrack{animation-play-state:paused}
+.lwrail:focus-within .lwtrack{animation-play-state:paused}
 
 .lwtile{flex:0 0 auto;display:grid;place-items:center;
  height:clamp(78px,7.4vw,112px);min-width:clamp(150px,15vw,224px);
