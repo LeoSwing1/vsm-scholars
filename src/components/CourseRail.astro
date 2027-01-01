@@ -15,14 +15,11 @@ const bannerFor = (slug: string) =>
    <p class="eyebrow">Programs</p>
    <h2 style="margin-top:12px">{COURSES.length} courses. Each one ends with a portfolio.</h2>
   </div>
-  <div class="railnav">
-   <button type="button" data-rail-prev aria-label="Previous course">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-   <button type="button" data-rail-next aria-label="Next course">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
  </div>
 
+ <!-- The arrows sit over the cards, not up in the heading. Up there they
+      are a long way from the thing they move and easy to miss entirely. -->
+ <div class="railstage">
  <div class="railtrack" data-rail-track tabindex="0" role="region" aria-label="Courses, scroll sideways">
   {COURSES.map((c, i) => (
    <article class="rcard" data-i={i} style={courseVars(c.slug)}>
@@ -55,6 +52,13 @@ const bannerFor = (slug: string) =>
      </button>
     </div>
    </article>))}
+ </div>
+  <div class="railnav">
+   <button type="button" data-rail-prev aria-label="Previous course">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+   <button type="button" data-rail-next aria-label="Next course">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
  </div>
 
  <div class="raildots" data-rail-dots>

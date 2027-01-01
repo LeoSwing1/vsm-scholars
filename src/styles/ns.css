@@ -578,7 +578,12 @@ div.lc{cursor:default}
 .rail{position:relative}
 .railhead{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .railhead>div:first-child{flex:1;min-width:0}
-.railnav{display:flex;gap:8px}
+.railstage{position:relative}
+/* Centred on the cards rather than the whole stage: the track carries a 30px
+   top margin, and without matching it here the arrows ride high. */
+.railnav{position:absolute;inset:30px -8px 0;z-index:3;display:flex;align-items:center;
+ justify-content:space-between;pointer-events:none}
+.railnav button{pointer-events:auto;box-shadow:0 8px 24px rgba(12,32,22,.18)}
 .railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;
  display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:.16s}
 .railnav button:hover:not(:disabled){border-color:var(--g);color:var(--g)}
