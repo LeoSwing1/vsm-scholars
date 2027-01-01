@@ -14,7 +14,10 @@ const path = Astro.url.pathname;
 <html lang="en" class="no-js">
 <head>
 <Head title={title} description={description} schema={schema} noindex={noindex} />
-<script is:inline>document.documentElement.className='js'</script>
+<script is:inline>/* Decided here, in the head, because it has to be settled before the first
+   paint -- a class added later would flash the splash and then hide it. */
+(function(){var c='js';try{if(sessionStorage.getItem('sp.seen'))c+=' spseen'}catch(e){}
+document.documentElement.className=c})()</script>
 </head>
 <body>
 
@@ -296,6 +299,13 @@ const path = Astro.url.pathname;
  /* ---- splash ---- */
  var sp=document.getElementById('sp'),b=document.getElementById('spb'),t=document.getElementById('spp'),
      p=0,done=false;
+ /* The splash is an arrival, and you only arrive once. It used to replay in
+    full on every internal link: 2.8s at the logo per page, so five pages in
+    the visitor had watched the same animation for fourteen seconds. It now
+    runs on the first view of a session and never again until the tab closes.
+    The head has already hidden it; this clears it from the document. */
+ if(document.documentElement.classList.contains('spseen')){ if(sp){sp.remove();} sp=null; }
+ else { try{ sessionStorage.setItem('sp.seen','1') }catch(e){} }
  function wipe(){
   if(!sp) return;
   sp.classList.add('done');
@@ -305,7 +315,7 @@ const path = Astro.url.pathname;
   setTimeout(function(){ sp.remove(); }, 1000);   /* 720ms flight + 260ms clear */
  }
 
- {
+ if(sp){
   /* The number follows what has actually happened: parsing, then fonts,
      then the window load event. It eases toward whichever milestone has
      been reached rather than running a fixed sweep, so a fast connection
@@ -323,11 +333,18 @@ const path = Astro.url.pathname;
   else document.addEventListener('DOMContentLoaded',function(){ceil=55});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ceil=Math.max(ceil,82)});
   addEventListener('load',function(){ceil=100});
-  /* never let it sit still: it creeps toward the next milestone, and
-     toward 100 as MIN approaches, so the bar is always moving */
+  /* The pace is set by time, and the milestones cap it -- the reverse of
+     what this did before. With max() the milestones were a target, so on a
+     fast connection `load` set the ceiling to 100 and the bar raced there
+     in about 1.3s, then sat at a full bar reading 100 for another 650ms
+     while the exit waited for MIN. A finished bar that keeps you waiting
+     reads as a hang. With min() the number climbs to 96 over exactly the
+     time the splash will be up, and only finish() ever writes 100, so the
+     bar completes as the screen leaves. On a slow page the milestone still
+     caps it, which is honest: it is waiting on the document, not the clock. */
   var iv=setInterval(function(){
    var floor=Math.min(96, ((since()-T0)/MIN)*96);
-   var want=Math.max(ceil, floor);
+   var want=Math.min(ceil, floor);
    if(p<want) set(p+Math.max(0.8,(want-p)*0.16));
   },45);
   function finish(){
