@@ -19,27 +19,34 @@ const path = Astro.url.pathname;
 <body>
 
 <div id="sp" aria-hidden="true">
+ <!-- Laid out like the agency site's loader: the mark centred with a soft
+      glow, and a single meta row pinned to the bottom -- count at the left,
+      a 1px rule filling across, the line of identity at the right. The old
+      layout stacked everything in the middle, which read as a generic
+      progress screen rather than as a brand holding the door. -->
  <!-- The darkness is four panels, not one background. On exit they slide out
-      diagonally, which opens the page from the centre using nothing but
-      transforms. A mask would read the same but cannot be composited: the
-      measured cost was 30fps against 60 for these. -->
+      diagonally, which opens the page using nothing but transforms. A mask
+      reads the same but cannot be composited: measured 30fps against 60. -->
  <div class="spdoors" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+ <button class="spskip" id="spskip" type="button">Skip</button>
+
  <div class="spstack">
   <span class="sppulse" aria-hidden="true"></span>
-  <!-- A separate, larger file for the splash only: it is the one place the
-       badge is scaled (4.5x on exit, so 378px at peak), while everywhere else
-       it renders at 34-40px where the 192px file is already more than enough.
-       This copy is flattened onto #060B08 rather than kept transparent -- the
-       alpha channel and the baked drop shadow were most of its weight, and it
-       only ever sits on that exact colour. If the splash background changes,
-       this file has to be regenerated or a dark square will show. -->
-  <div class="splogo"><img src="/assets/img/logo-splash.webp" alt="" width="84" height="84" fetchpriority="high" /></div>
+  <!-- A larger file for the splash alone: this is the one place the badge is
+       scaled up, while everywhere else it renders at 34-40px where the 192px
+       file is plenty. Kept transparent, not flattened onto the background --
+       the badge is still on screen after the panels open, so a baked backing
+       would show as a dark box over the page. -->
+  <div class="splogo"><img src="/assets/img/logo-splash.webp" alt="" width="200" height="200" fetchpriority="high" /></div>
   <div class="spname"><span>VSM</span><span class="spg">Scholars</span></div>
-  <div class="spprog">
-   <span class="sptrack"><i id="spb" class="spfill"></i></span>
-   <span class="sppct"><em>Loading</em><b id="spp">1%</b></span>
-  </div>
-  <p class="spskip" id="spskip">Tap anywhere to enter &rarr;</p>
+  <p class="sptag">The Digital School</p>
+ </div>
+
+ <div class="spmeta">
+  <span class="spcount" id="spp">000</span>
+  <span class="spline"><i id="spb"></i></span>
+  <span class="spwho">VSM SCHOLARS / MEERUT &amp; NOIDA</span>
  </div>
 </div>
 <div class="navbar-load" id="navload" aria-hidden="true"><i></i></div>
@@ -307,7 +314,10 @@ const path = Astro.url.pathname;
   function set(v){
    p=Math.min(100,Math.max(p,v));
    if(b)b.style.width=p+'%';
-   if(t)t.textContent=Math.round(p)+'%';
+   /* zero-padded to three digits so the numeral never changes width as it
+      climbs: 007 and 100 occupy the same box, and the row beside it does not
+      shift. The trailing % is gone with it -- the count IS the measurement. */
+   if(t)t.textContent=String(Math.round(p)).padStart(3,'0');
   }
   if(document.readyState!=='loading') ceil=55;
   else document.addEventListener('DOMContentLoaded',function(){ceil=55});

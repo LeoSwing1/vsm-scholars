@@ -6,6 +6,9 @@
  --g:#0FA958; --g2:#16C964; --gd:#0A7B3F; --gb:#12C062;
  --mut:#5B6660; --dim:#9FB0A6; --bg:#fff; --soft:#F5F8F6;
  --f:Jak,system-ui,sans-serif; --d:Geist,system-ui,sans-serif;
+ /* System mono for the loader numerals. The splash is the first paint, and a
+    webfont request there would hold up the only thing on screen. */
+ --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
  --wrapmax:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -547,7 +550,8 @@ div.lc{cursor:default}
  .phead{padding:26px 0}
  .ann{display:none}
  .hd{position:static}
- .splogo{width:56px;height:56px}
+ /* the splash logo override for short landscape screens now lives at the end
+    of the file, with the rest of the splash rules -- see the note there */
 }
 
 /* ---------- tablets: two up rather than one long column ---------- */
@@ -1020,52 +1024,87 @@ html:not(.js) #sp{display:none}
 
 
 
-.splogo{position:absolute;width:clamp(62px,11vw,88px);aspect-ratio:1;border-radius:50%;opacity:0;
- animation:spLand .44s cubic-bezier(.16,1.1,.3,1) both, spLeave .36s cubic-bezier(.55,0,.9,.35) .54s forwards}
-.splogo img{width:100%;height:100%;display:block;border-radius:50%}
-.sppulse{position:absolute;width:clamp(62px,11vw,88px);aspect-ratio:1;border-radius:50%;
- border:2px solid var(--g2);opacity:0;animation:spPulse .66s cubic-bezier(.2,.7,.3,1) .18s forwards}
+/* ---- Splash: the agency site's loader layout ---------------------------
+   The mark centred with a soft glow, and one meta row pinned to the bottom:
+   count at the left, a 1px rule running across, the line of identity at the
+   right. The previous layout stacked logo, wordmark and a short centred bar
+   in the middle of the screen, which reads as a generic progress dialog.
+   Pushing the measurements to the edges is what makes it read as a brand
+   holding the door rather than software loading.
 
+   The numerals are monospace and zero-padded so the count never reflows as
+   it climbs -- 007 to 100 occupies exactly the same box. A system mono stack
+   rather than a webfont: this is the first paint, and a font request here
+   would delay the only thing on screen. */
+.splogo{position:absolute;width:clamp(120px,19vw,200px);aspect-ratio:1;opacity:0;
+ animation:spLand .52s cubic-bezier(.16,1.1,.3,1) both}
+.splogo img{width:100%;height:100%;display:block}
+.sppulse{position:absolute;width:clamp(120px,19vw,200px);aspect-ratio:1;border-radius:50%;
+ border:1px solid var(--g2);opacity:0;animation:spPulse .8s cubic-bezier(.2,.7,.3,1) .2s forwards}
 .spname{position:absolute;display:flex;align-items:baseline;gap:.34em;white-space:nowrap;opacity:0;
- animation:spRise .48s cubic-bezier(.2,.8,.25,1) .64s both}
+ animation:spRise .6s cubic-bezier(.16,1,.3,1) .5s both}
 .spname span{color:#fff;font-family:var(--d);font-weight:800;text-transform:uppercase;
- font-size:clamp(17px,3.1vw,30px);letter-spacing:.4em;display:inline-block}
+ font-size:clamp(17px,2.5vw,27px);letter-spacing:.4em}
 .spname .spg{color:var(--g2)}
+.sptag{position:absolute;margin:0;opacity:0;color:rgba(255,255,255,.42);
+ font-size:clamp(10px,1.1vw,12px);letter-spacing:.34em;text-transform:uppercase;
+ font-family:var(--mono);animation:spTag .5s ease .78s both}
 
-.spprog{position:absolute;width:min(250px,58vw);opacity:0;animation:spBarIn .3s ease .86s both}
-.sptrack{display:block;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
-.spfill{display:block;height:100%;width:1%;border-radius:3px;
- background:linear-gradient(90deg,var(--g),#5BF09A);box-shadow:0 0 10px rgba(22,201,100,.55);
- transition:width .22s cubic-bezier(.3,.8,.4,1)}
-.sppct{display:flex;justify-content:space-between;margin-top:9px;font-family:var(--d);
- font-size:10.5px;letter-spacing:.2em;font-weight:800}
-.sppct em{font-style:normal;color:rgba(255,255,255,.5)}
-.sppct b{color:var(--g2);font-variant-numeric:tabular-nums}
+/* the bottom row */
+.spmeta{position:absolute;left:0;right:0;bottom:clamp(26px,4.2vh,44px);z-index:2;
+ display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);
+ padding:0 clamp(18px,5vw,78px);opacity:0;animation:spMeta .5s ease .62s both;
+ font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.52)}
+.spcount{flex:0 0 auto;font-size:14px;font-weight:500;color:#F2F0EB;font-variant-numeric:tabular-nums}
+.spline{flex:1 1 auto;display:block;height:1px;background:rgba(255,255,255,.17);overflow:hidden}
+.spline i{display:block;height:100%;width:0%;background:var(--g2);
+ transform-origin:left center}
+.spwho{flex:0 0 auto;text-transform:uppercase;white-space:nowrap}
+@media(max-width:700px){ .spwho{display:none} }
 
-.spskip{position:absolute;top:calc(50% + clamp(96px,17vw,150px));left:50%;margin:0;
- transform:translateX(-50%) translateY(6px);white-space:nowrap;
- font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;
- color:rgba(255,255,255,.4);opacity:0;transition:opacity .5s,transform .5s}
-.spskip.on{opacity:1;transform:translateX(-50%)}
+/* the skip control, top right */
+.spskip{position:absolute;top:clamp(16px,3vh,26px);right:clamp(16px,4vw,30px);z-index:3;
+ appearance:none;border:1px solid rgba(255,255,255,.18);background:transparent;
+ color:rgba(255,255,255,.66);font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+ padding:8px 16px;border-radius:999px;cursor:pointer;opacity:0;
+ animation:spMeta .4s ease 1s both;transition:border-color .2s ease,color .2s ease}
+.spskip:hover,.spskip:focus-visible{border-color:rgba(255,255,255,.45);color:#fff}
+.spskip:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
 
 @keyframes spLand{
  0%{opacity:0;transform:scale(.46) translateY(12px);filter:blur(8px)}
- 55%{opacity:1;filter:blur(0) drop-shadow(0 0 24px rgba(22,201,100,.55))}
- 100%{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 14px rgba(22,201,100,.45))}}
+ 55%{opacity:1;filter:blur(0) drop-shadow(0 0 30px rgba(22,201,100,.42))}
+ 100%{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 18px rgba(22,201,100,.34))}}
 @keyframes spLeave{to{opacity:0;transform:scale(1.5) translateY(-18px);filter:blur(10px)}}
-@keyframes spPulse{from{opacity:.85;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
-@keyframes spRise{from{opacity:0;transform:translateY(36px);letter-spacing:.6em;filter:blur(5px)}
- to{opacity:1;transform:translateY(-16px);letter-spacing:.4em;filter:blur(0)}}
-@keyframes spBarIn{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:translateY(32px)}}
+@keyframes spPulse{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
+@keyframes spRise{from{opacity:0;transform:translateY(34px);letter-spacing:.6em;filter:blur(5px)}
+ to{opacity:1;transform:translateY(96px);letter-spacing:.4em;filter:blur(0)}}
+@keyframes spTag{from{opacity:0;transform:translateY(134px)}to{opacity:1;transform:translateY(130px)}}
+@keyframes spMeta{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Short landscape screens -- a phone held sideways -- get a smaller mark so
+   the wordmark and the bottom row still fit.
+
+   This has to set BOTH dimensions, and it has to sit after the rule above.
+   It previously lived 500 lines earlier and set height:56px while the main
+   rule set width and aspect-ratio. Media queries add no specificity, so width
+   came from the later rule and height from this one: the badge rendered
+   144x56, a flat ellipse, on every phone in landscape. It looked correct in
+   any test viewport taller than 560px, which is why it survived. */
+@media(max-height:560px) and (orientation:landscape){
+ .splogo{width:clamp(72px,12vh,104px);height:clamp(72px,12vh,104px)}
+ .sppulse{width:clamp(72px,12vh,104px);height:clamp(72px,12vh,104px)}
+ .spname span{font-size:15px;letter-spacing:.3em}
+ @keyframes spRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(62px)}}
+ @keyframes spTag{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(86px)}}
+}
 
 @media(prefers-reduced-motion:reduce){
  .sppulse{display:none}
- .splogo{animation:none;opacity:0}
- .spname{animation:none;opacity:1;transform:translateY(-16px)}
- .spprog{animation:none;opacity:1;transform:translateY(32px)}
+ .splogo,.spname,.sptag,.spmeta,.spskip{animation:none;opacity:1}
+ .spname{transform:translateY(96px)} .sptag{transform:translateY(130px)}
  #sp{transition:opacity .2s}
 }
-
 /* ============================================================
    Article layout for the five local guide pages. Their markup
    predates the rebuild, so these classes had no rules at all and
