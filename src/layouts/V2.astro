@@ -411,7 +411,12 @@ document.documentElement.className=c})()</script>
  /* keep the page clear of the sticky bar, whatever height it ends up */
  (function(){
   var cbEl=document.getElementById('callbar'); if(!cbEl)return;
-  function pad(){document.body.style.paddingBottom=(cbEl.offsetHeight+6)+'px'}
+  /* Clear the inline value when the bar is hidden, rather than writing a
+     height of zero plus six. This runs on resize, so it has to hand the
+     padding back to the stylesheet when the desktop breakpoint removes the
+     bar -- an inline style would otherwise beat the rule that zeroes it. */
+  function pad(){var h=cbEl.offsetHeight;
+   document.body.style.paddingBottom = h ? (h+6)+'px' : ''}
   pad(); addEventListener('resize',pad,{passive:true});
   if('ResizeObserver'in window)new ResizeObserver(pad).observe(cbEl);
  })();

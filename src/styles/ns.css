@@ -316,6 +316,19 @@ h2{font-size:clamp(25px,3.2vw,52px)}
  .cbshort{display:inline}
 }
 body{padding-bottom:70px}
+/* A thumb-reach pattern. On a desktop it takes a full band off the bottom of
+   every page for something a mouse does not need, and the floating call and
+   chat buttons already cover it there. Kept for phones and portrait tablets,
+   which is what it was built for.
+
+   This has to sit AFTER the body rule above, not before it. Media queries
+   carry no specificity, so an unqualified body{padding-bottom:70px} later
+   in the file beats it whatever the viewport, and the desktop kept 70px of
+   empty space under every page with no bar to fill it. */
+@media(min-width:900px){
+ .callbar{display:none}
+ body{padding-bottom:0}
+}
 
 /* footer */
 .ftr{background:var(--ink2);color:#C3D2C9;padding:56px 0 24px}
