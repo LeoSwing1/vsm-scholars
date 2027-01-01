@@ -865,7 +865,13 @@ div.lc{cursor:default}
 .pc.crs{position:relative;overflow:hidden}
 .pc.crs::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
 .pc.crs .btn.p{background:var(--c);border-color:var(--c);color:var(--cf)}
-.pc.crs .btn.p:hover{filter:brightness(.93)}
+/* Darkened with a colour, not a filter. filter makes an element a containing
+   block for absolutely positioned descendants, so with brightness() here the
+   stretched card overlay collapsed from the card to the button the instant
+   the pointer arrived -- which is the only moment it is needed. It measured
+   correct in every static test and failed under a cursor every time. */
+.pc.crs .btn.p:hover{background:color-mix(in srgb,var(--c) 90%,#000);
+ border-color:color-mix(in srgb,var(--c) 90%,#000)}
 .pc.crs .cbro:hover{background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--cd)}
 .pc.crs .meta b{color:var(--cd)}
 
@@ -1646,3 +1652,14 @@ a.lc:hover .lcar,a.lc:focus-visible .lcar{transform:translateZ(30px) translateX(
  text-transform:uppercase;font-weight:600;color:var(--mut);text-decoration:none;
  border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.3}
 .ccat:hover{color:var(--gd);border-color:var(--g)}
+
+/* The whole course card is the link.
+   The Open course anchor stretches over the card with a pseudo-element
+   instead of an <a> being wrapped around everything: the card also holds a
+   brochure button and a category link, and an anchor containing those is
+   invalid markup and gives a keyboard user one target where there are three.
+   This way there is still exactly one link, with its own text, and the card
+   is only its hit area.
+   The two real controls are lifted above the overlay so they still work. */
+.pc.crs .btn.p::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.pc.crs .ccat,.pc.crs .cbro{position:relative;z-index:2}
