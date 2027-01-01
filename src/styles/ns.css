@@ -47,8 +47,24 @@ h2{font-size:clamp(25px,3.2vw,52px)}
    white on white -- white header, white page, transparent strip -- so space
    alone could not separate them and the tool marks kept reading as part of
    the navigation. A hairline is a join; a shadow is a layer above. */
-.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
- border-bottom:1px solid var(--line);box-shadow:0 6px 16px rgba(10,15,12,.055)}
+/* Glass. It was 92% white over a blur, which is opaque for all practical
+   purposes -- the blur had nothing to show through it. At 68% the dark hero
+   is visible through the bar as it scrolls under, which is the whole point
+   of the effect; above the fold, over a white page, it simply reads white.
+
+   saturate() goes with the blur because blurring alone washes colour out:
+   brand green and the tool marks passing underneath would go grey without
+   it. The rule lightens to match -- a solid hairline on a translucent bar
+   looks stuck on. */
+.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.68);
+ -webkit-backdrop-filter:saturate(175%) blur(20px);
+         backdrop-filter:saturate(175%) blur(20px);
+ border-bottom:1px solid rgba(228,232,229,.8);box-shadow:0 6px 16px rgba(10,15,12,.055)}
+/* Without backdrop-filter there is no glass, only a see-through bar with the
+   page legible straight through the navigation. Fall back to near-solid. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .hd{background:rgba(255,255,255,.97)}
+}
 .hdin{display:flex;align-items:center;gap:26px;height:68px}
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
 .brand img{width:40px;height:40px;border-radius:50%}
