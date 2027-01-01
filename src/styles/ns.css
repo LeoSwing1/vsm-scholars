@@ -1458,8 +1458,13 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
    contrast of its own would compete with the first thing we want read. The
    marks are held back at rest and come up on hover, which also tells a mouse
    user the row is worth looking at. */
-.tstrip{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line);
- padding:0 0;
+/* No band: the marks float on the page with nothing drawn behind them. It
+   used to be a white strip with a rule under it, which against the white
+   header read as one continuous block of chrome -- two bars stacked with a
+   hairline between, and no way to tell where the navigation ended. The
+   padding is the gap, since there is no longer a border to do that job. */
+.tstrip{position:relative;overflow:hidden;background:transparent;
+ padding:clamp(16px,2.2vw,30px) 0 clamp(6px,1vw,14px);
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 /* The spacing is doing real work: a mark and its twin in the duplicated half
@@ -1478,6 +1483,15 @@ a.ntc:hover h3,a.ntc:focus-visible h3{color:var(--gd)}
 .tstile img{height:100%;width:auto;max-width:clamp(62px,7vw,104px);object-fit:contain;display:block;
  transition:transform .25s ease}
 .tstile:hover img{transform:scale(1.12)}
+/* Each mark drifts on its own, so the row reads as floating rather than as a
+   belt being dragged past. Three cycle lengths with negative delays, so they
+   are already out of step on the first frame instead of starting as one. */
+@media(prefers-reduced-motion:no-preference){
+ .tstile{animation:tsfloat 4.2s ease-in-out infinite}
+ .tstile:nth-child(3n){animation-duration:5.6s;animation-delay:-1.9s}
+ .tstile:nth-child(3n+1){animation-duration:3.5s;animation-delay:-.8s}
+}
+@keyframes tsfloat{0%,100%{transform:translateY(-3.5px)}50%{transform:translateY(3.5px)}}
 /* half the track is the duplicate, so one loop is exactly -50% */
 @keyframes tsroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:760px){
