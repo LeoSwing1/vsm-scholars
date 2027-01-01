@@ -19,6 +19,11 @@ const path = Astro.url.pathname;
 <body>
 
 <div id="sp" aria-hidden="true">
+ <!-- The darkness is four panels, not one background. On exit they slide out
+      diagonally, which opens the page from the centre using nothing but
+      transforms. A mask would read the same but cannot be composited: the
+      measured cost was 30fps against 60 for these. -->
+ <div class="spdoors" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div class="spstack">
   <span class="sppulse" aria-hidden="true"></span>
   <div class="splogo"><img src="/assets/img/logo-badge.png" alt="" width="84" height="84" /></div>
@@ -280,10 +285,9 @@ const path = Astro.url.pathname;
  function wipe(){
   if(!sp) return;
   sp.classList.add('done');
-  /* the page's own settle starts with the flight, not after it, so the two
-     are one move rather than two */
-  document.documentElement.classList.add('spin-land');
-  setTimeout(function(){ document.documentElement.classList.remove('spin-land'); }, 700);
+  /* No separate arrival animation: a full-screen veil fading over the page
+     cost 30fps against 60 without it, and the panels opening already read as
+     arriving. */
   setTimeout(function(){ sp.remove(); }, 1000);   /* 720ms flight + 260ms clear */
  }
 

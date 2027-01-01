@@ -946,23 +946,33 @@ html:not(.js) #sp{display:none}
    DARKNESS is what moves: a circular hole opens at the centre of the badge
    and grows past the corners, so the site arrives through the mark rather
    than behind it. Same intent, and it survives the asset it has. */
-@property --spr{syntax:'<length>';inherits:false;initial-value:0px}
-/* The mask goes on a LAYER, not on #sp. Masking #sp masks its children too,
-   so the opening hole erased the mark along with the darkness and the screen
-   just stayed black -- measured 13/255 right through the exit. The dark field
-   moves to ::after, the mark sits above it, and only the field is cut. */
+/* The opening: four dark quadrants sliding out, no mask anywhere.
+
+   Two earlier versions of this were measured and both cost half the frame
+   rate. Animating --spr inside a radial-gradient mask through @property
+   repaints a full-viewport mask every frame: 20fps. Making the mask static
+   and scaling the layer instead was better but still 30fps, because a masked
+   full-screen texture cannot be handed to the compositor cheaply. A plain
+   opacity fade ran at 60, which is the budget to beat.
+
+   Four panels hit it. Each covers a quadrant and translates diagonally out of
+   frame, so the page is revealed from the centre outward -- the same opening,
+   expressed as four transforms the compositor already knows how to do. */
 #sp.done{background:transparent}
-#sp.done::after{content:"";position:absolute;inset:0;z-index:0;background:#060B08;
- -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--spr),#000 calc(var(--spr) + 90px));
-         mask-image:radial-gradient(circle at 50% 50%,transparent var(--spr),#000 calc(var(--spr) + 90px));
- animation:spIris .82s cubic-bezier(.33,0,.18,1) forwards}
-/* Opens FROM the badge, not from nothing. Starting at 0 with an ease-in left
-   the hole 52px wide at 250ms on an 800px screen that needs 470px to clear
-   the corners -- a third of the exit spent almost fully dark, which is what
-   made it look like the logo had simply gone. Starting at 62px means the
-   world is visible through the mark from the first frame, and the curve front
-   -loads the growth instead of back-loading it. */
-@keyframes spIris{from{--spr:62px}to{--spr:160vmax}}
+.spdoors{position:absolute;inset:0;z-index:0;pointer-events:none}
+.spdoors i{position:absolute;width:51%;height:51%;background:#060B08;
+ will-change:transform;transform:translate(0,0)}
+.spdoors i:nth-child(1){left:0;top:0}
+.spdoors i:nth-child(2){right:0;top:0}
+.spdoors i:nth-child(3){left:0;bottom:0}
+.spdoors i:nth-child(4){right:0;bottom:0}
+/* eased so the gap opens quickly and the last of the darkness glides off */
+#sp.done .spdoors i{animation:spOpen .74s cubic-bezier(.4,0,.2,1) forwards}
+#sp.done .spdoors i:nth-child(1){--dx:-100%;--dy:-100%}
+#sp.done .spdoors i:nth-child(2){--dx:100%;--dy:-100%}
+#sp.done .spdoors i:nth-child(3){--dx:-100%;--dy:100%}
+#sp.done .spdoors i:nth-child(4){--dx:100%;--dy:100%}
+@keyframes spOpen{to{transform:translate(var(--dx),var(--dy))}}
 #sp .spstack{position:relative;z-index:2}
 #sp::before{z-index:1}
 #sp.done .spstack{animation:spBlast .78s cubic-bezier(.45,0,.7,.4) forwards}
@@ -980,10 +990,8 @@ html:not(.js) #sp{display:none}
    screen ending rather than as having gone somewhere. A 1.035 settle is the
    whole trick: it is the tail of the same dolly the mark was on, so the two
    read as one continuous move into the site. */
-main{transform-origin:50% 0}
-html.spin-land main{animation:spLand .62s cubic-bezier(.16,1,.3,1) both}
-@keyframes spLand{from{transform:scale(1.035);opacity:.72}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){html.spin-land main{animation:none}}
+
+
 
 .splogo{position:absolute;width:clamp(62px,11vw,88px);aspect-ratio:1;border-radius:50%;opacity:0;
  animation:spLand .44s cubic-bezier(.16,1.1,.3,1) both, spLeave .36s cubic-bezier(.55,0,.9,.35) .54s forwards}
