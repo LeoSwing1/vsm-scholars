@@ -544,9 +544,31 @@ document.documentElement.className=c})()</script>
      our control: 300ms on an ease-out, so it starts quickly and settles rather
      than drifting. Reduced motion still jumps straight there. */
   var anim=0;
+  function maxScroll(){ return track.scrollWidth-track.clientWidth }
   function goTo(i,smooth){
    i=Math.max(0,Math.min(cards.length-1,i));
-   var to=i*step();
+   slide(Math.min(i*step(),maxScroll()),smooth);
+  }
+  /* The arrows move one card from wherever the track is, and wrap at both
+     ends. Two reasons they cannot step by index.
+
+     The rail autoplays, so within about twelve seconds it has driven itself
+     to the end on its own. The arrows used to disable there, which meant
+     anyone who read the cards for a few seconds before reaching for the
+     arrow found a dead button -- the control was broken by the time most
+     people first touched it. Autoplay already wrapped; the arrows now agree
+     with it.
+
+     And at the tail several indices map to one scroll position: five cards
+     over 664px of travel on a 1440 screen, so index 2, 3 and 4 are all the
+     same place. Stepping by index stalls there while the track still has
+     room to move. Stepping from the actual scroll position does not. */
+  function nudge(dir){
+   var m=maxScroll(), s=track.scrollLeft, st=step();
+   slide(dir>0 ? (s>=m-4 ? 0 : Math.min(m,s+st))
+               : (s<=4   ? m : Math.max(0,s-st)));
+  }
+  function slide(to,smooth){
    cancelAnimationFrame(anim);
    track.style.scrollSnapType='';
    if(smooth===false||matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -573,12 +595,9 @@ document.documentElement.className=c})()</script>
   function sync(){
    var i=current();
    dots.forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false')});
-   var atEnd=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
-   if(prev)prev.disabled=track.scrollLeft<=4;
-   if(next)next.disabled=atEnd;
   }
-  if(prev)prev.addEventListener('click',function(){hold();goTo(current()-1)});
-  if(next)next.addEventListener('click',function(){hold();goTo(current()+1)});
+  if(prev)prev.addEventListener('click',function(){hold();nudge(-1)});
+  if(next)next.addEventListener('click',function(){hold();nudge(1)});
   dots.forEach(function(d){d.addEventListener('click',function(){hold();goTo(+d.getAttribute('data-dot'))})});
   track.addEventListener('scroll',function(){clearTimeout(track._t);track._t=setTimeout(sync,90)},{passive:true});
 
