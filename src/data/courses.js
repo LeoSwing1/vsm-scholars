@@ -7,11 +7,30 @@
  *   - no invented numbers: no student counts, no placement percentages, no salary figures
  *   - fees are never published; they go to the demo class or WhatsApp
  *   - no job guarantee, anywhere, in any wording
+ *
+ * category groups the courses for the filter on /courses/. stage groups a
+ * course's modules into readable phases; the order stages appear in is taken
+ * from the order the modules are listed, so moving a module moves its stage
+ * with it and there is no second ordering to keep in step.
  */
+export const CATEGORIES = [
+  { id: 'all',         label: 'All' },
+  { id: 'marketing',   label: 'Marketing' },
+  { id: 'creative',    label: 'Creative' },
+  { id: 'development', label: 'Development' },
+];
+
+/** Stage names in the order their first module appears. */
+export const stagesOf = (course) => {
+  const seen = [];
+  for (const m of course.modules) if (m.stage && !seen.includes(m.stage)) seen.push(m.stage);
+  return seen;
+};
 
 export const COURSES = [
   {
     slug: 'digital-marketing',
+    category: 'marketing',
     name: 'Digital Marketing',
     short: 'Digital Marketing',
     blurb:
@@ -19,6 +38,7 @@ export const COURSES = [
     modules: [
       {
         slug: 'advanced-ai-tools',
+        stage: 'Foundations',
         name: 'Advanced AI Tools',
         title: 'AI Tools for Marketing | Course in Meerut',
         description:
@@ -47,6 +67,7 @@ export const COURSES = [
       },
       {
         slug: 'meta-ads',
+        stage: 'Paid advertising',
         name: 'Meta Ads',
         title: 'Meta Ads Module | Facebook & Instagram Ads, Meerut',
         description:
@@ -82,6 +103,7 @@ export const COURSES = [
       },
       {
         slug: 'google-ads',
+        stage: 'Paid advertising',
         name: 'Google Ads',
         title: 'Google Ads Module | Digital Marketing Course, Meerut',
         description:
@@ -117,6 +139,7 @@ export const COURSES = [
       },
       {
         slug: 'website-design',
+        stage: 'Web presence and selling',
         name: 'Website Design',
         title: 'Website Design Module | Meerut Course',
         description: 'Build and launch a business website in Meerut: structure, pages that convert, WordPress and Elementor, domains, SSL and a site that loads fast on a phone.',
@@ -144,6 +167,7 @@ export const COURSES = [
       },
       {
         slug: 'ecommerce',
+        stage: 'Web presence and selling',
         name: 'E-Commerce',
         title: 'E-Commerce Module | Course in Meerut',
         description:
@@ -171,6 +195,7 @@ export const COURSES = [
       },
       {
         slug: 'advanced-canva',
+        stage: 'Foundations',
         name: 'Advanced Canva',
         title: 'Advanced Canva Module | Meerut Course',
         description:
@@ -199,6 +224,7 @@ export const COURSES = [
       },
       {
         slug: 'affiliate-marketing',
+        stage: 'Organic and retention',
         name: 'Affiliate Marketing',
         title: 'Affiliate Marketing Module | Meerut Course',
         description:
@@ -226,6 +252,7 @@ export const COURSES = [
       },
       {
         slug: 'email-marketing',
+        stage: 'Organic and retention',
         name: 'Email Marketing',
         title: 'Email Marketing Module | Course in Meerut',
         description:
@@ -253,6 +280,7 @@ export const COURSES = [
       },
       {
         slug: 'google-business-profile',
+        stage: 'Web presence and selling',
         name: 'Google Business Profile',
         title: 'Google Business Profile Module | Meerut',
         description: 'Set up and rank a Google Business Profile in Meerut: verification, categories, photos, posts, reviews and the signals that decide who appears in the local map pack.',
@@ -279,6 +307,7 @@ export const COURSES = [
       },
       {
         slug: 'local-seo',
+        stage: 'Organic and retention',
         name: 'Local SEO',
         title: 'Local SEO Module | Course in Meerut',
         description: 'Local SEO for Meerut businesses: map pack ranking, citations and NAP consistency, location pages, local keywords and reviews as a ranking signal.',
@@ -305,6 +334,7 @@ export const COURSES = [
       },
       {
         slug: 'seo',
+        stage: 'Organic and retention',
         name: 'SEO',
         title: 'SEO Module | Digital Marketing Course in Meerut',
         description:
@@ -344,6 +374,7 @@ export const COURSES = [
       },
       {
         slug: 'result-oriented-campaigns',
+        stage: 'Putting it to work',
         name: 'Result-Oriented Campaign Running',
         title: 'Running Campaigns on Results | Meerut',
         description:
@@ -373,6 +404,7 @@ export const COURSES = [
   },
   {
     slug: 'graphic-design',
+    category: 'creative',
     name: 'Graphic Design',
     short: 'Graphic Design',
     blurb:
@@ -380,6 +412,7 @@ export const COURSES = [
     modules: [
       {
         slug: 'design-basics',
+        stage: 'Foundations',
         name: 'Design basics',
         title: 'Design Basics Module | Graphic Design Course, Meerut',
         description:
@@ -414,6 +447,7 @@ export const COURSES = [
       },
       {
         slug: 'photoshop',
+        stage: 'The tools',
         name: 'Adobe Photoshop',
         title: 'Adobe Photoshop Module | Graphic Design Course, Meerut',
         description:
@@ -449,6 +483,7 @@ export const COURSES = [
       },
       {
         slug: 'illustrator',
+        stage: 'The tools',
         name: 'Adobe Illustrator',
         title: 'Adobe Illustrator Module | Logo & Vector Design, Meerut',
         description:
@@ -484,6 +519,7 @@ export const COURSES = [
       },
       {
         slug: 'canva',
+        stage: 'The tools',
         name: 'Canva for speed',
         title: 'Canva Module | Fast Brand Content | VSM Scholars, Meerut',
         description:
@@ -514,6 +550,7 @@ export const COURSES = [
       },
       {
         slug: 'branding',
+        stage: 'Applied work',
         name: 'Branding',
         title: 'Branding Module | Logo, Colours & Guidelines, Meerut',
         description:
@@ -544,6 +581,7 @@ export const COURSES = [
       },
       {
         slug: 'social-media-creatives',
+        stage: 'Applied work',
         name: 'Social media creatives',
         title: 'Social Media Creatives Module | Design Course, Meerut',
         description:
@@ -574,6 +612,7 @@ export const COURSES = [
       },
       {
         slug: 'live-projects',
+        stage: 'Putting it to work',
         name: 'Live projects and portfolio',
         title: 'Live Design Projects & Portfolio | VSM Scholars, Meerut',
         description:
@@ -606,6 +645,7 @@ export const COURSES = [
   },
   {
     slug: 'video-editing',
+    category: 'creative',
     name: 'Video Editing',
     short: 'Video Editing',
     blurb:
@@ -613,6 +653,7 @@ export const COURSES = [
     modules: [
       {
         slug: 'premiere-pro',
+        stage: 'Foundations',
         name: 'Premiere Pro',
         title: 'Premiere Pro Module | Video Editing Course, Meerut',
         description:
@@ -648,6 +689,7 @@ export const COURSES = [
       },
       {
         slug: 'reels-and-shorts',
+        stage: 'Craft',
         name: 'Reels and Shorts',
         title: 'Reels & Shorts Module | Video Editing Course, Meerut',
         description:
@@ -679,6 +721,7 @@ export const COURSES = [
       },
       {
         slug: 'storytelling',
+        stage: 'Craft',
         name: 'Storytelling',
         title: 'Storytelling Module | Video Editing Course in Meerut',
         description:
@@ -710,6 +753,7 @@ export const COURSES = [
       },
       {
         slug: 'motion-basics',
+        stage: 'Craft',
         name: 'Motion basics',
         title: 'Motion Graphics Basics | Video Editing Course, Meerut',
         description:
@@ -740,6 +784,7 @@ export const COURSES = [
       },
       {
         slug: 'audio',
+        stage: 'Craft',
         name: 'Audio',
         title: 'Audio for Video Module | Editing Course in Meerut',
         description:
@@ -770,6 +815,7 @@ export const COURSES = [
       },
       {
         slug: 'export-and-delivery',
+        stage: 'Delivery',
         name: 'Export and delivery',
         title: 'Export & Delivery Module | Video Editing, Meerut',
         description:
@@ -800,6 +846,7 @@ export const COURSES = [
       },
       {
         slug: 'live-projects',
+        stage: 'Putting it to work',
         name: 'Live projects and portfolio',
         title: 'Live Video Projects & Showreel | VSM Scholars, Meerut',
         description:
@@ -829,6 +876,7 @@ export const COURSES = [
 
   {
     slug: 'web-development',
+    category: 'development',
     name: 'Web Development',
     short: 'Web Development',
     blurb:
@@ -836,6 +884,7 @@ export const COURSES = [
     modules: [
       {
         slug: 'how-the-web-works',
+        stage: 'Foundations',
         name: 'How the web actually works',
         title: 'Web Development Basics Class in Meerut | VSM Scholars',
         description:
@@ -866,6 +915,7 @@ export const COURSES = [
       },
       {
         slug: 'html-and-css',
+        stage: 'Building pages',
         name: 'HTML and CSS',
         title: 'HTML CSS Classes in Meerut | VSM Scholars',
         description:
@@ -895,6 +945,7 @@ export const COURSES = [
       },
       {
         slug: 'javascript',
+        stage: 'Building pages',
         name: 'JavaScript',
         title: 'JavaScript Classes in Meerut | VSM Scholars',
         description:
@@ -924,6 +975,7 @@ export const COURSES = [
       },
       {
         slug: 'responsive-and-accessible',
+        stage: 'Building pages',
         name: 'Responsive and accessible pages',
         title: 'Responsive Web Design Class in Meerut | VSM Scholars',
         description:
@@ -950,6 +1002,7 @@ export const COURSES = [
       },
       {
         slug: 'wordpress',
+        stage: 'Shipping',
         name: 'WordPress and CMS work',
         title: 'WordPress Course in Meerut | VSM Scholars',
         description:
@@ -979,6 +1032,7 @@ export const COURSES = [
       },
       {
         slug: 'hosting-and-deployment',
+        stage: 'Shipping',
         name: 'Domains, hosting and deployment',
         title: 'Website Hosting & Deployment Class in Meerut',
         description:
@@ -1005,6 +1059,7 @@ export const COURSES = [
       },
       {
         slug: 'live-projects',
+        stage: 'Putting it to work',
         name: 'Live projects and portfolio',
         title: 'Web Development Live Projects in Meerut | VSM Scholars',
         description:
@@ -1033,6 +1088,7 @@ export const COURSES = [
   },
   {
     slug: 'app-development',
+    category: 'development',
     name: 'App Development',
     short: 'App Development',
     blurb:
@@ -1040,6 +1096,7 @@ export const COURSES = [
     modules: [
       {
         slug: 'how-apps-work',
+        stage: 'Foundations',
         name: 'How apps actually work',
         title: 'App Development Basics Class in Meerut | VSM Scholars',
         description:
@@ -1070,6 +1127,7 @@ export const COURSES = [
       },
       {
         slug: 'designing-for-a-phone',
+        stage: 'Foundations',
         name: 'Designing for a phone',
         title: 'Mobile App UI Design Class in Meerut | VSM Scholars',
         description:
@@ -1096,6 +1154,7 @@ export const COURSES = [
       },
       {
         slug: 'flutter-basics',
+        stage: 'Building',
         name: 'Flutter basics',
         title: 'Flutter Course in Meerut | VSM Scholars',
         description:
@@ -1122,6 +1181,7 @@ export const COURSES = [
       },
       {
         slug: 'screens-state-navigation',
+        stage: 'Building',
         name: 'Screens, state and navigation',
         title: 'Flutter State and Navigation Class in Meerut | VSM Scholars',
         description:
@@ -1148,6 +1208,7 @@ export const COURSES = [
       },
       {
         slug: 'data-and-apis',
+        stage: 'Building',
         name: 'Data, APIs and storage',
         title: 'App Data and API Integration Class in Meerut | VSM Scholars',
         description:
@@ -1174,6 +1235,7 @@ export const COURSES = [
       },
       {
         slug: 'testing-and-publishing',
+        stage: 'Shipping',
         name: 'Testing and publishing to the Play Store',
         title: 'Publish an App to Google Play \u2014 Meerut Class',
         description:
@@ -1200,6 +1262,7 @@ export const COURSES = [
       },
       {
         slug: 'live-projects',
+        stage: 'Putting it to work',
         name: 'Live projects and portfolio',
         title: 'App Development Live Projects in Meerut | VSM Scholars',
         description:

@@ -1613,3 +1613,29 @@ a.lc:hover .lcar,a.lc:focus-visible .lcar{transform:translateZ(30px) translateX(
  .lc,.lc .lcbn,.lc .lcbd,.lcar{transform:none!important}
  a.lc:hover{transform:translateY(-4px)!important}
 }
+
+/* ============================================================
+   Course filter on /courses/
+   Pills rather than a select: four options are quicker to read than to open,
+   and the set doubles as a statement of what the school covers. They are
+   toggle buttons with aria-pressed, not links or tabs -- nothing navigates
+   and no panel is swapped, so tab semantics would promise the wrong thing. */
+.cfil{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.cfb{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+ padding:9px 18px;font-size:14px;font-weight:550;cursor:pointer;line-height:1;
+ transition:background .16s ease,border-color .16s ease,color .16s ease}
+.cfb:hover{border-color:var(--g);color:var(--gd)}
+.cfb[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cfb:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.cfcount{margin:0 0 16px;font-size:13px;color:var(--mut)}
+@media(max-width:620px){
+ .cfil{gap:7px;margin-bottom:16px}
+ .cfb{padding:8px 14px;font-size:13.5px}
+}
+
+/* Curriculum stages on a course page. The heading is small and quiet on
+   purpose: it labels a run of modules, it is not competing with them. */
+.modgrp + .modgrp{margin-top:26px}
+.modst{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);
+ font-family:var(--mono);font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.modst::after{content:"";flex:1;height:1px;background:var(--line)}

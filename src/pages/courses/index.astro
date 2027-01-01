@@ -1,6 +1,6 @@
 ---
 import V2 from '../../layouts/V2.astro';
-import { COURSES } from '../../data/courses.js';
+import { COURSES, CATEGORIES } from '../../data/courses.js';
 import Reviews from '../../components/Reviews.astro';
 import { PROOF } from '../../config/proof.js';
 import { SITE, breadcrumb, PAGES } from '../../config/site.js';
@@ -23,8 +23,16 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
  <div class="hcta"><a class="btn p" href="/free-demo-class/">Book a Free Demo</a><button class="btn o" type="button" data-brochure>Get a course brochure</button></div>
 </div></section>
 <section class="sec"><div class="wrap rvl">
+ <!-- Every card is in the markup and visible; the filter only hides. Without
+      JavaScript the page is the full list, which is the honest fallback for a
+      course catalogue. -->
+ <div class="cfil" role="group" aria-label="Filter courses by area">
+  {CATEGORIES.map((k, i) => (
+   <button type="button" class="cfb" data-cat={k.id} aria-pressed={i === 0 ? 'true' : 'false'}>{k.label}</button>))}
+ </div>
+ <p class="cfcount" data-cfcount aria-live="polite"></p>
  <div class="pg" style="margin-top:0">{COURSES.map((c)=>(
-  <div class="pc crs" style={courseVars(c.slug)}><h2>{c.name}</h2><p class="bl">{c.blurb}</p>
+  <div class="pc crs" data-cat={c.category} style={courseVars(c.slug)}><h2>{c.name}</h2><p class="bl">{c.blurb}</p>
    <div class="meta"><div><b>{c.modules.length}</b><span>modules</span></div>
     <div><b>Live</b><span>client work</span></div>
     <div><b>Offline<br />+ online</b><span>batches</span></div></div>
@@ -62,3 +70,30 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
 </div></section>
 
 </V2>
+
+<script>
+ (function(){
+  var bar=document.querySelector('.cfil'); if(!bar)return;
+  var cards=[].slice.call(document.querySelectorAll('.pg .crs[data-cat]'));
+  var out=document.querySelector('[data-cfcount]');
+  function apply(cat){
+   var n=0;
+   cards.forEach(function(c){
+    var on = cat==='all' || c.getAttribute('data-cat')===cat;
+    c.hidden=!on; if(on)n++;
+   });
+   bar.querySelectorAll('.cfb').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-cat')===cat ? 'true':'false')});
+   /* Announced rather than just shown: when a filter empties most of a grid
+      the change is obvious on screen and silent to a screen reader. */
+   if(out) out.textContent = cat==='all'
+     ? cards.length+' courses'
+     : n+' of '+cards.length+' courses';
+  }
+  bar.addEventListener('click',function(e){
+   var b=e.target.closest('.cfb'); if(!b)return;
+   apply(b.getAttribute('data-cat'));
+  });
+  apply('all');
+ })();
+</script>

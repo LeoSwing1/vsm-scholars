@@ -2,7 +2,7 @@
 import V2 from '../../layouts/V2.astro';
 import Reviews from '../../components/Reviews.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import { COURSES } from '../../data/courses.js';
+import { COURSES, stagesOf } from '../../data/courses.js';
 import { SITE, breadcrumb } from '../../config/site.js';
 import { courseVars } from '../../config/course-colors.js';
 
@@ -64,9 +64,27 @@ const schema: unknown[] = [
   <div id="modules" class="rvl">
    <p class="eyebrow">Curriculum</p>
    <h2 style="margin-top:12px">{c.modules.length} modules, in order.</h2>
-   <div class="mods">{c.modules.map((m, j) => (
-    <div class="mod"><em>{String(j + 1).padStart(2, '0')}</em><b>{m.name}</b>
-     <a href={`/courses/${c.slug}/${m.slug}/`}>Read module &rarr;</a></div>))}</div>
+   <!-- Grouped into stages, but the numbering stays global: 01-12 across the
+        whole course, not restarting inside each stage. The stages say what
+        kind of work a module is; the number says where it falls in the run,
+        and those are different questions.
+
+        Anything without a stage falls into the last group rather than being
+        dropped -- a module added to the data without one has to still appear
+        on the page, not vanish quietly. -->
+   {stagesOf(c).map((st) => (
+    <div class="modgrp">
+     <h3 class="modst">{st}</h3>
+     <div class="mods">{c.modules.map((m, j) => ({ m, j })).filter((x) => x.m.stage === st).map(({ m, j }) => (
+      <div class="mod"><em>{String(j + 1).padStart(2, '0')}</em><b>{m.name}</b>
+       <a href={`/courses/${c.slug}/${m.slug}/`}>Read module &rarr;</a></div>))}</div>
+    </div>))}
+   {c.modules.some((m) => !m.stage) && (
+    <div class="modgrp">
+     <div class="mods">{c.modules.map((m, j) => ({ m, j })).filter((x) => !x.m.stage).map(({ m, j }) => (
+      <div class="mod"><em>{String(j + 1).padStart(2, '0')}</em><b>{m.name}</b>
+       <a href={`/courses/${c.slug}/${m.slug}/`}>Read module &rarr;</a></div>))}</div>
+    </div>)}
   </div>
   <div class="rvl" style="margin-top:46px">
    <h2>How a batch runs</h2>
