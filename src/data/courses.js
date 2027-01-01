@@ -20,6 +20,9 @@ export const CATEGORIES = [
   { id: 'development', label: 'Development' },
 ];
 
+export const categoryLabel = (id) =>
+  (CATEGORIES.find((k) => k.id === id) || {}).label || '';
+
 /** Stage names in the order their first module appears. */
 export const stagesOf = (course) => {
   const seen = [];

@@ -1,6 +1,6 @@
 ---
 import V2 from '../../layouts/V2.astro';
-import { COURSES, CATEGORIES } from '../../data/courses.js';
+import { COURSES, CATEGORIES, categoryLabel } from '../../data/courses.js';
 import Reviews from '../../components/Reviews.astro';
 import { PROOF } from '../../config/proof.js';
 import { SITE, breadcrumb, PAGES } from '../../config/site.js';
@@ -32,7 +32,9 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
  </div>
  <p class="cfcount" data-cfcount aria-live="polite"></p>
  <div class="pg" style="margin-top:0">{COURSES.map((c)=>(
-  <div class="pc crs" data-cat={c.category} style={courseVars(c.slug)}><h2>{c.name}</h2><p class="bl">{c.blurb}</p>
+  <div class="pc crs" data-cat={c.category} style={courseVars(c.slug)}>
+   <a class="ccat" href={`/courses/?cat=${c.category}`}>{categoryLabel(c.category)}</a>
+   <h2>{c.name}</h2><p class="bl">{c.blurb}</p>
    <div class="meta"><div><b>{c.modules.length}</b><span>modules</span></div>
     <div><b>Live</b><span>client work</span></div>
     <div><b>Offline<br />+ online</b><span>batches</span></div></div>
@@ -76,7 +78,13 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
   var bar=document.querySelector('.cfil'); if(!bar)return;
   var cards=[].slice.call(document.querySelectorAll('.pg .crs[data-cat]'));
   var out=document.querySelector('[data-cfcount]');
-  function apply(cat){
+  var valid=[].slice.call(bar.querySelectorAll('.cfb')).map(function(b){return b.getAttribute('data-cat')});
+  /* The filter lives in the URL as well as in the buttons. Without it the
+     category on a card had nowhere to link to, a filtered view could not be
+     sent to anyone, and coming back from a course landed on the full list
+     again. replaceState rather than pushState: filtering is not a place, and
+     back should leave the page rather than walk the filters. */
+  function apply(cat, write){
    var n=0;
    cards.forEach(function(c){
     var on = cat==='all' || c.getAttribute('data-cat')===cat;
@@ -89,11 +97,17 @@ const totalModules = COURSES.reduce((a, c) => a + c.modules.length, 0);
    if(out) out.textContent = cat==='all'
      ? cards.length+' courses'
      : n+' of '+cards.length+' courses';
+   if(write!==false){ try{
+    var u=new URL(location.href);
+    if(cat==='all') u.searchParams.delete('cat'); else u.searchParams.set('cat',cat);
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+   }catch(e){} }
   }
   bar.addEventListener('click',function(e){
    var b=e.target.closest('.cfb'); if(!b)return;
    apply(b.getAttribute('data-cat'));
   });
-  apply('all');
+  var start=new URLSearchParams(location.search).get('cat');
+  apply(valid.indexOf(start)>-1 ? start : 'all', false);
  })();
 </script>
