@@ -27,23 +27,23 @@ document.documentElement.className=c})()</script>
       a 1px rule filling across, the line of identity at the right. The old
       layout stacked everything in the middle, which read as a generic
       progress screen rather than as a brand holding the door. -->
- <!-- The darkness is four panels, not one background. On exit they slide out
-      diagonally, which opens the page using nothing but transforms. A mask
-      reads the same but cannot be composited: measured 30fps against 60. -->
- <div class="spdoors" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <!-- One ground faded on opacity. It was four quadrant panels sliding out,
+      which held 60fps and still drew four hard-edged black boxes at the
+      corners over the light header. Opacity composites the same way. -->
+ <div class="spground" aria-hidden="true"></div>
 
  <button class="spskip" id="spskip" type="button">Skip</button>
 
  <div class="spstack">
-  <span class="sppulse" aria-hidden="true"></span>
-  <!-- A larger file for the splash alone: this is the one place the badge is
-       scaled up, while everywhere else it renders at 34-40px where the 192px
-       file is plenty. Kept transparent, not flattened onto the background --
-       the badge is still on screen after the panels open, so a baked backing
-       would show as a dark box over the page. -->
-  <div class="splogo"><img src="/assets/img/logo-splash.webp" alt="" width="200" height="200" fetchpriority="high" /></div>
-  <div class="spname"><span>VSM</span><span class="spg">Scholars</span></div>
-  <p class="sptag">The Digital School</p>
+  <!-- The mark is vector, redrawn rather than traced. The only copy of the
+       logo anywhere -- every course PDF, every export -- is a 390px raster,
+       and that resolution was the real ceiling on every zoom attempt made on
+       this screen. Redrawn it costs 11KB, 4.7KB over the wire, and stays
+       sharp however far the exit scales it.
+       It carries VSM SCHOLARS and THE DIGITAL SCHOOL inside the artwork, so
+       the wordmark and tagline that used to sit beneath it only said the
+       same thing twice; they are gone. -->
+  <div class="splogo"><img src="/assets/img/logo-mark.svg" alt="" width="390" height="410" fetchpriority="high" /></div>
  </div>
 
  <div class="spmeta">
