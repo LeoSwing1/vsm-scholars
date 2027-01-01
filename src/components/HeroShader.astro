@@ -1,5 +1,5 @@
 ---
-/* Aurora: slow bands of brand light, drawn as a single full-screen fragment
+/* A particle field, drawn as a single full-screen fragment
    shader. One triangle, no geometry, no per-frame CPU work beyond a uniform
    update — the GPU does the rest, which is why vsmgrowth.com's equivalent
    holds 139fps where this site's CPU canvas sits at 60.
@@ -23,14 +23,19 @@
   const VS = `#version 300 es
   in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
 
-  /* Heightfield: terrain ridges running to a horizon. The contour lines are
-     derived from fbm, so the ridge spacing carries the noise rather than
-     being drawn as geometry.
+  /* A drifting particle field. The hero used to be a scrolling heightfield --
+     contour ridges running to a horizon -- which read as water rather than as
+     anything to do with the school.
 
-     Two things keep the copy readable, both learned the hard way on the
-     aurora version: the whole field is tone-mapped so no animation phase can
-     clip to flat colour, and the left side — where the headline sits — is
-     held well below the ridge peaks. */
+     Particles are not geometry here. The field is a grid, one particle per
+     cell, and each pixel only looks at its own cell and the eight around it:
+     nine iterations whatever the resolution, so it costs the same on a phone
+     as on a desktop. Each particle wanders on its own small loop inside its
+     cell and the whole grid drifts, which is what stops it reading as a grid.
+
+     Two things are kept from the version before, both learned the hard way:
+     the field is tone-mapped so no phase can clip to flat colour, and the
+     left side, where the headline sits, is held well down. */
   const FS = `#version 300 es
   precision highp float;
   uniform vec2 R; uniform float T; out vec4 o;
@@ -38,27 +43,30 @@
   #define B vec3(0.251,0.627,1.000)
   #define D vec3(0.784,0.176,0.176)
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+  vec2 h2(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
   void main(){
    vec2 u=(gl_FragCoord.xy-.5*R)/R.y;
    vec3 col=vec3(0.012,0.024,0.018);
-   float horizon=.07;
-   if(u.y<horizon){
-    float z=1.0/(horizon-u.y+.035);
-    vec2 p=vec2(u.x*z*.55, z*.42 - T*.30);
-    float hgt=fbm(p*1.25)*1.0 + fbm(p*3.1)*.22;
-    float line=abs(fract(hgt*13.0 - T*.12)-.5);
-    float w=fwidth(hgt*13.0)*1.1+.012;
-    float g=smoothstep(w,0.,line-.028);
-    float fade=exp(-z*.085);
-    vec3 c=mix(G,B,clamp(hgt*.8,0.,1.));
-    c=mix(c,D,smoothstep(.72,1.05,hgt)*.5);
-    col+=c*g*fade*.92;
-    col+=c*.028*fade;
+   vec2 gp=(u+vec2(T*.020,T*.008))*6.5;
+   vec2 cl=floor(gp), f=fract(gp);
+   for(int j=-1;j<=1;j++){
+    for(int i=-1;i<=1;i++){
+     vec2 nb=vec2(float(i),float(j));
+     vec2 id=cl+nb;
+     vec2 r=h2(id);
+     float sp=.18+r.x*.35;
+     vec2 off=vec2(.5+.40*sin(T*sp+r.x*6.2831), .5+.40*cos(T*sp*.83+r.y*6.2831));
+     vec2 d=nb+off-f;
+     float q=dot(d,d);
+     // halo plus a hard core: the halo alone read as haze, not as particles
+     float glow=(.00022+r.y*.0007)/(q+.00003);
+     float core=smoothstep(.0010,0.,q);
+     vec3 c=mix(G,B,r.x);
+     c=mix(c,D,step(.93,h(id+7.))*.6);
+     col+=c*(min(glow,1.4)*(.45+.55*r.y)+core*1.15);
+    }
    }
-   col+=G*.040*pow(max(0.,1.-abs(u.y-horizon)*4.2),3.);
+   col+=G*.030*pow(max(0.,1.-length(u*vec2(.55,1.))*.75),3.);
    float guard=smoothstep(-0.95,-0.05,u.x);
    col*=mix(0.40,1.0,guard);
    col=col/(1.0+col);
